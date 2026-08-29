@@ -72,7 +72,7 @@ jobs:
       #    注意 / Note: 镜像内不打包 Godot 运行时
       #    Godot runtime is NOT bundled; mount or download it inside the container.
       - name: Build and push Docker image
-        uses: docker/build-push-action@v5
+        uses: docker/build-push-action@v7
         with:
           context: .
           file: .github/Dockerfile
