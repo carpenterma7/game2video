@@ -1,0 +1,22 @@
+{
+  "id": "wp_trident_blade",
+  "name": "三尖两刃刀 / Three-Pointed Double-Edged Saber",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "西游",
+    "二郎神",
+    "神兵",
+    "三尖两刃刀",
+    "分刃",
+    "红缨",
+    "weapon"
+  ],
+  "description": "三尖两刃刀：中央四棱主刃带中脊，两侧对称弧形分刃各配翼尖，金杆护手红缨。The Three-Pointed Saber: central four-sided blade with mid ridge, symmetric arc wings with tip spikes on both sides, golden shaft with guard and red tassel.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_trident_blade.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_trident_blade\n## @name 三尖两刃刀 / Three-Pointed Double-Edged Saber\n## @category weapon\n## @tags 西游,二郎神,神兵,三尖两刃刀,分刃,红缨\n## @desc 三尖两刃刀：中央四棱主刃带中脊，两侧对称弧形分刃各配翼尖，金杆护手红缨。The Three-Pointed Saber: central four-sided blade with mid ridge, symmetric arc wings with tip spikes on both sides, golden shaft with guard and red tassel.\n## @usage preload(\"res://assets/wp_trident_blade.gd\").new()\n\nconst GOLD_POLE := Color(0.83, 0.64, 0.22)  ## 金杆 / golden pole\nconst GOLD := Color(0.88, 0.7, 0.28)       ## 金饰 / gold trims\nconst BLADE := Color(0.74, 0.76, 0.80)     ## 刃钢 / blade steel\nconst RED := Color(0.74, 0.13, 0.09)       ## 红缨 / red tassel\n\nfunc _ready() -> void:\n\t## 中文：构建三尖两刃刀——金杆 + 主刃 + 双弧分刃 + 红缨。\n\t## English: build the saber — golden pole + main blade + twin arc\n\t##          wings + red tassel.\n\t# —— 金杆 / golden pole ——\n\t_cyl(self, 0.027, 0.032, 2.1, Vector3(0, 0.15, 0), GOLD_POLE, Vector3.ZERO, 0.85, 0.3, 12)\n\t# —— 缠绳握把 / wrapped grip ——\n\t_grip(self, 0.031, 0.3, Vector3(0, -0.2, 0))\n\t# —— 杆箍 ×2 / shaft rings ×2 ——\n\t_torus(self, 0.033, 0.006, Vector3(0, -0.55, 0), GOLD, Vector3.ZERO, 0.9, 0.3)\n\t_torus(self, 0.033, 0.006, Vector3(0, 0.35, 0), GOLD, Vector3.ZERO, 0.9, 0.3)\n\t# —— 杆尾鐏 / butt cap ——\n\t_cyl(self, 0.032, 0.015, 0.09, Vector3(0, -0.9, 0), GOLD, Vector3(180, 0, 0), 0.85, 0.3, 10)\n\t# —— 护手盘 / guard disc ——\n\t_cyl(self, 0.055, 0.02, 0.05, Vector3(0, 0.75, 0), GOLD, Vector3.ZERO, 0.85, 0.3, 12)\n\t# ===== 中央主刃 + 中脊 / central blade + mid ridge =====\n\t_taper_blade(self, 0.52, 0.075, 0.006, 0.017, BLADE, Vector3(0, 1.0, 0))\n\t_box(self, Vector3(0.009, 0.46, 0.012), Vector3(0, 1.0, 0), Color(0.85, 0.7, 0.35), Vector3.ZERO, 0.9, 0.3)\n\t# ===== 两侧对称弧形分刃 / symmetric arc side-blades =====\n\tfor side in [-1.0, 1.0]:\n\t\tvar wing := Node3D.new()\n\t\twing.position = Vector3(0, 0.80, 0)\n\t\twing.rotation_degrees = Vector3(0, 0, side * 65.0)\n\t\tadd_child(wing)\n\t\t_arc_band(wing, 0.17, 0.034, 0.012, 95.0, BLADE, Vector3.ZERO, Vector3(90, 0, 0))\n\t\t_taper_blade(wing, 0.1, 0.02, 0.001, 0.005, BLADE, Vector3(0.11, 0.12, 0))\n\t# ===== 红缨 / red tassel =====\n\t_cyl(self, 0.033, 0.02, 0.05, Vector3(0, 0.70, 0), GOLD, Vector3.ZERO, 0.85, 0.3, 10)\n\tfor i in range(6):\n\t\tvar a := TAU * i / 6.0\n\t\t_sph(self, 0.023, Vector3(cos(a) * 0.048, 0.655 + sin(a) * 0.018, sin(a) * 0.048),\n\t\t\tRED, Vector3(1.0, 1.6, 1.0), 0.0, 0.85)\n\t_box(self, Vector3(0.013, 0.08, 0.003), Vector3(-0.028, 0.61, 0), RED, Vector3(0, 0, -14))\n\t_box(self, Vector3(0.013, 0.08, 0.003), Vector3(0.028, 0.61, 0), RED, Vector3(0, 0, 14))\n",
+  "source": "builtin"
+}

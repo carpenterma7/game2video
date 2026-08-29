@@ -1,0 +1,9 @@
+This is a lite build. Runtimes (Godot, FFmpeg) and assets (CC0 library, templates)
+are NOT bundled. User must download them via the Resources management page after install.
+
+轻量版构建：运行时（Godot、FFmpeg）和资产（CC0 库、模板）未打包。
+用户安装后需通过资源管理页面下载。
+
+Marker file detected by:
+  - frontend/electron/python-manager.ts → resolvePaths()
+    Sets G2V_RUNTIMES_DIR, G2V_ASSETS_DIR, G2V_CUSTOM_ASSETS_DIR to user data dir.

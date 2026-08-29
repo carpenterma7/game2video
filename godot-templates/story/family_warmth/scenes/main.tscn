@@ -1,0 +1,123 @@
+; ============================================================================
+; main.tscn — 亲情温暖主场景 / Family Warmth Main Scene
+; 模板 / Template: story/family_warmth
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点 / Root
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光 / Directional light
+;   ├── WorldEnvironment       — 世界环境（色彩调整用于怀旧/全彩切换）
+;   │                            World environment (color adjustment for sepia/full color)
+;   ├── Characters (Node)      — 家庭成员容器 / Family members container
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框 / Dialogue box
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   ├── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   │   └── EraLabel (Label)            — 年代标签 / Era label
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐 / Background music
+;   ├── Cinematic (Node)          — 视频编排 / Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑 / Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=4 format=3 uid="uid://bfamilywarmth01"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 2.5, 6)
+rotation = Vector3(-0.349066, 0, 0)
+fov = 45.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.523599, 0)
+light_energy = 1.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_001")
+
+[sub_resource type="Environment" id="env_001"]
+; 环境配置：支持色彩调整（怀旧/全彩切换）
+; Environment config: supports color adjustment (sepia/full color switch)
+background_mode = 1
+background_color = Color(0.07, 0.05, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.28, 0.2, 1)
+ambient_light_energy = 0.5
+fog_enabled = false
+glow_enabled = true
+glow_intensity = 0.3
+glow_strength = 0.8
+adjuster_enabled = true
+adjuster_brightness = 1.0
+adjuster_contrast = 1.0
+adjuster_saturation = 0.5
+adjuster_color_correction = Color(1.0, 0.9, 0.7, 1)
+
+[node name="Characters" type="Node" parent="."]
+; 家庭成员容器 / Family members container
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(1, 0.85, 0.6, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+anchor_left = 0.2
+anchor_top = 0.05
+anchor_right = 0.8
+anchor_bottom = 0.12
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.9, 0.85, 0.75, 0)
+
+[node name="EraLabel" type="Label" parent="UI"]
+; 年代标签（左上角，怀旧风格）/ Era label (top left, vintage style)
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.25
+anchor_bottom = 0.1
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(0.85, 0.75, 0.55, 0.8)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+
+[node name="Cinematic" type="Node" parent="."]
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+script = ExtResource("3_game")

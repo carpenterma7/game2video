@@ -1,0 +1,53 @@
+; ============================================================================
+; Godot 4.4 项目配置 / Godot 4.4 Project Configuration
+; 模板：情感爱情 (story/emotional_romance)
+; Template: Emotional Romance
+; 双输出：视频模式（多地点转换+打字机对话+情绪BGM）+ 游戏模式（点击推进）
+; Dual output: video (location transitions + typewriter + mood BGM) + game (click advance)
+; ============================================================================
+
+config_version=5
+
+[application]
+
+; 应用名称与主场景 / Application name and main scene
+config/name="Emotional Romance"
+config/description="浪漫爱情故事，多场景地点转换与情绪音乐推进 / Romantic love story with location transitions and mood music"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[display]
+
+; 窗口分辨率 1920x1080 / Window resolution 1920x1080
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[input]
+
+; 退出按键 / Quit key (ESC)
+ui_cancel={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194305,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+; 使用 GL Compatibility 渲染器（跨平台兼容，支持 Web 导出）
+; Use GL Compatibility renderer (cross-platform, supports Web export)
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; 默认清屏色（暖色调背景）/ Default clear color (warm tone background)
+environment/defaults/default_clear_color=Color(0.08, 0.05, 0.06, 1)
+
+[movie]
+
+; Movie Maker 视频录制配置 / Movie Maker video recording config
+; 帧率 30fps / Frame rate 30fps
+movie/fps=30
+; 输出文件路径（通过 CLI --write-movie 覆盖）
+; Output file path (override via CLI --write-movie)
+movie/file=""

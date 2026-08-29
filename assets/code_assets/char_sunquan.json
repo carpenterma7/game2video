@@ -1,0 +1,21 @@
+{
+  "id": "char_sunquan",
+  "name": "孙权 / Sun Quan",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "东吴",
+    "君主",
+    "碧眼紫髯",
+    "古锭刀",
+    "character"
+  ],
+  "description": "江东之主：碧目紫髯、肤色微沉，深蓝锦袍银甲，手持古锭刀。Lord of Jiangdong: cyan-green eyes and purple beard, bronze-toned skin, deep blue robe with steel armor, wielding the Ancient Ingot Saber.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_sunquan.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_sunquan\n## @name 孙权 / Sun Quan\n## @category character\n## @tags 三国,东吴,君主,碧眼紫髯,古锭刀\n## @desc 江东之主：碧目紫髯、肤色微沉，深蓝锦袍银甲，手持古锭刀。Lord of Jiangdong: cyan-green eyes and purple beard, bronze-toned skin, deep blue robe with steel armor, wielding the Ancient Ingot Saber.\n## @usage preload(\"res://assets/char_sunquan.gd\").new()\n\n@export var armed := true  ## 自动佩戴古锭刀 / auto-wield the Ancient Ingot Saber\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——碧眼紫髯、肤色微沉、蓝袍银甲\n\t## English: body & face — cyan eyes, purple beard, bronze-toned skin, blue robe\n\treturn {\n\t\t\"height\": 1.82, \"bulk\": 1.02, \"shoulder_w\": 1.05, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.82, 0.61, 0.45),\n\t\t\"robe\": Color(0.10, 0.18, 0.34), \"robe2\": Color(0.05, 0.09, 0.18),\n\t\t\"armor\": Color(0.32, 0.30, 0.34), \"metal\": 0.75,\n\t\t\"hair\": Color(0.28, 0.13, 0.30),\n\t\t\"belt_metal\": Color(0.80, 0.64, 0.28),\n\t\t\"beard\": \"purple\", \"brow\": \"angled\", \"eye\": \"normal\",\n\t\t\"headwear\": \"band\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——碧目虹膜环 ×2、紫金束发箍与金翅、\n\t##      吞头肩、青玉护心镜、玉带钩与靴缘；剪影为紫髯碧目\n\t##      蓝袍君主。\n\t## English: signature parts — cyan iris rings on both eyes, purple-gold\n\t##          hairband with wings, beast pauldrons, jade heart mirror,\n\t##          belt hook and boot cuffs; silhouette: a blue-robed lord\n\t##          with purple beard and cyan eyes.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold := Color(0.80, 0.64, 0.28)\n\tvar jade := Color(0.35, 0.62, 0.55)\n\tvar cyan := Color(0.20, 0.70, 0.60)\n\tvar armor: Color = C[\"armor\"]\n\tvar sh_x := H * 0.105 * B * float(C[\"shoulder_w\"])\n\t# —— 碧目：瞳周青碧虹膜环 ×2 / cyan iris rings around the pupils ——\n\t_torus(r[\"eye_l\"], hr * 0.050, hr * 0.030, Vector3(0, 0, hr * 0.088), cyan, Vector3(90, 0, 0), 0.1, 0.35)\n\t_torus(r[\"eye_r\"], hr * 0.050, hr * 0.030, Vector3(0, 0, hr * 0.088), cyan, Vector3(90, 0, 0), 0.1, 0.35)\n\t# —— 紫金束发箍 + 前额饰 + 金翅 ×2 / purple-gold hairband + wings ——\n\t_cyl(r[\"head\"], hr * 0.99, hr * 1.03, hr * 0.18, Vector3(0, hr * 1.08, 0), gold, Vector3.ZERO, 0.85, 0.3, 14)\n\t_box(r[\"head\"], Vector3(hr * 0.22, hr * 0.16, hr * 0.08), Vector3(0, hr * 1.10, hr * 0.90), jade)\n\t_box(r[\"head\"], Vector3(hr * 0.06, hr * 0.42, hr * 0.04), Vector3(-hr * 0.95, hr * 1.15, -hr * 0.10), gold, Vector3(0, 0, -30), 0.85, 0.3)\n\t_box(r[\"head\"], Vector3(hr * 0.06, hr * 0.42, hr * 0.04), Vector3(hr * 0.95, hr * 1.15, -hr * 0.10), gold, Vector3(0, 0, 30), 0.85, 0.3)\n\t# —— 兽面吞头肩 ×2 / beast pauldrons ——\n\tfor side in [-1.0, 1.0]:\n\t\t_sph(r[\"chest\"], H * 0.042 * B, Vector3(side * sh_x, H * 0.075, 0), armor, Vector3(1.15, 0.85, 1.15), 0.75, 0.45)\n\t\t_sph(r[\"chest\"], H * 0.010, Vector3(side * sh_x, H * 0.086, H * 0.038), gold, Vector3.ONE, 0.9, 0.25)\n\t# —— 青玉护心镜 / jade heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.028, H * 0.028, H * 0.012, Vector3(0, H * 0.045, H * 0.078), jade, Vector3(90, 0, 0), 0.2, 0.25, 12)\n\t# —— 腰间玉带钩 / jade belt hook ——\n\t_sph(r[\"hips\"], H * 0.014, Vector3(0, 0, H * 0.090), jade, Vector3.ONE, 0.1, 0.35)\n\t# —— 靴筒翻缘 ×2 / boot cuffs ——\n\tfor sfx in [\"l\", \"r\"]:\n\t\t_cyl(r[\"knee_\" + sfx], H * 0.030, H * 0.028, H * 0.04, Vector3(0, -H * 0.19, 0), C[\"robe2\"])\n\t# —— 深蓝大披风：江东之主的稳重剪影 / deep-blue big cape — the lord's poise\n\t_big_cape(r, C[\"robe2\"])\n\t# —— 武器：古锭刀 / auto-wield the ancient ingot saber ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_ancient_sword.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

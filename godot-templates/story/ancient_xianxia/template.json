@@ -1,0 +1,38 @@
+{
+  "id": "story/ancient_xianxia",
+  "name": "古风仙侠 / Ancient Xianxia",
+  "category": "story",
+  "description": "修仙者渡劫飞升的仙侠故事，山水仙境+御剑飞行+渡劫闪电，支持正道/魔道分支 / Xianxia tale of cultivation and ascension with fairy mountains, sword flight, tribulation lightning, and orthodox/demonic branches",
+  "default_duration": 90,
+  "fill_points": [
+    {
+      "name": "cultivator",
+      "type": "list",
+      "description": "修仙者设定（名称/道袍色/境界）/ Cultivator settings (name/robe color/realm)"
+    },
+    {
+      "name": "sect",
+      "type": "text",
+      "description": "门派设定（名称/标志色/氛围）/ Sect settings (name/signature color/atmosphere)"
+    },
+    {
+      "name": "cultivation_arc",
+      "type": "list",
+      "description": "修炼历程剧本（练气→筑基→金丹→元婴→渡劫）/ Cultivation arc script (Qi Refining→Foundation→Golden Core→Nascent Soul→Tribulation)"
+    },
+    {
+      "name": "tribulation",
+      "type": "text",
+      "description": "渡劫场景（类型/闪电颜色/粒子数）/ Tribulation scene (type/lightning color/particle count)"
+    },
+    {
+      "name": "romance",
+      "type": "list",
+      "description": "仙侠情感线（师徒/知己/仙凡恋）/ Romance line (master-disciple/soulmate/immortal-mortal love)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

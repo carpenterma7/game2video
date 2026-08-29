@@ -1,0 +1,12 @@
+{
+  "network": "Network connection failed. Please check if the core engine is running.",
+  "llmFailed": "AI model call failed. Please check API key and network.",
+  "godotNotFound": "Godot engine not found. Please configure the path in settings.",
+  "ffmpegNotFound": "FFmpeg not found. Please configure the path in settings.",
+  "renderFailed": "Render failed. Please check the detail log.",
+  "unknown": "Unknown error",
+  "loadFailed": "Failed to load",
+  "submitFailed": "Failed to submit",
+  "engineNotReady": "Core engine not ready, please retry later",
+  "retry": "Retry"
+}

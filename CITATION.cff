@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use game2video in your research, please cite it as below."
+title: "game2video: AI-Driven Game Engine Interactive Content Generation System"
+authors:
+  - family-names: "game2video"
+    given-names: "Team"
+type: software
+version: "0.1.0"
+date-released: "2026-07-07"
+license: PolyForm Noncommercial 1.0.0
+repository-code: "https://github.com/carpenterma7/game2video"
+keywords:
+  - ai
+  - video-generation
+  - game-engine
+  - godot
+  - llm
+  - dual-output

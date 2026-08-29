@@ -1,0 +1,38 @@
+{
+  "id": "story/workplace_drama",
+  "name": "职场故事 / Workplace Drama",
+  "category": "story",
+  "description": "职场晋升与项目攻坚，deadline倒计时与硬刚/圆滑/求助冲突选择 / Workplace promotion and project crunch with deadline countdown and confront/smooth/help conflict choices",
+  "default_duration": 70,
+  "fill_points": [
+    {
+      "name": "employee",
+      "type": "list",
+      "description": "主角员工设定（外观/性格）/ Protagonist employee settings"
+    },
+    {
+      "name": "colleagues",
+      "type": "list",
+      "description": "同事设定（盟友/对手）/ Colleague settings (ally/rival)"
+    },
+    {
+      "name": "project",
+      "type": "text",
+      "description": "核心项目设定（项目名/deadline天数）/ Core project settings"
+    },
+    {
+      "name": "conflicts",
+      "type": "list",
+      "description": "冲突事件场景（抢功/撤人，工位/会议室）/ Conflict scenes"
+    },
+    {
+      "name": "resolution",
+      "type": "list",
+      "description": "解决与结局场景（成功晋升/失败离职）/ Resolution & ending scenes"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

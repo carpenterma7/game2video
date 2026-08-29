@@ -1,0 +1,23 @@
+{
+  "id": "char_jiangwei",
+  "name": "姜维 / Jiang Wei",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "大将军",
+    "幼麟",
+    "束发金冠",
+    "马槊",
+    "麒麟儿",
+    "character"
+  ],
+  "description": "蜀汉大将军：年轻俊朗的麒麟儿，束发金冠靛蓝战袍银甲，手持马槊。The young commander of Shu: handsome prodigy with a gold-bound topknot crown, indigo robe and silver armor, wielding the horse lance.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_jiangwei.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_jiangwei\n## @name 姜维 / Jiang Wei\n## @category character\n## @tags 三国,蜀汉,大将军,幼麟,束发金冠,马槊,麒麟儿\n## @desc 蜀汉大将军：年轻俊朗的麒麟儿，束发金冠靛蓝战袍银甲，手持马槊。The young commander of Shu: handsome prodigy with a gold-bound topknot crown, indigo robe and silver armor, wielding the horse lance.\n## @usage preload(\"res://assets/char_jiangwei.gd\").new()\n\n@export var armed := true  ## 自动佩戴马槊 / auto-wield the horse lance\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——年轻俊朗、束发金冠、靛蓝袍银甲、无须朗目\n\t## English: body & face — young and handsome, gold topknot crown, indigo robe, silver armor, clean-shaven\n\treturn {\n\t\t\"height\": 1.84, \"bulk\": 0.98, \"shoulder_w\": 1.02, \"head_scale\": 0.98,\n\t\t\"skin\": Color(0.91, 0.77, 0.62),\n\t\t\"robe\": Color(0.16, 0.24, 0.38), \"robe2\": Color(0.10, 0.15, 0.26),\n\t\t\"armor\": Color(0.70, 0.73, 0.78), \"metal\": 0.80,\n\t\t\"hair\": Color(0.05, 0.04, 0.03),\n\t\t\"belt_metal\": Color(0.82, 0.66, 0.26),\n\t\t\"beard\": \"none\", \"brow\": \"angled\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"bun\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——束发金环冠（金环+冠顶+朱缨+正面宝珠）、\n\t##      胸甲银纹线×3、腰间绦带垂穗、银护腕×2 与裙摆甲片×3；\n\t##      剪影为金冠蓝袍的少年将军。\n\t## English: signature parts — gold topknot crown (ring + cap +\n\t##          crimson plume + front gem), chest silver lines x3,\n\t##          waist ribbon with tassel, silver bracers x2 and skirt\n\t##          plates x3; silhouette: gold-crowned young general\n\t##          in indigo.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar silver: Color = C[\"armor\"]\n\tvar gold: Color = C[\"belt_metal\"]\n\tvar crimson := Color(0.70, 0.14, 0.12)\n\t# —— 束发金环冠 / gold topknot ring crown ——\n\t_torus(r[\"head\"], hr * 0.26, hr * 0.05, Vector3(0, hr * 1.18, -hr * 0.18), gold, Vector3(90, 0, 0), 0.9, 0.3)\n\t_sph(r[\"head\"], hr * 0.16, Vector3(0, hr * 1.42, -hr * 0.20), gold, Vector3.ONE, 0.9, 0.3)\n\t# 正面宝珠 / front gem on the crown\n\t_sph(r[\"head\"], hr * 0.06, Vector3(0, hr * 1.28, hr * 0.36), Color(0.70, 0.20, 0.30), Vector3.ONE, 0.2, 0.3)\n\t# —— 朱缨 / crimson plume over the crown ——\n\t_cap(r[\"head\"], hr * 0.05, hr * 0.30, Vector3(0, hr * 1.60, -hr * 0.20), crimson, Vector3(8, 0, 0), 0.0, 0.95, 5)\n\t# —— 胸甲银纹线 ×3 / chest silver trim lines ——\n\tfor i: int in range(3):\n\t\tvar yy := H * (0.088 - i * 0.036)\n\t\t_box(r[\"chest\"], Vector3(H * 0.09, H * 0.008, H * 0.006),\n\t\t\tVector3(0, yy, H * 0.080), silver, Vector3(0, 0, 2 - i * 3), 0.9, 0.3)\n\t# —— 腰间绦带 + 垂穗 / waist ribbon with tassel ——\n\t_box(r[\"hips\"], Vector3(H * 0.014, H * 0.12, H * 0.008),\n\t\tVector3(-H * 0.046, -H * 0.02, H * 0.076), gold, Vector3(0, 0, -14))\n\t_cap(r[\"hips\"], H * 0.006, H * 0.05, Vector3(-H * 0.056, -H * 0.08, H * 0.072), gold, Vector3(8, 0, 0), 0.0, 0.7, 5)\n\t# —— 银护腕 ×2 / silver bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.024, H * 0.022, H * 0.045, Vector3(0, -H * 0.135, 0), silver, Vector3.ZERO, 0.9, 0.25)\n\t_cyl(r[\"elbow_r\"], H * 0.024, H * 0.022, H * 0.045, Vector3(0, -H * 0.135, 0), silver, Vector3.ZERO, 0.9, 0.25)\n\t# —— 裙摆甲片 ×3 / skirt plates ——\n\tfor i: int in range(3):\n\t\tvar px := (i - 1) * H * 0.055\n\t\tvar pz: float = H * 0.092 - abs(px) * 0.30\n\t\t_box(r[\"hips\"], Vector3(H * 0.050, H * 0.10, H * 0.012),\n\t\t\tVector3(px, -H * 0.16, pz), silver, Vector3.ZERO, 0.7, 0.4)\n\t# —— 武器：马槊 / auto-wield the horse lance ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_horse_lance.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

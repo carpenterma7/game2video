@@ -1,0 +1,139 @@
+{
+  "items": [
+    {
+      "id": "builtin_calm_ambient",
+      "name": "Calm Ambient",
+      "filename": "calm_ambient.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "calm",
+      "description": "平静的环境音乐，适合舒缓、冥想类视频 / Calm ambient pad, suitable for relaxation/meditation videos"
+    },
+    {
+      "id": "builtin_upbeat_corporate",
+      "name": "Upbeat Corporate",
+      "filename": "upbeat_corporate.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "upbeat",
+      "description": "欢快的企业激励音乐，适合商业展示 / Upbeat corporate music, suitable for business presentations"
+    },
+    {
+      "id": "builtin_emotional_piano",
+      "name": "Emotional Piano",
+      "filename": "emotional_piano.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "emotional",
+      "description": "情感钢琴风格，适合叙事、回忆类视频 / Emotional piano style, suitable for narrative/nostalgic videos"
+    },
+    {
+      "id": "builtin_technology_electronic",
+      "name": "Technology Electronic",
+      "filename": "technology_electronic.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "technology",
+      "description": "科技电子风格，适合科技、未来感视频 / Technology electronic style, suitable for tech/futuristic videos"
+    },
+    {
+      "id": "builtin_cinematic_dramatic",
+      "name": "Cinematic Dramatic",
+      "filename": "cinematic_dramatic.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "cinematic",
+      "description": "电影戏剧风格，适合史诗、震撼类视频 / Cinematic dramatic style, suitable for epic/impactful videos"
+    },
+    {
+      "id": "builtin_soundhelix_1",
+      "name": "Electric Pulse",
+      "filename": "soundhelix_song1.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "upbeat",
+      "description": "充满活力的电子节拍，适合动感、运动类视频 / Energetic electronic beats, suitable for dynamic/sports videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_2",
+      "name": "Digital Dreams",
+      "filename": "soundhelix_song2.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "technology",
+      "description": "数字科技风格电子乐，适合科技、产品展示 / Digital tech electronic, suitable for tech/product showcases (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_3",
+      "name": "Sunset Drive",
+      "filename": "soundhelix_song3.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "upbeat",
+      "description": "流行电子风格，适合旅行、Vlog 视频 / Pop electronic style, suitable for travel/vlog videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_4",
+      "name": "Midnight Chill",
+      "filename": "soundhelix_song4.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "calm",
+      "description": "深夜舒缓电子乐，适合夜景、放松类视频 / Late-night chill electronic, suitable for night scenes/relaxation (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_5",
+      "name": "Dance Floor",
+      "filename": "soundhelix_song5.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "upbeat",
+      "description": "舞曲风格电子乐，适合派对、庆祝类视频 / Dance-style electronic, suitable for party/celebration videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_6",
+      "name": "Circuit Breaker",
+      "filename": "soundhelix_song6.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "technology",
+      "description": "电路科技风格，适合编程、技术教程视频 / Circuit tech style, suitable for programming/tech tutorial videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_7",
+      "name": "Epic Horizon",
+      "filename": "soundhelix_song7.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "cinematic",
+      "description": "史诗电影风格，适合大场景、震撼类视频 / Epic cinematic style, suitable for grand scenes/impactful videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_8",
+      "name": "Neon Lights",
+      "filename": "soundhelix_song8.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "upbeat",
+      "description": "霓虹灯风格电子乐，适合都市、夜景类视频 / Neon-lights electronic, suitable for urban/night scenes (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_9",
+      "name": "Ocean Breeze",
+      "filename": "soundhelix_song9.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "calm",
+      "description": "海洋微风般舒缓电子乐，适合自然、风景类视频 / Ocean-breeze chill electronic, suitable for nature/landscape videos (~5min)"
+    },
+    {
+      "id": "builtin_soundhelix_10",
+      "name": "Future City",
+      "filename": "soundhelix_song10.mp3",
+      "format": "mp3",
+      "source": "builtin",
+      "category": "technology",
+      "description": "未来城市风格电子乐，适合科幻、未来感视频 / Future-city electronic, suitable for sci-fi/futuristic videos (~5min)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "soldier_wei",
+  "name": "魏兵 / Wei Soldier",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "character",
+    "soldier",
+    "wei",
+    "army",
+    "heavy",
+    "角色",
+    "兵卒",
+    "魏国",
+    "军阵"
+  ],
+  "description": "魏国重甲步卒：黑铁甲、重盔护颈、腰甲垂片；armed=true（默认）时持方天画戟。",
+  "params": {},
+  "usage": "var s := preload(\"res://assets/soldier_wei.gd\").new(); add_child(s)",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   soldier_wei\n## @name 魏兵 / Wei Soldier\n## @category character\n## @tags character,soldier,wei,army,heavy,角色,兵卒,魏国,军阵\n## @desc 魏国重甲步卒：黑铁甲、重盔护颈、腰甲垂片；armed=true（默认）时持方天画戟。\n## @usage var s := preload(\"res://assets/soldier_wei.gd\").new(); add_child(s)\n\n@export var armed := true   ## 持械开关（方天画戟）/ arm with Fangtian halberd\n\nfunc _define() -> Dictionary:\n\t## 中文：魏兵体貌——黑铁重甲、威武凝重\n\t## English: Wei footman look — black iron heavy armor, imposing\n\treturn {\n\t\t\"height\": 1.8, \"bulk\": 1.06, \"head_scale\": 1.0, \"shoulder_w\": 1.06,\n\t\t\"robe\": Color(0.15, 0.15, 0.17), \"robe2\": Color(0.1, 0.1, 0.12),\n\t\t\"armor\": Color(0.18, 0.19, 0.23), \"metal\": 0.8,\n\t\t\"hair\": Color(0.07, 0.06, 0.05), \"beard\": \"none\",\n\t\t\"brow\": \"thick\", \"eye\": \"narrow\", \"headwear\": \"helmet\",\n\t\t\"armor_on\": true, \"belt_metal\": Color(0.4, 0.42, 0.47),\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\tvar head: Node3D = r[\"head\"]\n\tvar neck: Node3D = r[\"neck\"]\n\tvar chest: Node3D = r[\"chest\"]\n\tvar hips: Node3D = r[\"hips\"]\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062\n\tvar iron: Color = C[\"armor\"]\n\t# 1-2 护颈甲裙两层（颈部环片）/ neck guard skirts, two rings\n\t_torus(neck, hr * 0.62, hr * 0.14, Vector3(0, -hr * 0.1, 0), iron * 0.9, Vector3(90, 0, 0), 0.7, 0.4)\n\t_torus(neck, hr * 0.78, hr * 0.12, Vector3(0, -hr * 0.32, 0), iron * 0.85, Vector3(90, 0, 0), 0.7, 0.4)\n\t# 3-4 面颊护片×2 / cheek guards\n\t_sph(head, hr * 0.34, Vector3(-hr * 0.78, hr * 0.5, hr * 0.15), iron, Vector3(0.6, 1.0, 0.9), 0.8, 0.4)\n\t_sph(head, hr * 0.34, Vector3(hr * 0.78, hr * 0.5, hr * 0.15), iron, Vector3(0.6, 1.0, 0.9), 0.8, 0.4)\n\t# 5-6 肩甲外延片×2 / extended pauldron plates\n\t_box(chest, Vector3(0.09, 0.05, 0.16), Vector3(-H * 0.135, H * 0.075, 0), iron, Vector3(0, 0, 10), 0.8, 0.4)\n\t_box(chest, Vector3(0.09, 0.05, 0.16), Vector3(H * 0.135, H * 0.075, 0), iron, Vector3(0, 0, -10), 0.8, 0.4)\n\t# 7 胸甲中脊浮雕条 / chest ridge relief\n\t_box(chest, Vector3(0.02, 0.1, 0.015), Vector3(0, H * 0.05, H * 0.062),\n\t\tColor(0.25, 0.26, 0.3), Vector3.ZERO, 0.85, 0.3)\n\t# 8-9 胸甲圆钉×2 / chest studs\n\t_sph(chest, H * 0.012, Vector3(-H * 0.04, H * 0.08, H * 0.062), Color(0.25, 0.26, 0.3), Vector3.ONE, 0.85, 0.3)\n\t_sph(chest, H * 0.012, Vector3(H * 0.04, H * 0.08, H * 0.062), Color(0.25, 0.26, 0.3), Vector3.ONE, 0.85, 0.3)\n\t# 10-13 腰甲垂片×4（前腰弧排）/ waist tassets, four plates\n\tfor i in range(4):\n\t\tvar x := -0.1 + i * 0.066\n\t\t_box(hips, Vector3(0.062, H * 0.13, 0.02), Vector3(x * H, -H * 0.03, H * 0.068),\n\t\t\tiron * 0.95, Vector3(-x * 30.0, 0, 0), 0.75, 0.45)\n\t# 14-15 铁护腕环×2 / iron bracers\n\t_cyl(r[\"arm_l\"], H * 0.036, H * 0.034, H * 0.1, Vector3(0, -H * 0.1, 0), iron, Vector3.ZERO, 0.75, 0.4, 8)\n\t_cyl(r[\"arm_r\"], H * 0.036, H * 0.034, H * 0.1, Vector3(0, -H * 0.1, 0), iron, Vector3.ZERO, 0.75, 0.4, 8)\n\t# 中文：持械——方天画戟 / armed with Fangtian halberd\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_fangtian_halberd.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "fx_fire_raid",
+  "name": "火攻连营 / Fire Raid on the Camp",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "fire",
+    "raid",
+    "burn",
+    "camp",
+    "特效",
+    "火攻",
+    "连营",
+    "火海"
+  ],
+  "description": "火攻连营：多点火柱错落爆发、黑烟滚腾、火星四溅、橙红热浪光环层层扩散。/ Fire raid on a camped army: fire pillars bursting in stagger, rolling black smoke, flying sparks and waves of orange heat rings.",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_fire_raid.gd\").new(); fx.position = camp_center; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_fire_raid\n## @name 火攻连营 / Fire Raid on the Camp\n## @category fx\n## @tags fx,fire,raid,burn,camp,特效,火攻,连营,火海\n## @desc 火攻连营：多点火柱错落爆发、黑烟滚腾、火星四溅、橙红热浪光环层层扩散。/ Fire raid on a camped army: fire pillars bursting in stagger, rolling black smoke, flying sparks and waves of orange heat rings.\n## @usage var fx := preload(\"res://assets/fx_fire_raid.gd\").new(); fx.position = camp_center; add_child(fx)\n\nfunc _ready() -> void:\n\tlife = 2.6\n\tvar orange := Color(1.0, 0.45, 0.12)\n\tvar yellow := Color(1.0, 0.8, 0.3)\n\t# ===== 多点火柱（错落爆发）/ fire pillars bursting in stagger\n\tvar spots: Array[Vector3] = [\n\t\tVector3(0, 0, 0), Vector3(1.6, 0, -1.2), Vector3(-1.8, 0, 0.9),\n\t\tVector3(0.8, 0, 1.6), Vector3(-1.1, 0, -1.7),\n\t]\n\tfor i in range(spots.size()):\n\t\tvar sp: Vector3 = spots[i]\n\t\tvar delay := i * 0.14\n\t\t# 外焰锥 / outer flame cone\n\t\tvar cone := _cyl(self, 0.0, 0.34, 2.6, sp + Vector3(0, 1.3, 0), orange)\n\t\tcone.material_override = _glow(orange, 2.4)\n\t\tcone.scale = Vector3(1.0, 0.05, 1.0)\n\t\t# 内焰锥 / inner flame cone\n\t\tvar inner := _cyl(self, 0.0, 0.2, 1.9, sp + Vector3(0, 0.95, 0), yellow)\n\t\tinner.material_override = _glow(yellow, 3.0)\n\t\tinner.scale = Vector3(1.0, 0.05, 1.0)\n\t\tvar twc := create_tween()\n\t\ttwc.tween_interval(delay)\n\t\ttwc.tween_property(cone, \"scale:y\", 1.0, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)\n\t\tvar twi := create_tween()\n\t\ttwi.tween_interval(delay)\n\t\ttwi.tween_property(inner, \"scale:y\", 1.0, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)\n\t\t# 每点火点小闪 / small flash per spot\n\t\t_flash(self, sp + Vector3(0, 0.3, 0), 0.4, yellow, 0.2)\n\t# ===== 黑烟滚腾 / rolling black smoke\n\t_smoke(self, Vector3(0, 1.2, 0), 26, Color(0.12, 0.11, 0.1), 2.2, 2.2, 0.9)\n\t_smoke(self, Vector3(1.6, 1.0, -1.2), 16, Color(0.16, 0.14, 0.12), 1.8, 1.9, 0.7)\n\t_smoke(self, Vector3(-1.8, 1.0, 0.9), 16, Color(0.15, 0.13, 0.11), 1.8, 1.9, 0.7)\n\t# ===== 火星四溅 / flying sparks\n\t_sparks(self, Vector3(0, 0.6, 0), 34, Color(1.0, 0.6, 0.2), 7.0, Vector3(0, -7, 0), 1.1, 0.05)\n\t_sparks(self, Vector3(1.6, 0.5, -1.2), 18, Color(1.0, 0.5, 0.15), 6.0, Vector3(0, -7, 0), 0.9, 0.04)\n\t_sparks(self, Vector3(-1.8, 0.5, 0.9), 18, Color(1.0, 0.55, 0.18), 6.0, Vector3(0, -7, 0), 0.9, 0.04)\n\t# ===== 热浪光环（半透明橙环错峰扩散）/ heat-wave rings expanding in waves\n\tfor i in range(3):\n\t\tvar rg := _torus(self, 0.2, 0.16, Vector3(0, 0.05, 0), orange)\n\t\tvar hm := _glow(Color(1.0, 0.5, 0.2), 1.2)\n\t\thm.albedo_color.a = 0.4\n\t\trg.material_override = hm\n\t\trg.scale = Vector3.ONE * 0.3\n\t\tvar twh := create_tween()\n\t\ttwh.tween_interval(0.2 + i * 0.3)\n\t\ttwh.tween_property(rg, \"scale\", Vector3.ONE * 14.0, 0.9).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)\n\t\ttwh.parallel().tween_property(hm, \"albedo_color:a\", 0.0, 0.9)\n",
+  "source": "builtin"
+}

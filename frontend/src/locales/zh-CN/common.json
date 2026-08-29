@@ -1,0 +1,50 @@
+{
+  "button": {
+    "generate": "生成",
+    "cancel": "取消",
+    "download": "下载",
+    "delete": "删除",
+    "retry": "重试",
+    "confirm": "确认",
+    "save": "保存",
+    "test": "测试",
+    "play": "试玩",
+    "fullscreen": "全屏",
+    "back": "返回",
+    "refresh": "刷新",
+    "actions": "操作"
+  },
+  "status": {
+    "queued": "排队中",
+    "agent": "AI 生成代码",
+    "test": "测试修复",
+    "render": "录制导出",
+    "postprocess": "后期合成",
+    "done": "已完成",
+    "failed": "失败",
+    "story": "故事分析",
+    "asset_gen": "素材生成"
+  },
+  "nav": {
+    "home": "创作",
+    "projects": "项目",
+    "studio": "创作工作台",
+    "aiModel": "AI模型",
+    "voice": "语音",
+    "runtime": "引擎及模块",
+    "materials": "素材",
+    "bgmLibrary": "BGM音乐",
+    "resources": "资源",
+    "settings": "设置"
+  },
+  "lang": {
+    "label": "语言",
+    "zh": "中文",
+    "en": "English"
+  },
+  "theme": {
+    "light": "亮色模式",
+    "dark": "暗色模式",
+    "toggle": "切换主题"
+  }
+}

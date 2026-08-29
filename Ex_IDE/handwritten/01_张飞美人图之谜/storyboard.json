@@ -1,0 +1,64 @@
+{
+  "title": "张飞美人图之谜",
+  "description": "猛张飞帐内熏香画美人的爆笑野史：探子夜探大帐惊见兰花指，曹操不信亲自潜入，看画看到被擒 / A hilarious folk history: spies catch fierce Zhang Fei painting beauties with incense in his tent; Cao Cao sneaks in to verify and gets captured mid-admiration",
+  "template": "",
+  "total_duration": 104.0,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "name": "黄昏蜀军大营",
+      "duration": 13.0,
+      "camera": {"mode": "aerial_push", "target": "camp"},
+      "narration": "世人都说张翼德是一声吼断当阳桥的黑脸莽夫。可最近蜀军大营流传一个诡异传说——每到深夜，张将军帐中总会飘出一股香味儿。"
+    },
+    {
+      "id": "scene_2",
+      "name": "探子夜潜",
+      "duration": 13.0,
+      "camera": {"mode": "follow_low", "target": "spy"},
+      "narration": "曹丞相的探子王二狗奉命摸底。他猫腰溜到张飞帐前，一股浓烈熏香把他顶了个跟头：好家伙，这味儿比我娘的桂花糕还冲！"
+    },
+    {
+      "id": "scene_3",
+      "name": "帐内揭秘",
+      "duration": 13.0,
+      "camera": {"mode": "closeup", "target": "painting"},
+      "narration": "帐内景象让王二狗怀疑人生：黑脸虬髯的张将军翘着兰花指，笔蘸朱砂细描美人。眉如远山，眼含秋水——画得比绣娘还秀气！"
+    },
+    {
+      "id": "scene_4",
+      "name": "刘备闯帐",
+      "duration": 13.0,
+      "camera": {"mode": "shot_reverse", "target": "liubei"},
+      "narration": "刘备掀帘进帐议事，被熏香呛得连退三步：贤弟！你烧了十斤沉香吗？张飞头也不抬：大哥，杀气太重，得用香气压一压。"
+    },
+    {
+      "id": "scene_5",
+      "name": "曹操大笑",
+      "duration": 13.0,
+      "camera": {"mode": "orbit", "target": "caocao"},
+      "narration": "王二狗逃回许都：丞相！张飞天天在帐里画美人！曹操拍案大笑：荒谬！本丞相宁可相信他一顿吃了一头牛！"
+    },
+    {
+      "id": "scene_6",
+      "name": "夜探大营",
+      "duration": 13.0,
+      "camera": {"mode": "follow_moon", "target": "caocao"},
+      "narration": "笑着笑着曹操突然眯眼：万一美人图里藏着蜀军布防图呢？当夜，说干就干，曹丞相蒙上面巾亲自潜入张飞大营。"
+    },
+    {
+      "id": "scene_7",
+      "name": "看画被擒",
+      "duration": 13.0,
+      "camera": {"mode": "push_shake", "target": "zhangfei"},
+      "narration": "帐内四壁挂满美人图。曹操正看得入神，一只蒲扇般的大手把他拎了起来：好你个曹贼，竟敢偷看本将军的画！"
+    },
+    {
+      "id": "scene_8",
+      "name": "凯旋游营",
+      "duration": 13.0,
+      "camera": {"mode": "wide_orbit_closeup", "target": "trio"},
+      "narration": "就这样，曹操成了三国史上第一个看画展看到被抓的枭雄。谁也想不到，最猛的将军手里，握着最温柔的一支笔！"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "char_guanyu",
+  "name": "关羽 / Guan Yu",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "五虎将",
+    "武圣",
+    "青龙偃月刀",
+    "长髯",
+    "character"
+  ],
+  "description": "蜀汉武圣：面如重枣、卧蚕眉、丹凤眼、二尺长髯，绿战袍青铜甲，手持青龙偃月刀。The Saint of War: jujube-red face, thick brows, phoenix eyes, two-chi beard, green robe with bronze armor and the Green Dragon Crescent Blade.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_guanyu.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_guanyu\n## @name 关羽 / Guan Yu\n## @category character\n## @tags 三国,蜀汉,五虎将,武圣,青龙偃月刀,长髯\n## @desc 蜀汉武圣：面如重枣、卧蚕眉、丹凤眼、二尺长髯，绿战袍青铜甲，手持青龙偃月刀。The Saint of War: jujube-red face, thick brows, phoenix eyes, two-chi beard, green robe with bronze armor and the Green Dragon Crescent Blade.\n## @usage preload(\"res://assets/char_guanyu.gd\").new()\n\n@export var armed := true  ## 自动佩戴青龙偃月刀 / auto-wield the Green Dragon Crescent Blade\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——面如重枣、卧蚕眉、丹凤眼、二尺长髯、绿袍\n\t## English: body & face — jujube-red skin, thick brows, phoenix eyes, long beard, green robe\n\treturn {\n\t\t\"height\": 1.96, \"bulk\": 1.10, \"shoulder_w\": 1.10, \"head_scale\": 1.05,\n\t\t\"skin\": Color(0.62, 0.28, 0.20),\n\t\t\"robe\": Color(0.13, 0.36, 0.16), \"robe2\": Color(0.07, 0.22, 0.10),\n\t\t\"armor\": Color(0.30, 0.26, 0.18), \"metal\": 0.70,\n\t\t\"hair\": Color(0.05, 0.04, 0.03),\n\t\t\"belt_metal\": Color(0.80, 0.62, 0.24),\n\t\t\"beard\": \"long\", \"brow\": \"thick\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"band\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——二尺长髯主绺与侧须、绿袍斜襟、护心镜、\n\t##      缚袖与下摆甲片；剪影特征为红脸长髯绿袍大刀。\n\t## English: signature parts — two-chi beard strand with side whiskers,\n\t##          crossed green lapels, heart mirror, bound sleeves and skirt\n\t##          plates; silhouette: red face, long beard, green robe, huge blade.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold := Color(0.80, 0.62, 0.24)\n\tvar green: Color = C[\"robe\"]\n\tvar dark: Color = C[\"robe2\"]\n\t# —— 二尺长髯：主绺垂胸 + 两绺侧须 / two-chi beard, main strand + side ——\n\t_cap(r[\"head\"], hr * 0.36, hr * 3.4, Vector3(0, hr * 0.10, hr * 0.55), C[\"hair\"], Vector3(152, 0, 0), 0.0, 0.95, 8)\n\t_cap(r[\"head\"], hr * 0.09, hr * 1.6, Vector3(-hr * 0.30, hr * 0.12, hr * 0.52), C[\"hair\"], Vector3(156, 0, -10), 0.0, 0.95, 6)\n\t_cap(r[\"head\"], hr * 0.09, hr * 1.6, Vector3(hr * 0.30, hr * 0.12, hr * 0.52), C[\"hair\"], Vector3(156, 0, 10), 0.0, 0.95, 6)\n\t# —— 额前抹额 / dark forehead band ——\n\t_box(r[\"head\"], Vector3(hr * 1.5, hr * 0.10, hr * 0.20), Vector3(0, hr * 1.05, hr * 0.55), dark)\n\t# —— 绿袍斜襟 ×2 / crossed green lapels ——\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.26, H * 0.010), Vector3(-H * 0.045, H * 0.01, H * 0.055), green, Vector3(0, 0, 26))\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.26, H * 0.010), Vector3(H * 0.045, H * 0.01, H * 0.055), green, Vector3(0, 0, -26))\n\t# —— 青铜护心镜 / bronze heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.030, H * 0.030, H * 0.012, Vector3(0, H * 0.045, H * 0.078), gold, Vector3(90, 0, 0), 0.9, 0.25, 12)\n\t# —— 腰带玉钩 / belt jade hook ——\n\t_sph(r[\"hips\"], H * 0.014, Vector3(0, 0, H * 0.092), gold, Vector3.ONE, 0.85, 0.3)\n\t# —— 袖口缚带 ×2 / bound sleeves ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.030, Vector3(0, -H * 0.135, 0), dark)\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.030, Vector3(0, -H * 0.135, 0), dark)\n\t# —— 战袍下摆甲片 ×3 / skirt armor plates ——\n\tfor i in range(3):\n\t\tvar px := (i - 1) * H * 0.055\n\t\t_box(r[\"hips\"], Vector3(H * 0.050, H * 0.10, H * 0.012),\n\t\t\tVector3(px, -H * 0.16, H * 0.092 - abs(px) * 0.30), C[\"armor\"], Vector3.ZERO, 0.5, 0.5)\n\t# —— 墨绿大披风：武圣的宏大剪影 / dark-green big cape — grand silhouette\n\t_big_cape(r, C[\"robe2\"])\n\t# —— 武器：青龙偃月刀 / auto-wield the guandao ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_guandao.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

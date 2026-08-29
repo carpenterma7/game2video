@@ -1,0 +1,170 @@
+; ============================================================================
+; main.tscn — 职场故事主场景 / Workplace Drama Main Scene
+; 模板 / Template: story/workplace_drama
+; 双输出：视频模式（工位/会议室+表情特写+deadline倒计时）+ 游戏模式（硬刚/圆滑/求助选择）
+; Dual output: video (workstation/meeting + close-up + deadline) + game (confront/smooth/help)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光 / Directional light
+;   ├── WorldEnvironment       — 世界环境 / World environment
+;   ├── Characters (Node)      — 角色容器（AI 填充员工）/ Character container (AI fills)
+;   ├── Office (Node3D)        — 办公室装饰容器（工位/桌椅）/ Office decor container
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框 / Dialogue box
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   ├── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   │   ├── CountdownLabel (Label)      — deadline倒计时（天）/ Deadline countdown (days)
+;   │   └── RelationLabel (Label)       — 职场关系值 / Workplace relationship value
+;   ├── ChoiceLayer (CanvasLayer) — 选择按钮层 / Choice button layer
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐 / Background music
+;   ├── Cinematic (Node)          — 视频编排 / Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑 / Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=5 format=3 uid="uid://bworkpldrama001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[sub_resource type="Environment" id="env_1"]
+; 环境配置：办公室冷白光 / Environment: office cool white light
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.35, 0.4, 1)
+ambient_light_energy = 0.6
+fog_enabled = false
+tonemap_mode = 2
+adjustment_enabled = true
+adjustment_brightness = 0.95
+adjustment_contrast = 1.05
+adjustment_saturation = 0.85
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：中景 / Main camera: medium shot
+position = Vector3(0, 2.5, 6)
+rotation = Vector3(-0.349066, 0, 0)
+fov = 45.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+; 方向光：办公室日光灯模拟 / Directional light: office fluorescent sim
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.523599, 0)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+; 世界环境节点 / World environment node
+environment = SubResource("env_1")
+
+[node name="Characters" type="Node" parent="."]
+; 角色容器节点（员工在 _spawn_characters() 中动态添加）
+; Character container (employees added dynamically in _spawn_characters())
+
+[node name="Office" type="Node3D" parent="."]
+; 办公室装饰容器（工位/桌椅在 _build_office() 中动态生成）
+; Office decor container (desks/chairs created in _build_office())
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器 / Animation player
+
+[node name="UI" type="CanvasLayer" parent="."]
+; UI 覆盖层 / UI overlay layer
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+; 对话框（底部锚定，支持 BBCode）/ Dialogue box (bottom anchored, BBCode enabled)
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+; 说话者名称标签 / Speaker name label
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(1, 0.9, 0.5, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 旁白文字（顶部居中）/ Narration text (top centered)
+anchor_left = 0.2
+anchor_top = 0.05
+anchor_right = 0.8
+anchor_bottom = 0.12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.9, 0.9, 0.9, 0)
+
+[node name="CountdownLabel" type="Label" parent="UI"]
+; deadline倒计时（右上角，红色警示）/ Deadline countdown (top-right, red alert)
+anchor_left = 0.75
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.08
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+modulate = Color(1.0, 0.4, 0.4, 0.95)
+
+[node name="RelationLabel" type="Label" parent="UI"]
+; 职场关系值（左上角）/ Workplace relationship value (top-left)
+anchor_left = 0.02
+anchor_top = 0.02
+anchor_right = 0.25
+anchor_bottom = 0.08
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(0.6, 0.9, 1.0, 0.95)
+
+[node name="ChoiceLayer" type="CanvasLayer" parent="."]
+; 选择按钮层（硬刚/圆滑/求助选项在此动态添加）/ Choice button layer
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器 / Background music player
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

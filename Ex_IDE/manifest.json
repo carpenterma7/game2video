@@ -1,0 +1,53 @@
+{
+  "01_张飞美人图之谜": {
+    "render_id": "efd1d78a-58d6-4590-a3e1-d3b3fa0c63ae",
+    "video": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/videos/01_张飞美人图之谜.mp4",
+    "tts_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/tts/01_张飞美人图之谜",
+    "project_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/projects/01_张飞美人图之谜",
+    "story": "01_张飞美人图之谜",
+    "status": "done",
+    "cost_cny": 0.0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "elapsed_seconds": 101.1,
+    "generated_at": "2026-08-27T23:27:37.577871"
+  },
+  "02_三英战吕布之兵器大赏": {
+    "story": "02_三英战吕布之兵器大赏",
+    "status": "failed",
+    "error": "[Errno 13] Permission denied: '/Users/chuanjunma/Downloads/game2video/Ex_IDE/videos/02_三英战吕布之兵器大赏.mp4'",
+    "generated_at": "2026-08-28T09:32:55.339957"
+  },
+  "03_三国武将肾虚大乱斗": {
+    "render_id": "859c7eb7-2364-4ca8-9140-229c3b98c410",
+    "video": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/videos/03_三国武将肾虚大乱斗.mp4",
+    "tts_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/tts/03_三国武将肾虚大乱斗",
+    "project_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/projects/03_三国武将肾虚大乱斗",
+    "story": "03_三国武将肾虚大乱斗",
+    "status": "done",
+    "cost_cny": 0.0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "elapsed_seconds": 138.6,
+    "generated_at": "2026-08-28T09:18:01.445877"
+  },
+  "04_三国西游联合大阅兵": {
+    "render_id": "45e51e16-81dd-4e08-9f8c-0721e6b97d87",
+    "video": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/videos/04_三国西游联合大阅兵.mp4",
+    "tts_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/tts/04_三国西游联合大阅兵",
+    "project_dir": "/Users/chuanjunma/Downloads/game2video/Ex_IDE/projects/04_三国西游联合大阅兵",
+    "story": "04_三国西游联合大阅兵",
+    "status": "done",
+    "cost_cny": 0.0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "elapsed_seconds": 146.4,
+    "generated_at": "2026-08-28T10:11:03.084950"
+  }
+}

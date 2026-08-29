@@ -1,0 +1,245 @@
+/**
+ * index.css - 高级紫科幻主题全局样式 / Premium Purple Sci-Fi Theme Global Styles
+ *
+ * 中文：全局背景过渡 + 玻璃态毛玻璃 + 渐变按钮 + 发光阴影 + 紫色滚动条。
+ *      data-theme 属性由 main.tsx 根据 themeMode 设置到 <html> 上。
+ * English: Global background transition + glassmorphism + gradient buttons +
+ *          glow shadows + purple scrollbars.
+ *          data-theme attribute is set on <html> by main.tsx based on themeMode.
+ */
+
+/* ================================================================
+ * 基础 / Base
+ * ================================================================ */
+
+/* 中文：body 背景过渡，切换主题时平滑变化 / English: smooth body background transition */
+body {
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 中文：antd App 容器最小高度 / English: antd App container min-height */
+.ant-app {
+  min-height: 100vh;
+}
+
+/* ================================================================
+ * 暗色模式背景 / Dark mode background
+ * 中文：深色背景带微弱紫色调，增加神秘太空感
+ * English: dark background with subtle purple tint for mysterious space feel
+ * ================================================================ */
+html[data-theme='dark'] body {
+  background: linear-gradient(180deg, #0e0a14 0%, #161021 50%, #0e0a14 100%);
+}
+
+/* ================================================================
+ * 主按钮：渐变背景 + 发光阴影 / Primary button: gradient + glow
+ * ================================================================ */
+
+/* 中文：主按钮高级紫渐变 + 发光（排除 ghost 和 disabled）/ English: primary button gradient + glow (exclude ghost/disabled) */
+.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled) {
+  background: linear-gradient(135deg, #722ed1 0%, #531dab 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(114, 46, 209, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.3s ease !important;
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.25);
+}
+
+/* 中文：确保按钮内子元素文字也为白色 / English: ensure child element text is also white */
+.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled) span {
+  color: #fff !important;
+}
+
+/* 中文：悬停时发光增强 + 微微上浮 / English: hover glow intensifies + slight lift */
+.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):hover {
+  background: linear-gradient(135deg, #9254de 0%, #722ed1 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 0 20px rgba(114, 46, 209, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+/* 中文：按下时收缩 / English: press down */
+.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):active {
+  transform: translateY(0) !important;
+  box-shadow: 0 0 8px rgba(114, 46, 209, 0.3) !important;
+}
+
+/* 中文：危险按钮渐变 / English: danger button gradient */
+.ant-btn-dangerous.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled) {
+  background: linear-gradient(135deg, #ff4d6d 0%, #cc3a55 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 0 12px rgba(255, 77, 109, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+.ant-btn-dangerous.ant-btn-primary:not(.ant-btn-background-ghost):not(:disabled):hover {
+  background: linear-gradient(135deg, #ff6d8a 0%, #e04461 100%) !important;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.6), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* ================================================================
+ * 玻璃态卡片 / Glassmorphism cards
+ * 中文：半透明背景 + backdrop-filter 毛玻璃效果
+ * English: semi-transparent background + backdrop-filter blur
+ * ================================================================ */
+
+html[data-theme='dark'] .ant-card {
+  background: rgba(28, 22, 38, 0.72) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(114, 46, 209, 0.15) !important;
+}
+
+html[data-theme='light'] .ant-card {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-color: rgba(114, 46, 209, 0.18) !important;
+}
+
+/* 中文：卡片悬停时边框微亮 / English: card border glows on hover */
+html[data-theme='dark'] .ant-card:hover {
+  border-color: rgba(114, 46, 209, 0.3) !important;
+}
+html[data-theme='light'] .ant-card:hover {
+  border-color: rgba(114, 46, 209, 0.35) !important;
+}
+
+/* ================================================================
+ * 玻璃态 Sider / Glassmorphism sider
+ * ================================================================ */
+
+html[data-theme='dark'] .ant-layout-sider {
+  background: rgba(18, 14, 26, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+html[data-theme='light'] .ant-layout-sider {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ================================================================
+ * 玻璃态 Header / Glassmorphism header
+ * ================================================================ */
+
+html[data-theme='dark'] .ant-layout-header {
+  background: rgba(22, 18, 32, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: rgba(114, 46, 209, 0.12) !important;
+}
+
+html[data-theme='light'] .ant-layout-header {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: rgba(114, 46, 209, 0.15) !important;
+}
+
+/* ================================================================
+ * 输入框聚焦发光 / Input focus glow
+ * 中文：聚焦时外发光为高级紫
+ * English: focus outline glows premium purple
+ * ================================================================ */
+
+html[data-theme='dark'] .ant-input:focus,
+html[data-theme='dark'] .ant-input-focused,
+html[data-theme='dark'] .ant-input-affix-wrapper-focused,
+html[data-theme='dark'] .ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 2px rgba(114, 46, 209, 0.15), 0 0 12px rgba(114, 46, 209, 0.2) !important;
+}
+
+html[data-theme='light'] .ant-input:focus,
+html[data-theme='light'] .ant-input-focused,
+html[data-theme='light'] .ant-input-affix-wrapper-focused,
+html[data-theme='light'] .ant-select-focused .ant-select-selector {
+  box-shadow: 0 0 0 2px rgba(114, 46, 209, 0.12), 0 0 10px rgba(114, 46, 209, 0.15) !important;
+}
+
+/* ================================================================
+ * Tabs 选中项发光 / Tabs active glow
+ * ================================================================ */
+
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  text-shadow: 0 0 8px rgba(114, 46, 209, 0.4);
+}
+
+/* 中文：Tabs 下划线发光 / English: tabs ink bar glow */
+.ant-tabs-ink-bar {
+  box-shadow: 0 0 6px rgba(114, 46, 209, 0.5);
+}
+
+/* ================================================================
+ * 菜单选中项发光 / Menu selected item glow
+ * ================================================================ */
+
+.ant-menu-item-selected {
+  text-shadow: 0 0 6px rgba(114, 46, 209, 0.3);
+}
+
+/* ================================================================
+ * 滚动条 / Scrollbars
+ * 中文：高级紫风格滚动条
+ * English: premium purple style scrollbars
+ * ================================================================ */
+
+html[data-theme='dark'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #15121c;
+}
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(114, 46, 209, 0.35);
+  border-radius: 4px;
+}
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 46, 209, 0.55);
+}
+
+html[data-theme='light'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(114, 46, 209, 0.3);
+  border-radius: 4px;
+}
+html[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 46, 209, 0.45);
+}
+
+/* ================================================================
+ * 进度条发光 / Progress bar glow
+ * ================================================================ */
+
+.ant-progress-bg {
+  box-shadow: 0 0 8px rgba(114, 46, 209, 0.4);
+}
+
+/* ================================================================
+ * Tag 发光 / Tag glow
+ * 中文：紫色和绿色 Tag 轻微发光
+ * English: purple and green tags glow subtly
+ * ================================================================ */
+
+.ant-tag-purple {
+  box-shadow: 0 0 6px rgba(114, 46, 209, 0.25);
+}
+.ant-tag-magenta {
+  box-shadow: 0 0 6px rgba(114, 46, 209, 0.2);
+}
+/* 暗色模式：霓虹绿发光 / Dark mode: neon green glow */
+html[data-theme='dark'] .ant-tag-green {
+  box-shadow: 0 0 6px rgba(0, 255, 136, 0.2);
+}
+/* 亮色模式：标准深绿发光（白底可见）/ Light mode: standard green glow (visible on white) */
+html[data-theme='light'] .ant-tag-green {
+  box-shadow: 0 0 6px rgba(56, 158, 13, 0.2);
+}

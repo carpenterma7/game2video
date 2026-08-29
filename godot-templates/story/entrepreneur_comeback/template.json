@@ -1,0 +1,38 @@
+{
+  "id": "story/entrepreneur_comeback",
+  "name": "创业逆袭 / Entrepreneur Comeback",
+  "category": "story",
+  "description": "创业失败到逆袭，办公室场景切换与数据图表动画，支持投资决策选择 / From startup failure to comeback with office scene switching and data charts, investment choices",
+  "default_duration": 80,
+  "fill_points": [
+    {
+      "name": "founder",
+      "type": "list",
+      "description": "创始人设定（外观/性格/背景）/ Founder settings"
+    },
+    {
+      "name": "startup_idea",
+      "type": "text",
+      "description": "创业项目设定（项目描述/估值起点）/ Startup project description"
+    },
+    {
+      "name": "obstacles",
+      "type": "list",
+      "description": "障碍事件（资金/团队/竞品）/ Obstacle scenes (funding/team/competitor)"
+    },
+    {
+      "name": "breakthrough",
+      "type": "list",
+      "description": "突破点场景（路演/产品发布高潮）/ Breakthrough scenes (roadshow/launch)"
+    },
+    {
+      "name": "outcome",
+      "type": "list",
+      "description": "结局场景（成功发布/失败终结）/ Ending scenes (success/failure)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

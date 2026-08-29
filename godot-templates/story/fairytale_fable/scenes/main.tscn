@@ -1,0 +1,133 @@
+; ============================================================================
+; main.tscn — 童话寓言主场景 / Fairytale Fable Main Scene
+; 模板 / Template: story/fairytale_fable
+; 双输出：视频模式（明亮色调+低多边形动物+花瓣粒子+欢快旁白）+ 游戏模式（帮助/无视/绕路分支）
+; Dual output: video (bright colors + low-poly animals + petal particles + cheerful narration) + game (help/ignore/detour branch)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光（明亮日光）/ Directional light (bright sunlight)
+;   ├── WorldEnvironment       — 世界环境（明亮天空）/ World environment (bright sky)
+;   ├── Scenery (Node)         — 童话场景容器（程序化森林/城堡/村庄）/ Scenery container
+;   ├── Characters (Node)      — 动物角色容器（AI 填充）/ Animal container (AI fills)
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框（底部锚定）/ Dialogue box (bottom anchored)
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   └── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   ├── ChoiceLayer (CanvasLayer) — 选择按钮层 / Choice button layer
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐（欢快）/ Background music
+;   ├── Cinematic (Node)          — 视频编排（cinematic.gd）/ Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑（gameplay.gd）/ Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=5 format=3 uid="uid://bfable00001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[sub_resource type="Environment" id="env_fable"]
+; 童话环境：明亮天空 + 暖色环境光 / Fairytale environment: bright sky + warm ambient
+background_mode = 1
+background_color = Color(0.55, 0.78, 0.95, 1)
+ambient_light_color = Color(0.9, 0.88, 0.8, 1)
+ambient_light_energy = 0.8
+fog_enabled = false
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：平视中景 / Main camera: eye-level medium shot
+position = Vector3(0, 3, 7)
+rotation = Vector3(-0.261799, 0, 0)
+fov = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+; 方向光：明亮日光 / Directional light: bright sunlight
+position = Vector3(0, 10, 0)
+rotation = Vector3(-0.698132, 0.349066, 0)
+light_energy = 1.5
+light_color = Color(1.0, 0.97, 0.85, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+; 世界环境（明亮童话色调）/ World environment (bright fairytale tone)
+environment = SubResource("env_fable")
+
+[node name="Scenery" type="Node" parent="."]
+; 童话场景容器（森林/城堡/村庄在 _build_scenery() 中程序化生成）
+; Scenery container (forest/castle/village built procedurally in _build_scenery())
+
+[node name="Characters" type="Node" parent="."]
+; 动物角色容器节点（动物在 _spawn_animals() 中动态添加）
+; Animal container (animals added dynamically in _spawn_animals())
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器 / Animation player
+
+[node name="UI" type="CanvasLayer" parent="."]
+; UI 覆盖层 / UI overlay layer
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+; 对话框（底部锚定，支持 BBCode）/ Dialogue box (bottom anchored, BBCode enabled)
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+; 说话者名称标签（对话框上方）/ Speaker name label (above dialogue box)
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(1.0, 0.7, 0.4, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 旁白文字（顶部居中，欢快体）/ Narration text (top centered, cheerful style)
+anchor_left = 0.15
+anchor_top = 0.05
+anchor_right = 0.85
+anchor_bottom = 0.12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.3, 0.3, 0.35, 0)
+
+[node name="ChoiceLayer" type="CanvasLayer" parent="."]
+; 选择按钮层（帮助/无视/绕路分支选项在此动态添加）/ Choice button layer (options added dynamically)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器（欢快）/ Background music player (cheerful)
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

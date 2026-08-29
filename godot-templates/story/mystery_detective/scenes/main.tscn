@@ -1,0 +1,156 @@
+; ============================================================================
+; main.tscn — 侦探推理主场景 / Mystery Detective Main Scene
+; 模板 / Template: story/mystery_detective
+; 双输出：视频模式（现场全景+证据特写+嫌疑人审视+推理揭示）+ 游戏模式（收集证据+指控凶手）
+; Dual output: video (scene panorama + evidence close-up + suspect review + deduction reveal) + game (evidence collection + accuse killer)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机（全景机位）/ Main camera (panorama shot)
+;   ├── DirectionalLight3D     — 方向光（冷调）/ Directional light (cold tone)
+;   ├── WorldEnvironment       — 世界环境（雾效+冷调）/ World environment (fog + cold tone)
+;   ├── Characters (Node)      — 角色容器（侦探+嫌疑人）/ Character container (detective + suspects)
+;   ├── Evidence (Node)        — 证据容器（AI 填充证据）/ Evidence container (AI fills)
+;   ├── Atmosphere (Node)      — 氛围粒子（灰尘）/ Atmosphere particles (dust)
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框（底部锚定）/ Dialogue box (bottom anchored)
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   ├── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   │   └── EvidenceCounter (Label)     — 证据计数器 / Evidence counter
+;   ├── ChoiceLayer (CanvasLayer) — 选择按钮层 / Choice button layer
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐（推理）/ Background music (deduction)
+;   ├── Cinematic (Node)          — 视频编排（cinematic.gd）/ Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑（gameplay.gd）/ Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=5 format=3 uid="uid://bmystery0001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[sub_resource type="Environment" id="env_detective"]
+; 侦探环境：冷调+轻微雾效 / Detective environment: cold tone + light fog
+background_color = Color(0.04, 0.04, 0.06, 1)
+ambient_light_color = Color(0.2, 0.22, 0.28, 1)
+ambient_light_energy = 0.4
+fog_enabled = true
+fog_light_color = Color(0.1, 0.1, 0.14, 1)
+fog_density = 0.05
+glow_enabled = false
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：全景机位 / Main camera: panorama shot
+position = Vector3(0, 3, 7)
+rotation = Vector3(-0.436332, 0, 0)
+fov = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+; 方向光：冷调中性照度 / Directional light: cold tone neutral intensity
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.610865, 0)
+light_color = Color(0.7, 0.75, 0.95, 1)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+; 世界环境（冷调+雾效）/ World environment (cold tone + fog)
+environment = SubResource("env_detective")
+
+[node name="Characters" type="Node" parent="."]
+; 角色容器节点（侦探+嫌疑人在 _spawn_characters() 中动态添加）
+; Character container (detective + suspects added dynamically in _spawn_characters())
+
+[node name="Evidence" type="Node" parent="."]
+; 证据容器节点（证据在 _spawn_evidence() 中动态添加）
+; Evidence container (evidence added dynamically in _spawn_evidence())
+
+[node name="Atmosphere" type="Node" parent="."]
+; 氛围粒子容器（灰尘粒子在 _setup_atmosphere() 中动态添加）
+; Atmosphere particle container (dust particles added in _setup_atmosphere())
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器 / Animation player
+
+[node name="UI" type="CanvasLayer" parent="."]
+; UI 覆盖层 / UI overlay layer
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+; 对话框（底部锚定，支持 BBCode）/ Dialogue box (bottom anchored, BBCode enabled)
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+; 说话者名称标签（对话框上方）/ Speaker name label (above dialogue box)
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(0.8, 0.85, 1.0, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 旁白文字（顶部居中）/ Narration text (top centered)
+anchor_left = 0.2
+anchor_top = 0.05
+anchor_right = 0.8
+anchor_bottom = 0.12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.85, 0.85, 0.9, 0)
+
+[node name="EvidenceCounter" type="Label" parent="UI"]
+; 证据计数器（右上角）/ Evidence counter (top-right)
+anchor_left = 0.85
+anchor_top = 0.05
+anchor_right = 0.98
+anchor_bottom = 0.1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = "证据 0/0 / Evidence 0/0"
+horizontal_alignment = 2
+vertical_alignment = 1
+modulate = Color(0.7, 0.85, 1.0, 1)
+
+[node name="ChoiceLayer" type="CanvasLayer" parent="."]
+; 选择按钮层（指控选项在此动态添加）/ Choice button layer (accuse options added dynamically)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器（推理）/ Background music player (deduction)
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

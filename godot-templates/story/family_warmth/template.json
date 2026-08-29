@@ -1,0 +1,33 @@
+{
+  "id": "story/family_warmth",
+  "name": "亲情温暖 / Family Warmth",
+  "category": "story",
+  "description": "亲情回忆故事，情感反转揭示深沉爱意 / Family memory story with emotional twist revealing deep love",
+  "default_duration": 75,
+  "fill_points": [
+    {
+      "name": "family_members",
+      "type": "list",
+      "description": "家庭成员设定（外观/性格/关系）/ Family member settings"
+    },
+    {
+      "name": "memory_scenes",
+      "type": "list",
+      "description": "回忆场景（年代+灯光+旁白+对话）/ Memory scenes with era/lighting/narration/dialogue"
+    },
+    {
+      "name": "twist",
+      "type": "dict",
+      "description": "情感反转（反转场景+灯光变化+揭示文字）/ Emotional twist with scene/lighting/reveal"
+    },
+    {
+      "name": "emotion_lines",
+      "type": "list",
+      "description": "关键情感台词（说话者+文字+情绪）/ Key emotional dialogue lines"
+    }
+  ],
+  "constraints": {
+    "max_characters": 4,
+    "resolution": "1080p"
+  }
+}

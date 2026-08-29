@@ -1,0 +1,22 @@
+{
+  "id": "char_liubei",
+  "name": "刘备 / Liu Bei",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "君主",
+    "仁德",
+    "双股剑",
+    "白袍",
+    "character"
+  ],
+  "description": "蜀汉昭烈帝：面如冠玉、大耳垂肩、双手过膝，束发金冠、白袍玉带，双手各持一股剑。Jade-faced founder of Shu Han with huge drooping ears and arms past his knees, gold topknot crown, white robe and twin swords.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_liubei.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_liubei\n## @name 刘备 / Liu Bei\n## @category character\n## @tags 三国,蜀汉,君主,仁德,双股剑,白袍\n## @desc 蜀汉昭烈帝：面如冠玉、大耳垂肩、双手过膝，束发金冠、白袍玉带，双手各持一股剑。Jade-faced founder of Shu Han with huge drooping ears and arms past his knees, gold topknot crown, white robe and twin swords.\n## @usage preload(\"res://assets/char_liubei.gd\").new()\n\n@export var armed := true  ## 自动佩戴双股剑 / auto-wield the twin swords\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——面白耳大臂长、儒雅仁君\n\t## English: body & face — fair skin, huge ears, long arms, gentle lord\n\treturn {\n\t\t\"height\": 1.84, \"bulk\": 1.0, \"shoulder_w\": 1.04, \"head_scale\": 1.02,\n\t\t\"skin\": Color(0.93, 0.80, 0.66),\n\t\t\"robe\": Color(0.84, 0.81, 0.73), \"robe2\": Color(0.36, 0.28, 0.20),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.10, 0.07, 0.05),\n\t\t\"belt_metal\": Color(0.82, 0.66, 0.26),\n\t\t\"beard\": \"short\", \"brow\": \"thin\", \"eye\": \"normal\",\n\t\t\"headwear\": \"crown\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——大耳垂肩、束发金冠、双手过膝（肘腕枢轴下移）、\n\t##      垂地大袖与腰间玉佩；剪影特征为金冠白袍双剑长袖。\n\t## English: signature parts — huge drooping ears, gold hair crown,\n\t##          arms past knees (elbow/wrist pivots lowered), wide hanging\n\t##          sleeves and jade pendant; silhouette: gold crown, white robe,\n\t##          twin swords, long sleeves.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold := Color(0.85, 0.68, 0.22)\n\tvar jade := Color(0.55, 0.75, 0.62)\n\tvar sleeve: Color = C[\"robe\"]\n\t# —— 大耳垂肩 ×2 / huge drooping ears ——\n\t_sph(r[\"head\"], hr * 0.30, Vector3(-hr * 1.05, hr * 0.72, 0), C[\"skin\"], Vector3(0.5, 1.4, 0.75))\n\t_sph(r[\"head\"], hr * 0.30, Vector3(hr * 1.05, hr * 0.72, 0), C[\"skin\"], Vector3(0.5, 1.4, 0.75))\n\t# —— 束发金冠：金箍 + 发髻 + 金簪 / gold crown band + topknot + gold pin ——\n\t_cyl(r[\"head\"], hr * 0.99, hr * 1.04, hr * 0.16, Vector3(0, hr * 1.10, 0), gold, Vector3.ZERO, 0.85, 0.30, 14)\n\t_sph(r[\"head\"], hr * 0.33, Vector3(0, hr * 1.36, -hr * 0.06), C[\"hair\"])\n\t_cyl(r[\"head\"], hr * 0.018, hr * 0.018, hr * 1.5, Vector3(0, hr * 1.36, hr * 0.02), gold, Vector3(0, 0, 90), 0.9, 0.3, 6)\n\t# —— 双手过膝：肘/腕枢轴下移 + 上臂衔接段 / arms past knees ——\n\tfor sfx in [\"l\", \"r\"]:\n\t\tr[\"elbow_\" + sfx].position.y -= H * 0.050\n\t\tr[\"hand_\" + sfx].position.y -= H * 0.045\n\t\t_cap(r[\"arm_\" + sfx], H * 0.026, H * 0.10, Vector3(0, -H * 0.185, 0), sleeve)\n\t\t# 垂地大袖 / wide sleeve hanging past the hand\n\t\t_cap(r[\"hand_\" + sfx], H * 0.030, H * 0.075, Vector3(0, -H * 0.045, 0), sleeve)\n\t# —— 腰间玉佩绶带 / jade pendant on silk cord ——\n\t_cyl(r[\"hips\"], H * 0.004, H * 0.004, H * 0.07, Vector3(H * 0.06, -H * 0.02, H * 0.09), jade, Vector3(0, 0, 18), 0.0, 0.5, 6)\n\t_sph(r[\"hips\"], H * 0.016, Vector3(H * 0.075, -H * 0.055, H * 0.095), jade, Vector3.ONE, 0.1, 0.35)\n\t# —— 金色衣领缘 / gold collar trim ——\n\t_box(r[\"chest\"], Vector3(H * 0.11, H * 0.012, H * 0.012), Vector3(0, H * 0.085, H * 0.048), gold, Vector3.ZERO, 0.6, 0.5)\n\t# —— 天子冕旒珠帘：帝王专属剪影（昭烈帝称帝后的礼冠）——\n\t#    imperial mianliu bead curtain — the emperor's crown silhouette\n\t_mianliu(r)\n\t# —— 武器：双股剑双手各一 / twin swords, one in each hand ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_dual_swords.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n\t\t\tvar wp2: Node3D = w.new()\n\t\t\tweapon_anchor_l.add_child(wp2)\n",
+  "source": "builtin"
+}

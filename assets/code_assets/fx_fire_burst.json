@@ -1,0 +1,23 @@
+{
+  "id": "fx_fire_burst",
+  "name": "烈焰 / Fire Burst",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "fire",
+    "flame",
+    "burn",
+    "特效",
+    "火焰",
+    "烈焰",
+    "燃烧"
+  ],
+  "description": "烈焰爆发：橙红火苗群（发光锥体 _process 逐帧跳动摇曳）+ 黑烟上升 + 火星飘散 + 底部辉光盘；@export intensity 控制烈度，new()+add_child 即播放。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_fire_burst.gd\").new(); fx.intensity = 1.4; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_fire_burst\n## @name 烈焰 / Fire Burst\n## @category fx\n## @tags fx,fire,flame,burn,特效,火焰,烈焰,燃烧\n## @desc 烈焰爆发：橙红火苗群（发光锥体 _process 逐帧跳动摇曳）+ 黑烟上升 + 火星飘散 + 底部辉光盘；@export intensity 控制烈度，new()+add_child 即播放。\n## @usage var fx := preload(\"res://assets/fx_fire_burst.gd\").new(); fx.intensity = 1.4; add_child(fx)\n\n@export var intensity := 1.0   ## 烈度（缩放整体与粒子量）/ intensity scale\n\nvar _flames: Array[Dictionary] = []\nvar _f_mats: Array[StandardMaterial3D] = []\n\nfunc _ready() -> void:\n\tlife = 3.2\n\tscale = Vector3.ONE * (0.8 + intensity * 0.35)\n\t# 中文：火苗群——外圈橙红、内圈亮黄双列 / flame cluster — orange outer & yellow inner cones\n\t_flame_ring(7, 0.34, 0.55, Color(1.0, 0.42, 0.1), 0.3)\n\t_flame_ring(4, 0.16, 0.34, Color(1.0, 0.8, 0.3), 0.42)\n\t# 中文：黑烟上升 / rising black smoke\n\t_smoke(self, Vector3(0, 0.8, 0), int(14 * intensity), Color(0.13, 0.12, 0.12),\n\t\t2.3 * intensity, 2.4, 0.5)\n\t# 中文：火星飘散——微弱上浮重力 / floating embers with slight updraft\n\t_sparks(self, Vector3(0, 0.5, 0), int(16 * intensity), Color(1.0, 0.62, 0.18),\n\t\t2.6, Vector3(0, 1.8, 0), 1.6, 0.035)\n\t# 中文：底部辉光盘 / basal glow disc\n\tvar disc := _cyl(self, 0.6, 0.75, 0.06, Vector3(0, 0.03, 0), Color(1.0, 0.45, 0.12))\n\tdisc.material_override = _glow(Color(1.0, 0.45, 0.12), 1.6)\n\nfunc _flame_ring(cnt: int, rad: float, hgt: float, col: Color, rad_jit: float) -> void:\n\t# 中文：一圈跳动的发光锥火苗 / one ring of flickering glow cones\n\tfor i in range(cnt):\n\t\tvar a := i * TAU / cnt + randf() * 0.4\n\t\tvar rr := rad + randf_range(-rad_jit, rad_jit) * 0.3\n\t\tvar h := hgt * randf_range(0.75, 1.3)\n\t\tvar cone := _cyl(self, 0.004, 0.09 + rr * 0.16, h,\n\t\t\tVector3(cos(a) * rr, h * 0.5, sin(a) * rr), col)\n\t\tvar mat := _glow(col, 2.8)\n\t\tcone.material_override = mat\n\t\t_f_mats.append(mat)\n\t\t_flames.append({\"mi\": cone, \"ph\": randf() * TAU, \"h\": h})\n\nfunc _process(d: float) -> void:\n\tsuper._process(d)\n\t# 中文：火苗跳动摇曳（缩放+摆角）/ flames flicker & sway (scale + tilt)\n\tfor f in _flames:\n\t\tvar mi: MeshInstance3D = f[\"mi\"]\n\t\tvar ph: float = f[\"ph\"]\n\t\tmi.scale = Vector3(1.0 + sin(_t * 9.0 + ph) * 0.18,\n\t\t\t1.0 + sin(_t * 13.0 + ph * 2.0) * 0.3,\n\t\t\t1.0 + cos(_t * 8.0 + ph) * 0.18)\n\t\tmi.rotation_degrees.z = sin(_t * 6.5 + ph * 3.0) * 8.0\n\t\tmi.rotation_degrees.x = cos(_t * 5.5 + ph * 2.0) * 6.0\n\t# 中文：临近寿命尾声整体淡出 / fade all flames near end of life\n\t# clamp 返回 Variant，显式标注 float / clamp() returns Variant; annotate float\n\tvar k: float = clamp((_t - (life - 0.8)) / 0.8, 0.0, 1.0)\n\tif k > 0.0:\n\t\tfor m in _f_mats:\n\t\t\tm.albedo_color.a = 1.0 - k\n",
+  "source": "builtin"
+}

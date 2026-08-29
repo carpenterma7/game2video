@@ -1,0 +1,23 @@
+{
+  "id": "char_huaxiong",
+  "name": "华雄 / Hua Xiong",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "董卓",
+    "西凉",
+    "猛将",
+    "虬髯",
+    "铁甲",
+    "大环刀",
+    "character"
+  ],
+  "description": "西凉猛将：虬髯如戟的关前悍将，毛领铁甲深褐战袍，手持大环刀连斩联军数将。The fierce Xiliang general: bristly beard, fur-collared iron armor and dark-brown battle robe, wielding the great ring dao before the pass.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_huaxiong.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_huaxiong\n## @name 华雄 / Hua Xiong\n## @category character\n## @tags 三国,董卓,西凉,猛将,虬髯,铁甲,大环刀\n## @desc 西凉猛将：虬髯如戟的关前悍将，毛领铁甲深褐战袍，手持大环刀连斩联军数将。The fierce Xiliang general: bristly beard, fur-collared iron armor and dark-brown battle robe, wielding the great ring dao before the pass.\n## @usage preload(\"res://assets/char_huaxiong.gd\").new()\n\n@export var armed := true  ## 自动佩戴大环刀 / auto-wield the great ring dao\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——魁伟虬髯、环眼浓眉、深褐袍黑铁甲\n\t## English: body & face — hulking with bristly beard, round glaring eyes, thick brows, dark-brown robe and black iron armor\n\treturn {\n\t\t\"height\": 1.94, \"bulk\": 1.22, \"shoulder_w\": 1.12, \"head_scale\": 1.04,\n\t\t\"skin\": Color(0.78, 0.58, 0.44),\n\t\t\"robe\": Color(0.20, 0.14, 0.10), \"robe2\": Color(0.12, 0.08, 0.06),\n\t\t\"armor\": Color(0.20, 0.19, 0.22), \"metal\": 0.80,\n\t\t\"hair\": Color(0.03, 0.02, 0.02),\n\t\t\"belt_metal\": Color(0.55, 0.42, 0.22),\n\t\t\"beard\": \"bristly\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——毛领护颈（毛环+绒簇×8）、胸甲泡钉×5、\n\t##      斜肩扣带、护腕×2、腿甲×2 与腰间粗绦结；\n\t##      剪影为毛领铁甲的虬髯巨汉。\n\t## English: signature parts — fur neck collar (ring + 8 tufts),\n\t##          chest rivets x5, diagonal shoulder strap, bracers x2,\n\t##          greaves x2 and a thick waist knot; silhouette: a\n\t##          fur-collared bristly-bearded giant.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar iron: Color = C[\"armor\"]\n\tvar brass: Color = C[\"belt_metal\"]\n\tvar fur := Color(0.30, 0.20, 0.12)\n\t# —— 毛领护颈（毛环 + 绒簇 ×8）/ fur neck collar ——\n\t_torus(r[\"chest\"], H * 0.045 * B, H * 0.020, Vector3(0, H * 0.10, 0), fur, Vector3(80, 0, 0), 0.0, 0.95)\n\tfor i: int in range(8):\n\t\tvar a := i * 0.785\n\t\t_sph(r[\"chest\"], H * 0.018,\n\t\t\tVector3(sin(a) * H * 0.052, H * 0.10, cos(a) * H * 0.050 - H * 0.012), fur, Vector3(0.8, 1.1, 0.8))\n\t# —— 胸甲泡钉 ×5 / chest rivets x5 ——\n\tfor i: int in range(5):\n\t\tvar px := (i - 2) * H * 0.036\n\t\t_sph(r[\"chest\"], H * 0.009, Vector3(px, H * 0.08, H * 0.062), brass, Vector3.ONE, 0.9, 0.3)\n\t# —— 斜肩扣带 / diagonal shoulder strap ——\n\t_box(r[\"chest\"], Vector3(H * 0.028, H * 0.30, H * 0.012),\n\t\tVector3(H * 0.02, H * 0.02, H * 0.056), iron, Vector3(0, 0, -28), 0.7, 0.5)\n\t_sph(r[\"chest\"], H * 0.012, Vector3(-H * 0.045, H * 0.115, H * 0.045), brass, Vector3.ONE, 0.85, 0.3)\n\t# —— 护腕 ×2 / bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.8, 0.45)\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.8, 0.45)\n\t# —— 腿甲 ×2 / greaves ——\n\tfor s: String in [\"l\", \"r\"]:\n\t\t_box(r[\"knee_\" + s], Vector3(H * 0.055, H * 0.16, H * 0.030),\n\t\t\tVector3(0, -H * 0.08, H * 0.030), iron, Vector3.ZERO, 0.8, 0.5)\n\t# —— 腰间粗绦结 / thick waist knot ——\n\t_box(r[\"hips\"], Vector3(H * 0.020, H * 0.040, H * 0.012), Vector3(0, 0, H * 0.072), brass, Vector3(0, 0, 0), 0.6, 0.5)\n\t# —— 武器：大环刀 / auto-wield the great ring dao ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_zhandao.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "fx_transform_puff",
+  "name": "变身烟雾 / Transform Puff",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "smoke",
+    "transform",
+    "stars",
+    "ring",
+    "west",
+    "特效",
+    "变身",
+    "烟雾",
+    "法术"
+  ],
+  "description": "变身术烟雾：紫白烟团轰然爆开、金色小星星四散飞旋、紫色光环旋转上升，妖气与仙气交织。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_transform_puff.gd\").new(); fx.position = pos; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id fx_transform_puff\n## @name 变身烟雾 / Transform Puff\n## @category fx\n## @tags fx,smoke,transform,stars,ring,west,特效,变身,烟雾,法术\n## @desc 变身术烟雾：紫白烟团轰然爆开、金色小星星四散飞旋、紫色光环旋转上升，妖气与仙气交织。\n## @usage var fx := preload(\"res://assets/fx_transform_puff.gd\").new(); fx.position = pos; add_child(fx)\n\nvar _stars: Array[Node3D] = []        ## 小星星容器 / star containers\nvar _star_vels: Array[Vector3] = []   ## 星星速度 / star velocities\nvar _star_mat: StandardMaterial3D\nvar _halo_big: MeshInstance3D         ## 旋转大光环 / spinning halo ring (renamed: _ring clashes with fx_base._ring())\nvar _halo_small: MeshInstance3D       ## 反向小环 / counter-spinning small ring\nvar _halo_big_mat: StandardMaterial3D\nvar _halo_small_mat: StandardMaterial3D\n\nfunc _ready() -> void:\n\t## 中文：构建变身烟雾——紫白双烟爆开 + 8 颗十字小星 + 双旋转光环。\n\t## English: build the transform puff — purple and white smoke bursts,\n\t##          eight cross-shaped stars and two spinning halo rings.\n\tlife = 1.6\n\t# 紫白烟团爆开 / purple + white smoke bursts\n\t_smoke(self, Vector3(0, 0.8, 0), 20, Color(0.6, 0.42, 0.85, 0.55), 2.6, 1.8, 0.72)\n\t_smoke(self, Vector3(0, 1.1, 0), 14, Color(0.95, 0.93, 0.98, 0.5), 1.9, 1.4, 0.5)\n\t_smoke(self, Vector3(0, 0.5, 0), 8, Color(0.4, 0.3, 0.6, 0.45), 1.2, 1.0, 0.35)\n\t# 中心闪光 / core flash\n\t_flash(self, Vector3(0, 1.0, 0), 0.5, Color(0.85, 0.7, 1.0), 0.3)\n\t# 金色十字小星 / golden cross-shaped stars\n\t_star_mat = _glow(Color(1.0, 0.9, 0.55), 2.4)\n\t_star_mat.albedo_color = Color(1.0, 0.93, 0.62, 0.95)\n\tfor i: int in range(8):\n\t\tvar star := Node3D.new()\n\t\tvar sa := (i / 8.0) * TAU + 0.2\n\t\tvar base := Vector3(0, 1.0, 0)\n\t\tstar.position = base + Vector3(cos(sa), 0.2 + 0.18 * sin(i * 2.6), sin(sa)) * 0.35\n\t\t# 十字两笔 / the cross strokes\n\t\t_box(star, Vector3(0.18, 0.05, 0.05), Vector3.ZERO, Color(1.0, 0.93, 0.62)).material_override = _star_mat\n\t\t_box(star, Vector3(0.05, 0.18, 0.05), Vector3.ZERO, Color(1.0, 0.93, 0.62)).material_override = _star_mat\n\t\t_box(star, Vector3(0.05, 0.05, 0.18), Vector3.ZERO, Color(1.0, 0.93, 0.62)).material_override = _star_mat\n\t\tadd_child(star)\n\t\t_stars.append(star)\n\t\tvar speed := 2.0 + 0.5 * cos(i * 1.8)\n\t\t_star_vels.append(Vector3(cos(sa), 0.9 + 0.3 * sin(i * 2.1), sin(sa)) * speed)\n\t# 旋转光环：一立一横 / spinning rings: one vertical, one horizontal\n\t_halo_big_mat = _glow(Color(0.75, 0.5, 1.0), 2.2)\n\t_halo_big_mat.albedo_color = Color(0.78, 0.55, 1.0, 0.8)\n\t_halo_big = _torus(self, 0.72, 0.05, Vector3(0, 1.0, 0), Color(0.78, 0.55, 1.0))\n\t_halo_big.material_override = _halo_big_mat\n\t_halo_big.rotation_degrees.x = 90.0   # 立起 / stand upright\n\t_halo_small_mat = _glow(Color(1.0, 0.88, 0.5), 1.8)\n\t_halo_small_mat.albedo_color = Color(1.0, 0.9, 0.6, 0.7)\n\t_halo_small = _torus(self, 0.5, 0.04, Vector3(0, 0.25, 0), Color(1.0, 0.9, 0.6))\n\t_halo_small.material_override = _halo_small_mat\n\t_halo_small.rotation_degrees.x = 90.0\n\t_halo_small.rotation_degrees.y = 60.0\n\nfunc _process(d: float) -> void:\n\t## 中文：星星四散飞旋飘落、双环反向旋转上升、末期整体淡出。\n\t## English: stars scatter spinning and falling, the two rings spin\n\t##          oppositely while rising, and everything fades at the end.\n\tsuper._process(d)\n\t# 星星飞散 / stars scatter\n\tfor i: int in range(_stars.size()):\n\t\tvar star := _stars[i]\n\t\tstar.position += _star_vels[i] * d\n\t\t_star_vels[i].y -= 1.4 * d   # 轻飘落 / gentle fall\n\t\tstar.rotation_degrees.y += 170.0 * d\n\t\tstar.rotation_degrees.x += 95.0 * d\n\t\tstar.rotation_degrees.z += 60.0 * d\n\t# 光环旋转上升 / rings spin and rise\n\t_halo_big.rotation_degrees.y += 280.0 * d\n\t_halo_big.position.y += 1.1 * d\n\t_halo_small.rotation_degrees.y -= 210.0 * d\n\t_halo_small.position.y += 0.7 * d\n\t_halo_small.rotation_degrees.x = 90.0 + 25.0 * sin(_t * 2.2)\n\t# 末期淡出 / fade near the end\n\tvar fade := clampf((life - _t) / 0.4, 0.0, 1.0)\n\t_star_mat.albedo_color.a = 0.95 * fade\n\t_star_mat.emission_energy_multiplier = 2.4 * fade\n\t_halo_big_mat.albedo_color.a = 0.8 * fade\n\t_halo_big_mat.emission_energy_multiplier = 2.2 * fade\n\t_halo_small_mat.albedo_color.a = 0.7 * fade\n\t_halo_small_mat.emission_energy_multiplier = 1.8 * fade\n",
+  "source": "builtin"
+}

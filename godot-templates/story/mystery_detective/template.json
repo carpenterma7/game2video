@@ -1,0 +1,38 @@
+{
+  "id": "story/mystery_detective",
+  "name": "侦探推理 / Mystery Detective",
+  "category": "story",
+  "description": "侦探破案：现场调查+证人+推理揭露，玩家收集证据指控真凶 / Detective solves case: investigation + witnesses + deduction, player collects evidence to accuse killer",
+  "default_duration": 90,
+  "fill_points": [
+    {
+      "name": "detective",
+      "type": "text",
+      "description": "侦探设定（性格/外貌/风格）/ Detective settings (personality/appearance/style)"
+    },
+    {
+      "name": "crime_scene",
+      "type": "text",
+      "description": "案发现场描述（环境/时间/氛围）/ Crime scene description (environment/time/mood)"
+    },
+    {
+      "name": "suspects",
+      "type": "list",
+      "description": "嫌疑人列表（含动机/不在场证明）/ Suspect list (motive/alibi)"
+    },
+    {
+      "name": "evidence",
+      "type": "list",
+      "description": "证据列表（指向真凶）/ Evidence list (points to killer)"
+    },
+    {
+      "name": "truth",
+      "type": "text",
+      "description": "真相推理（侦探的推理过程与结论）/ Truth deduction (detective's reasoning & conclusion)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 4,
+    "resolution": "1080p"
+  }
+}

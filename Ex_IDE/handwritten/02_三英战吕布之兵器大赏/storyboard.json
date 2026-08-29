@@ -1,0 +1,78 @@
+{
+  "title": "三英战吕布之兵器大赏",
+  "description": "爆笑三国：虎牢关吕布叫阵，袁绍不议打仗先开兵器博览会；三英轮番大战吕布，兵器火花四溅，袁绍高台打分 / A hilarious Three Kingdoms parody: Lü Bu challenges at Hulao Pass but Yuan Shao opens a weapon expo first; the three brothers duel Lü Bu in a sparks-flying showdown while Yuan Shao scores the weapons",
+  "template": "",
+  "total_duration": 136.0,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "name": "吕布叫阵",
+      "duration": 12.0,
+      "camera": {"mode": "push_hero", "target": "lvbu"},
+      "narration": "虎牢关前，吕布单骑叫阵。方天画戟一挥，金光冲天，十八路诸侯齐齐倒吸一口凉气：这兵器也太帅了吧！"
+    },
+    {
+      "id": "scene_2",
+      "name": "大帐议事",
+      "duration": 12.0,
+      "camera": {"mode": "shot_reverse", "target": "yuanshao"},
+      "narration": "联军大帐，袁绍敲桌定调：今日不议打仗，先开兵器博览会！曹操扶额：盟主，吕布都打上门了！袁绍：帅就是战斗力！"
+    },
+    {
+      "id": "scene_3",
+      "name": "兵器博览会",
+      "duration": 12.0,
+      "camera": {"mode": "pan_weapons", "target": "racks"},
+      "narration": "张飞一抖丈八蛇矛，矛尖如活蛇游走；关羽拖出青龙偃月刀，寒光一闪，旗杆应声而断。小兵齐呼：好——！"
+    },
+    {
+      "id": "scene_4",
+      "name": "双股剑垫底",
+      "duration": 12.0,
+      "camera": {"mode": "closeup_laugh", "target": "liubei"},
+      "narration": "刘备掏出双股剑，雌雄双锋。全场安静三秒。袁绍憋笑：玄德，这是切菜的？曹操：明明是剔骨的。"
+    },
+    {
+      "id": "scene_5",
+      "name": "铁骑冲锋",
+      "duration": 16.0,
+      "camera": {"mode": "low_charge", "target": "cavalry"},
+      "narration": "吕布催马挺戟，铁骑烟尘滚滚压来，箭雨遮天。联军阵脚大乱，袁绍急喊：快！把咱们的宝贝兵器全抬出来撑场面！"
+    },
+    {
+      "id": "scene_6",
+      "name": "张飞战吕布",
+      "duration": 16.0,
+      "camera": {"mode": "duel_orbit", "target": "duel_zf"},
+      "narration": "张飞截住吕布，蛇矛对画戟，火星四溅，大地开裂。边打边斗嘴：你这戟的缨穗是粉色的！吕布怒吼：这叫猛男浪漫！"
+    },
+    {
+      "id": "scene_7",
+      "name": "关羽削翎",
+      "duration": 16.0,
+      "camera": {"mode": "slash_closeup", "target": "duel_gy"},
+      "narration": "关羽拍马杀到，青龙刀划出半月弧光。吕布侧身险避，雉鸡翎被削断一根，心疼大叫：我的翎子！限量款啊！"
+    },
+    {
+      "id": "scene_8",
+      "name": "三英围殴",
+      "duration": 16.0,
+      "camera": {"mode": "chaos_shake", "target": "trio_fight"},
+      "narration": "刘备也杀入战团。三般兵器轮番招呼，雷光护体，吕布左支右绌，画戟都卷了刃：停！三打一，不讲武德！"
+    },
+    {
+      "id": "scene_9",
+      "name": "高台打分",
+      "duration": 12.0,
+      "camera": {"mode": "judge_closeup", "target": "yuanshao"},
+      "narration": "袁绍举牌打分：画戟九分，蛇矛八分半，偃月刀十分！曹操小声：盟主，咱们是来打仗的。袁绍：嘘！决赛呢！"
+    },
+    {
+      "id": "scene_10",
+      "name": "败走与颁奖",
+      "duration": 12.0,
+      "camera": {"mode": "exit_orbit", "target": "retreat"},
+      "narration": "吕布拖戟败走，回头喊：等俺换把新戟再战！袁绍宣布：本届兵器博览会圆满结束，冠军是——本盟主的金冠！"
+    }
+  ]
+}

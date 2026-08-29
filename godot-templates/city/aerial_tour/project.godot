@@ -1,0 +1,31 @@
+; 引擎配置文件 / Engine configuration file
+; Godot 4.4 项目配置 / Godot 4.4 project configuration
+; 城市航拍模板 / Aerial tour template
+
+config_version=5
+
+[application]
+
+config/name="Aerial Tour"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/description="程序化城市建筑群，摄像机航拍 / Procedural city with aerial camera tour"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[movies]
+
+; 电影制作模式配置 / Movie maker mode configuration
+; 启用视频输出 / Enable video output
+mode=1
+fps=30
+output_format="avi"

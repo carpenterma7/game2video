@@ -1,0 +1,24 @@
+{
+  "id": "char_dragonking",
+  "name": "东海龙王敖广 / Ao Guang, Dragon King of the East Sea",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "西游",
+    "龙王",
+    "敖广",
+    "东海",
+    "龙角",
+    "龙须",
+    "青金龙袍",
+    "笏板",
+    "character"
+  ],
+  "description": "东海龙王敖广：头顶分叉鹿角、腮垂龙须、身着青金龙袍覆鳞纹、手持象牙笏板，威严水君。Ao Guang of the East Sea: branching antler horns, drooping dragon whiskers, teal-gold dragon robe with a scale pattern, ivory court tablet in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_dragonking.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_dragonking\n## @name 东海龙王敖广 / Ao Guang, Dragon King of the East Sea\n## @category character\n## @tags 西游,龙王,敖广,东海,龙角,龙须,青金龙袍,笏板\n## @desc 东海龙王敖广：头顶分叉鹿角、腮垂龙须、身着青金龙袍覆鳞纹、手持象牙笏板，威严水君。Ao Guang of the East Sea: branching antler horns, drooping dragon whiskers, teal-gold dragon robe with a scale pattern, ivory court tablet in hand.\n## @usage preload(\"res://assets/char_dragonking.gd\").new()\n\n@export var armed := true  ## 手持笏板 / holds the court tablet\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——水君身形、青灰肤色、银青须发、青金龙袍\n\t## English: body & face — sea-lord build, teal-gray skin,\n\t##          silver-teal hair, teal-gold dragon robe\n\treturn {\n\t\t\"height\": 1.84, \"bulk\": 1.05, \"shoulder_w\": 1.02, \"head_scale\": 1.02,\n\t\t\"skin\": Color(0.62, 0.70, 0.66),\n\t\t\"robe\": Color(0.08, 0.34, 0.40), \"robe2\": Color(0.05, 0.20, 0.26),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.72, 0.80, 0.76),\n\t\t\"belt_metal\": Color(0.86, 0.66, 0.24),\n\t\t\"beard\": \"droopy\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"none\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——头顶双鹿角（主枝+上叉+前叉 各侧）、\n\t##      龙须×2（弯垂长须）、腮须×2、胸前金鳞阵列（错排4行）、\n\t##      额金冠带+宝珠、手持象牙笏板。\n\t## English: signature parts — branching antlers ×2 (main beam +\n\t##          upper fork + front tine on each side), drooping\n\t##          dragon whiskers ×2, cheek barbels ×2, gold scale\n\t##          array on the chest (4 staggered rows), gold circlet\n\t##          with a front gem, ivory tablet in hand.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold := Color(0.84, 0.64, 0.24)\n\tvar antler := Color(0.80, 0.64, 0.28)\n\tvar whisker := Color(0.78, 0.86, 0.80)\n\t# ===== 头顶双鹿角 / branching antlers =====\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar base := Vector3(side * hr * 0.45, hr * 1.52, -hr * 0.15)\n\t\t_cyl(r[\"head\"], hr * 0.045, hr * 0.075, hr * 1.25,\n\t\t\tbase + Vector3(side * hr * 0.22, hr * 0.50, -hr * 0.18),\n\t\t\tantler, Vector3(-14, 0, side * -26.0), 0.5, 0.45, 8)\n\t\t_cap(r[\"head\"], hr * 0.042, hr * 0.75,\n\t\t\tbase + Vector3(side * hr * 0.62, hr * 0.95, -hr * 0.30),\n\t\t\tantler, Vector3(-10, 0, side * -52.0), 0.5, 0.45, 6)\n\t\t_cap(r[\"head\"], hr * 0.035, hr * 0.55,\n\t\t\tbase + Vector3(side * hr * 0.38, hr * 0.72, hr * 0.05),\n\t\t\tantler, Vector3(-48, 0, side * -30.0), 0.5, 0.45, 6)\n\t# ===== 龙须×2 + 腮须×2 / dragon whiskers + cheek barbels =====\n\tfor side: float in [-1.0, 1.0]:\n\t\t_cap(r[\"head\"], hr * 0.028, hr * 2.0, Vector3(side * hr * 0.55, hr * 0.05, hr * 0.68),\n\t\t\twhisker, Vector3(10, 0, side * -152.0), 0.0, 0.9, 6)\n\t\t_cap(r[\"head\"], hr * 0.024, hr * 0.95, Vector3(side * hr * 0.92, hr * 0.28, hr * 0.30),\n\t\t\twhisker, Vector3(8, 0, side * -138.0), 0.0, 0.9, 6)\n\t# ===== 额金冠带 + 宝珠 / gold circlet + gem =====\n\t_torus(r[\"head\"], hr * 0.99, hr * 0.045, Vector3(0, hr * 1.12, 0), gold, Vector3.ZERO, 0.9, 0.3)\n\t_sph(r[\"head\"], hr * 0.08, Vector3(0, hr * 1.14, hr * 0.95), Color(0.90, 0.30, 0.24), Vector3.ONE, 0.2, 0.3)\n\t# ===== 胸前金鳞阵列（错排 4 行）/ gold scale array, 4 staggered rows =====\n\tfor row in range(4):\n\t\tvar ry: float = H * 0.075 - row * H * 0.032\n\t\tvar n := 6 - row\n\t\tvar off: float = H * 0.012 * float(row % 2)\n\t\tfor i in range(n):\n\t\t\tvar rx: float = (i - (n - 1.0) * 0.5) * H * 0.024 * B + off\n\t\t\t_sph(r[\"chest\"], H * 0.013,\n\t\t\t\tVector3(rx, ry, H * 0.058 + row * H * 0.003),\n\t\t\t\tColor(0.84, 0.64, 0.22), Vector3(1.0, 0.8, 0.4), 0.8, 0.35)\n\t# ===== 手持象牙笏板 / ivory tablet in the right hand =====\n\tif armed:\n\t\tvar hu := _pivot(r[\"hand_r\"], Vector3(0, -H * 0.005, H * 0.01))\n\t\thu.rotation_degrees = Vector3(0, 0, 3)\n\t\tr[\"hu\"] = hu\n\t\t_box(hu, Vector3(H * 0.034, H * 0.17, H * 0.006), Vector3(0, H * 0.095, 0), Color(0.93, 0.91, 0.84), Vector3.ZERO, 0.1, 0.35)\n\t\t_box(hu, Vector3(H * 0.044, H * 0.032, H * 0.006), Vector3(0, H * 0.19, 0), Color(0.93, 0.91, 0.84), Vector3.ZERO, 0.1, 0.35)\n",
+  "source": "builtin"
+}

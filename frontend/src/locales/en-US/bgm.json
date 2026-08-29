@@ -1,0 +1,88 @@
+{
+  "title": "BGM Library",
+  "subtitle": "Manage built-in and custom BGM background music for video rendering",
+  "stats": {
+    "total": "Total",
+    "builtin": "Built-in",
+    "custom": "Custom"
+  },
+  "filter": {
+    "source": "Source",
+    "all": "All",
+    "builtin": "Built-in",
+    "custom": "Custom",
+    "category": "Category",
+    "allCategories": "All Categories",
+    "search": "Search BGM..."
+  },
+  "table": {
+    "name": "Name",
+    "source": "Source",
+    "category": "Category",
+    "format": "Format",
+    "description": "Description",
+    "actions": "Actions"
+  },
+  "source": {
+    "builtin": "Built-in",
+    "custom": "Custom"
+  },
+  "category": {
+    "calm": "Calm",
+    "upbeat": "Upbeat",
+    "inspiring": "Inspiring",
+    "emotional": "Emotional",
+    "technology": "Technology",
+    "cinematic": "Cinematic",
+    "general": "General"
+  },
+  "actions": {
+    "play": "Play",
+    "pause": "Pause",
+    "delete": "Delete",
+    "import": "Import Local BGM",
+    "upload": "Upload BGM File",
+    "refresh": "Refresh"
+  },
+  "import": {
+    "title": "Import Local BGM",
+    "filePath": "File Path",
+    "filePathPlaceholder": "Enter absolute path to audio file",
+    "name": "Display Name (optional)",
+    "namePlaceholder": "Leave empty to use filename",
+    "category": "Category",
+    "description": "Description (optional)",
+    "descriptionPlaceholder": "Enter BGM description",
+    "submit": "Import",
+    "cancel": "Cancel"
+  },
+  "upload": {
+    "title": "Upload BGM File",
+    "selectFile": "Select Audio File",
+    "fileSelected": "Selected: {{filename}}",
+    "name": "Display Name (optional)",
+    "namePlaceholder": "Leave empty to use filename",
+    "category": "Category",
+    "description": "Description (optional)",
+    "submit": "Upload",
+    "cancel": "Cancel"
+  },
+  "deleteConfirm": {
+    "title": "Confirm Delete",
+    "message": "Are you sure you want to delete BGM \"{{name}}\"? This action cannot be undone."
+  },
+  "messages": {
+    "importSuccess": "BGM imported successfully: {{name}}",
+    "importFailed": "BGM import failed",
+    "uploadSuccess": "BGM uploaded successfully: {{name}}",
+    "uploadFailed": "BGM upload failed",
+    "deleteSuccess": "BGM deleted: {{name}}",
+    "deleteFailed": "BGM deletion failed",
+    "builtinCannotDelete": "Built-in BGM cannot be deleted",
+    "loadFailed": "Failed to load BGM list"
+  },
+  "empty": {
+    "title": "No BGM Available",
+    "description": "Click \"Import Local BGM\" or \"Upload BGM File\" to add custom background music"
+  }
+}

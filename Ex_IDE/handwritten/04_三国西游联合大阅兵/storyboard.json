@@ -1,0 +1,92 @@
+{
+  "title": "三国西游联合大阅兵",
+  "description": "爆笑跨作品大阅兵：唐僧师徒检阅三国与西游联合方阵，器械骑兵神通轮番展示，主题是别打打杀杀、平心静气身体好 / A hilarious cross-over grand parade: the pilgrimage four review joint Three Kingdoms and Journey West formations full of weapons and stunts, themed on calm minds and healthy bodies",
+  "template": "",
+  "total_duration": 144.0,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "name": "盛大开幕",
+      "duration": 12.0,
+      "camera": {"mode": "opening", "target": "leaders"},
+      "narration": "三国西游联合大阅兵，盛大开幕！阅兵主题只有一句：少打打杀杀，平心静气身体好！"
+    },
+    {
+      "id": "scene_2",
+      "name": "仪仗队过台",
+      "duration": 12.0,
+      "camera": {"mode": "infantry", "target": "phalanx"},
+      "narration": "步兵仪仗队迈着正步来了！步伐整齐，口号震天——就是口号有点跑偏：不打仗，吃好睡好！"
+    },
+    {
+      "id": "scene_3",
+      "name": "器械方阵",
+      "duration": 12.0,
+      "camera": {"mode": "arms_pan", "target": "racks"},
+      "narration": "器械方阵亮相！十八般兵器件件锃亮。太白金星点评：兵器保养得好，说明很久没打了，好事！"
+    },
+    {
+      "id": "scene_4",
+      "name": "魏国骑兵方队",
+      "duration": 12.0,
+      "camera": {"mode": "cavalry_wei", "target": "wei_riders"},
+      "narration": "魏国骑兵方队！吕将军赤兔马日行千里。吕布不好意思挠头：自从补肾以后，骑马再也不喘了。"
+    },
+    {
+      "id": "scene_5",
+      "name": "蜀汉五虎方队",
+      "duration": 12.0,
+      "camera": {"mode": "cavalry_shu", "target": "shu_riders"},
+      "narration": "蜀汉五虎方队！青龙刀蛇矛银枪轮番展演。观礼台掌声雷动，黄忠老当益壮箭无虚发。"
+    },
+    {
+      "id": "scene_6",
+      "name": "西游神通方队",
+      "duration": 12.0,
+      "camera": {"mode": "xiyou", "target": "wukong"},
+      "narration": "西游神通方队！金箍棒想变多大变多大。八戒得意：俺这钉耙，梳头搂草样样行！"
+    },
+    {
+      "id": "scene_7",
+      "name": "文官方队",
+      "duration": 12.0,
+      "camera": {"mode": "scholars", "target": "scholars"},
+      "narration": "文官方队压轴！羽扇纶巾谈笑风生。诸葛亮：打打杀杀多累，我们靠脑子。"
+    },
+    {
+      "id": "scene_8",
+      "name": "张飞插曲",
+      "duration": 12.0,
+      "camera": {"mode": "incident", "target": "zhangfei"},
+      "narration": "突发状况！张将军职业病犯了吼了一嗓子。唐僧轻轻一瞪，张飞秒变乖：俺就是嗓子痒。"
+    },
+    {
+      "id": "scene_9",
+      "name": "养生操环节",
+      "duration": 12.0,
+      "camera": {"mode": "exercise", "target": "everyone"},
+      "narration": "平心静气养生操，现在开始！抬手，弯腰，深呼吸。吕布袁绍捂着腰跟练：这比打仗难多了。"
+    },
+    {
+      "id": "scene_10",
+      "name": "华佗把脉",
+      "duration": 12.0,
+      "camera": {"mode": "pulse_check", "target": "huatuo"},
+      "narration": "华佗现场把脉复查：心跳平稳，气血通畅，肾气十足！众将齐刷刷挺起胸膛。"
+    },
+    {
+      "id": "scene_11",
+      "name": "唐僧致辞",
+      "duration": 12.0,
+      "camera": {"mode": "speech", "target": "tangseng"},
+      "narration": "唐僧致辞：贫僧从东土大唐而来，只送一句话——打赢算本事，心平才是真功夫。"
+    },
+    {
+      "id": "scene_12",
+      "name": "圆满礼成",
+      "duration": 12.0,
+      "camera": {"mode": "finale", "target": "all"},
+      "narration": "联合大阅兵圆满礼成！太白金星：明年继续，谁打架谁洗马甲！悟空一个筋斗，十万八千里——回家吃饭喽！"
+    }
+  ]
+}

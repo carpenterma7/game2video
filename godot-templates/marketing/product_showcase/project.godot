@@ -1,0 +1,54 @@
+; ============================================================================
+; Godot 4.4 项目配置 / Godot 4.4 Project Configuration
+; 模板：产品展示 (marketing/product_showcase)
+; Template: Product Showcase
+; 双输出：视频模式（Movie Maker 自动录制）+ 游戏模式（交互式浏览）
+; Dual output: video mode (Movie Maker auto-record) + game mode (interactive)
+; ============================================================================
+
+config_version=5
+
+[application]
+
+; 应用名称与主场景 / Application name and main scene
+config/name="Product Showcase"
+config/description="产品3D模型旋转展示，配聚光灯与卖点文字 / 3D product showcase with spotlight"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[display]
+
+; 窗口分辨率 1920x1080 / Window resolution 1920x1080
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[input]
+
+; 拖拽旋转输入 / Drag rotate input (mouse motion handled via _input)
+; 退出按键 / Quit key
+ui_cancel={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194305,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+; 使用 GL Compatibility 渲染器（跨平台兼容，支持 Web 导出）
+; Use GL Compatibility renderer (cross-platform, supports Web export)
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+; 默认清屏色（深色背景）/ Default clear color (dark background)
+environment/defaults/default_clear_color=Color(0.08, 0.08, 0.1, 1)
+
+[movie]
+
+; Movie Maker 视频录制配置 / Movie Maker video recording config
+; 帧率 30fps / Frame rate 30fps
+movie/fps=30
+; 输出文件路径（通过 CLI --write-movie 覆盖）
+; Output file path (override via CLI --write-movie)
+movie/file=""

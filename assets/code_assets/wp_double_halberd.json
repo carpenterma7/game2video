@@ -1,0 +1,24 @@
+{
+  "id": "wp_double_halberd",
+  "name": "双铁戟 / Twin Iron Halberds",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "短柄",
+    "戟",
+    "双持",
+    "典韦",
+    "钩镰",
+    "halberd",
+    "dual wield",
+    "weapon"
+  ],
+  "description": "双铁戟单件：短铁杆直刃枪锋，一侧小弧侧钩，另一侧月牙刺，镦末铁球；双持时 load 两次各 new() 一件。/ One of the twin iron halberds: short iron staff with a straight spear top, a small arc side hook and a crescent prong on the other side; load twice and new() twice for dual wielding.",
+  "params": {},
+  "usage": "var h := load(\"res://assets/wp_double_halberd.gd\").new(); weapon_anchor.add_child(h)",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_double_halberd\n## @name 双铁戟 / Twin Iron Halberds\n## @category weapon\n## @tags 三国,短柄,戟,双持,典韦,钩镰,halberd,dual wield\n## @desc 双铁戟单件：短铁杆直刃枪锋，一侧小弧侧钩，另一侧月牙刺，镦末铁球；双持时 load 两次各 new() 一件。/ One of the twin iron halberds: short iron staff with a straight spear top, a small arc side hook and a crescent prong on the other side; load twice and new() twice for dual wielding.\n## @usage var h := load(\"res://assets/wp_double_halberd.gd\").new(); weapon_anchor.add_child(h)\n\nfunc _ready() -> void:\n\tvar iron := Color(0.35, 0.34, 0.38)     ## 黑铁 / dark iron\n\tvar dark := Color(0.28, 0.27, 0.30)     ## 杆色 / staff color\n\tvar steel := Color(0.78, 0.80, 0.84)    ## 刃钢 / blade steel\n\tvar edge := Color(0.88, 0.90, 0.93)     ## 亮锋 / bright edge\n\t# ===== 短杆（旋转体）/ short staff\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.017, 0.0], [0.02, 0.3], [0.019, 0.9], [0.016, 1.18], [0.0, 1.18],\n\t], dark, Vector3(0, -0.44, 0), Vector3.ZERO, 10, 0.55, 0.5)\n\t# ===== 握把与铁箍 / grip and iron collars\n\t_grip(self, 0.03, 0.3, Vector3.ZERO)\n\t_torus(self, 0.024, 0.008, Vector3(0, 0.42, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t_torus(self, 0.024, 0.008, Vector3(0, -0.4, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 镦末铁球与倒锋 / pommel ball and downward spike\n\t_sph(self, 0.045, Vector3(0, -0.52, 0), iron, Vector3.ONE, 0.8, 0.4)\n\t_taper_blade(self, 0.1, 0.03, 0.003, 0.014, steel, Vector3(0, -0.63, 0), Vector3(180, 0, 0))\n\t# ===== 刃座 / blade socket\n\t_cyl(self, 0.026, 0.032, 0.16, Vector3(0, 0.74, 0), iron, Vector3.ZERO, 0.8, 0.4, 10)\n\t_torus(self, 0.03, 0.009, Vector3(0, 0.8, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 主枪锋（直刃）/ main straight spear tip\n\t_taper_blade(self, 0.34, 0.05, 0.004, 0.018, steel, Vector3(0, 1.02, 0))\n\t# ===== 侧钩（+X 小弧上翘）/ small arc side hook on +X\n\t_arc_band(self, 0.11, 0.02, 0.03, 70.0, steel, Vector3(0.05, 0.72, 0), Vector3(90, 0, -18), 8)\n\t_arc_band(self, 0.14, 0.016, 0.01, 70.0, edge, Vector3(0.05, 0.72, 0), Vector3(90, 0, -18), 8)\n\t_torus(self, 0.028, 0.009, Vector3(0.03, 0.66, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 月牙刺（-X 弧刃）/ crescent prong on -X\n\t_arc_band(self, 0.09, 0.018, 0.032, 150.0, steel, Vector3(-0.04, 0.7, 0), Vector3(90, 180, 0), 10)\n\t_arc_band(self, 0.118, 0.014, 0.008, 150.0, edge, Vector3(-0.04, 0.7, 0), Vector3(90, 180, 0), 10)\n\t# 戟鼻小锋（月牙外伸尖刺）/ small nose spike off the crescent\n\t_taper_blade(self, 0.12, 0.024, 0.003, 0.012, steel, Vector3(-0.18, 0.7, 0), Vector3(0, 0, 90))\n",
+  "source": "builtin"
+}

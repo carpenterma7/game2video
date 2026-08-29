@@ -1,0 +1,33 @@
+{
+  "id": "story/healing_daily",
+  "name": "治愈系日常 / Healing Daily",
+  "category": "story",
+  "description": "温柔日常片段，治愈旁白与情绪视觉元素营造宁静氛围 / Gentle daily moments with healing narration and mood visuals",
+  "default_duration": 45,
+  "fill_points": [
+    {
+      "name": "character",
+      "type": "dict",
+      "description": "主角设定（外观/性格，单人）/ Single protagonist settings"
+    },
+    {
+      "name": "daily_scene",
+      "type": "list",
+      "description": "日常场景（时间+活动+灯光+机位）/ Daily scenes with time/activity/lighting/camera"
+    },
+    {
+      "name": "narration",
+      "type": "list",
+      "description": "治愈旁白文本（每个场景一句）/ Healing narration text per scene"
+    },
+    {
+      "name": "mood_items",
+      "type": "list",
+      "description": "情绪视觉元素（粒子/光晕/色彩）/ Mood visual elements (particles/glow/color)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 1,
+    "resolution": "1080p"
+  }
+}

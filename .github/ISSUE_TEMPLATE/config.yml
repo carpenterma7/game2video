@@ -1,0 +1,27 @@
+# .github/ISSUE_TEMPLATE/config.yml
+# 中文：Issue 模板配置 - 禁用空 Issue，引导用户使用模板
+# English: Issue template config - disable blank issues, guide users to templates
+
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 社区讨论 / Community Discussion
+    url: https://github.com/carpenterma7/game2video/discussions
+    about: |
+      想讨论想法、提问、分享作品？请到 GitHub Discussions。
+      Want to discuss ideas, ask questions, or share your work? Use GitHub Discussions.
+  - name: 🔒 安全漏洞 / Security Vulnerability
+    url: mailto:carpenterma7@163.com
+    about: |
+      发现安全漏洞？请勿在公开 Issue 报告，直接邮件联系。
+      Found a security vulnerability? Do NOT report publicly; email us directly.
+      详见 / See SECURITY.md
+  - name: ❓ 使用问题 / Usage Question
+    url: https://github.com/carpenterma7/game2video/blob/main/TROUBLESHOOTING.md
+    about: |
+      使用遇到问题？先查看故障排查文档。
+      Having trouble? Check the troubleshooting guide first.
+  - name: 📖 文档 / Documentation
+    url: https://github.com/carpenterma7/game2video#readme
+    about: |
+      完整文档与快速开始指南。
+      Full documentation and quick start guide.

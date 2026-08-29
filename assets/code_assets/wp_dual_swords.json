@@ -1,0 +1,22 @@
+{
+  "id": "wp_dual_swords",
+  "name": "双股剑 / Twin Swords",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "短兵",
+    "剑",
+    "刘备",
+    "双持",
+    "兽首",
+    "weapon"
+  ],
+  "description": "刘备双股剑：一雌一雄两柄短剑并列成组，剑格兽首衔刃，雌剑银装绿穗、雄剑金装红穗。/ Liu Bei's twin swords: a matched pair under one node, beast-head guards; the male sword gold-hilted with red tassel, the female silver-hilted with green.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_dual_swords.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_dual_swords\n## @name 双股剑 / Twin Swords\n## @category weapon\n## @tags 三国,短兵,剑,刘备,双持,兽首\n## @desc 刘备双股剑：一雌一雄两柄短剑并列成组，剑格兽首衔刃，雌剑银装绿穗、雄剑金装红穗。/ Liu Bei's twin swords: a matched pair under one node, beast-head guards; the male sword gold-hilted with red tassel, the female silver-hilted with green.\n## @usage preload(\"res://assets/wp_dual_swords.gd\").new()\n\nfunc _ready() -> void:\n\t# 雄剑（左，稍长，金装红穗）/ male sword: left, slightly longer, gold & red\n\t_build_sword(self, -0.055, 0.74, Color(0.8, 0.81, 0.85), Color(0.85, 0.66, 0.2), Color(0.78, 0.1, 0.08))\n\t# 雌剑（右，稍短，银装绿穗）/ female sword: right, slightly shorter, silver & green\n\t_build_sword(self, 0.055, 0.66, Color(0.75, 0.77, 0.82), Color(0.72, 0.74, 0.78), Color(0.15, 0.5, 0.2))\n\n## 构建单柄剑 / build one sword\nfunc _build_sword(root: Node, x_off: float, blade_len: float,\n\t\tblade_col: Color, metal_col: Color, tassel_col: Color) -> void:\n\tvar s := Node3D.new()\n\ts.position = Vector3(x_off, 0, 0)\n\troot.add_child(s)\n\t# ===== 剑刃（锥形四棱）与血槽 / tapered blade + fullers\n\t_taper_blade(s, blade_len, 0.042, 0.004, 0.014, blade_col, Vector3(0, 0.15 + blade_len * 0.5, 0))\n\t_box(s, Vector3(0.009, blade_len * 0.7, 0.004), Vector3(0, 0.15 + blade_len * 0.5, 0.009), Color(0.5, 0.52, 0.58))\n\t_box(s, Vector3(0.009, blade_len * 0.7, 0.004), Vector3(0, 0.15 + blade_len * 0.5, -0.009), Color(0.5, 0.52, 0.58))\n\t# ===== 剑格兽首（头+吻+双角+双眼）/ beast-head guard\n\t_box(s, Vector3(0.13, 0.016, 0.034), Vector3(0, 0.13, 0), metal_col, Vector3.ZERO, 0.85, 0.3)\n\t_sph(s, 0.024, Vector3(0, 0.13, 0), metal_col, Vector3(1.0, 0.85, 0.9), 0.85, 0.3)\n\t_box(s, Vector3(0.024, 0.012, 0.03), Vector3(0, 0.128, 0.026), metal_col, Vector3.ZERO, 0.85, 0.3)\n\tfor side in [-1.0, 1.0]:\n\t\t_cyl(s, 0.003, 0.006, 0.03, Vector3(side * 0.013, 0.158, -0.004), metal_col,\n\t\t\tVector3(-20, 0, side * 24), 0.85, 0.3, 6)\n\t\t_sph(s, 0.004, Vector3(side * 0.014, 0.14, 0.019), Color(0.05, 0.03, 0.02))\n\t# ===== 剑柄与柄首 / grip & pommel\n\t_grip(s, 0.021, 0.2, Vector3(0, 0.01, 0))\n\t_sph(s, 0.019, Vector3(0, -0.095, 0), metal_col, Vector3.ONE, 0.85, 0.3)\n\t# ===== 柄首剑穗 / sword tassel at pommel\n\tfor j in range(5):\n\t\tvar off := (j - 2.0) * 0.011\n\t\t_cap(s, 0.005, 0.14, Vector3(off * 0.5, -0.185, off), tassel_col, Vector3.ZERO, 0.0, 0.95)\n",
+  "source": "builtin"
+}

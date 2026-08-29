@@ -1,0 +1,33 @@
+{
+  "id": "story/horror_atmosphere",
+  "name": "恐怖氛围 / Horror Atmosphere",
+  "category": "story",
+  "description": "温和向氛围恐怖：深夜走廊/镜子影子，玩家选择前进后退触发惊吓点 / Mild atmospheric horror: night corridor/mirror shadow, player chooses forward/back to trigger scares",
+  "default_duration": 50,
+  "fill_points": [
+    {
+      "name": "protagonist",
+      "type": "text",
+      "description": "主角设定（性格/背景）/ Protagonist settings (personality/background)"
+    },
+    {
+      "name": "haunted_place",
+      "type": "text",
+      "description": "闹鬼地点描述（环境/氛围）/ Haunted place description (environment/mood)"
+    },
+    {
+      "name": "scary_events",
+      "type": "list",
+      "description": "恐怖事件序列（渐进式惊吓）/ Scary event sequence (progressive scares)"
+    },
+    {
+      "name": "reveal",
+      "type": "text",
+      "description": "真相揭示（常是心理或误会）/ Reveal truth (often psychological or misunderstanding)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 2,
+    "resolution": "1080p"
+  }
+}

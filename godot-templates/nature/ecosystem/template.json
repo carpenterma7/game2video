@@ -1,0 +1,14 @@
+{
+  "id": "nature/ecosystem",
+  "name": "生态系统 / Ecosystem",
+  "category": "nature",
+  "description": "森林/海洋场景，展示食物链关系 / Forest/ocean scene showing food chain",
+  "default_duration": 60,
+  "fill_points": [
+    {"name": "creatures", "type": "list", "description": "生物列表（名称/模型/食物链层级/简介）/ Creature list"},
+    {"name": "scene_params", "type": "dict", "description": "场景参数（环境类型/光照）/ Scene parameters"},
+    {"name": "narration", "type": "text", "description": "旁白文本 / Narration"},
+    {"name": "food_chain", "type": "list", "description": "食物链关系（谁吃谁）/ Food chain relationships"}
+  ],
+  "constraints": {"max_creatures": 15, "resolution": "1080p"}
+}

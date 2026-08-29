@@ -1,0 +1,23 @@
+{
+  "id": "char_pangtong",
+  "name": "庞统 / Pang Tong",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "凤雏",
+    "军师",
+    "道袍",
+    "竹简",
+    "丑貌",
+    "character"
+  ],
+  "description": "凤雏先生：黑瘦矮小、容貌丑陋浓眉大耳翘鼻，道袍布巾，手持竹简。Master Phoenix Fledgling: short, dark and homely with thick brows, big ears and an upturned nose, in a plain daoist robe holding bamboo slips.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_pangtong.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_pangtong\n## @name 庞统 / Pang Tong\n## @category character\n## @tags 三国,蜀汉,凤雏,军师,道袍,竹简,丑貌\n## @desc 凤雏先生：黑瘦矮小、容貌丑陋浓眉大耳翘鼻，道袍布巾，手持竹简。Master Phoenix Fledgling: short, dark and homely with thick brows, big ears and an upturned nose, in a plain daoist robe holding bamboo slips.\n## @usage preload(\"res://assets/char_pangtong.gd\").new()\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——黑瘦矮小、深肤色、浓眉细目、山羊胡、道巾\n\t## English: body & face — short and thin, dark skin, thick brows, narrow eyes, goatee, cloth hood\n\treturn {\n\t\t\"height\": 1.62, \"bulk\": 0.85, \"shoulder_w\": 0.94, \"head_scale\": 0.98,\n\t\t\"skin\": Color(0.52, 0.36, 0.25),\n\t\t\"robe\": Color(0.28, 0.31, 0.35), \"robe2\": Color(0.18, 0.20, 0.24),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.03, 0.02, 0.02),\n\t\t\"belt_metal\": Color(0.40, 0.32, 0.20),\n\t\t\"beard\": \"goatee\", \"brow\": \"thick\", \"eye\": \"narrow\",\n\t\t\"headwear\": \"band\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——浓眉覆片×2、大耳垂×2、翘鼻加拙、\n\t##      手持竹简（简片×6+编绳×2）、腰间布绦与宽袖缘；\n\t##      剪影为布巾道袍、捧简的小个子丑学士。\n\t## English: signature parts — thick brow overlays x2, big earlobes\n\t##          x2, bulbous upturned nose, handheld bamboo slips\n\t##          (6 slats + 2 binding cords), waist cloth cord and wide\n\t##          cuff trims; silhouette: a small homely scholar in a\n\t##          hood holding bamboo slips.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar skinc: Color = C[\"skin\"]\n\tvar ink := Color(0.02, 0.01, 0.01)\n\tvar bamboo := Color(0.68, 0.58, 0.34)\n\t# —— 浓眉覆片 ×2 / thick brow overlays x2 ——\n\t_box(r[\"head\"], Vector3(hr * 0.36, hr * 0.10, hr * 0.06),\n\t\tVector3(-hr * 0.38, hr * 1.18, hr * 0.84), ink, Vector3(0, 0, 12))\n\t_box(r[\"head\"], Vector3(hr * 0.36, hr * 0.10, hr * 0.06),\n\t\tVector3(hr * 0.38, hr * 1.18, hr * 0.84), ink, Vector3(0, 0, -12))\n\t# —— 大耳垂 ×2 / big earlobes x2 ——\n\t_sph(r[\"head\"], hr * 0.22, Vector3(-hr * 0.95, hr * 0.80, 0), skinc, Vector3(0.55, 1.15, 0.75))\n\t_sph(r[\"head\"], hr * 0.22, Vector3(hr * 0.95, hr * 0.80, 0), skinc, Vector3(0.55, 1.15, 0.75))\n\t# —— 翘鼻加拙 / bulbous upturned nose ——\n\t_sph(r[\"head\"], hr * 0.13, Vector3(0, hr * 0.84, hr * 0.96), skinc, Vector3(0.85, 0.7, 0.85))\n\t_sph(r[\"head\"], hr * 0.07, Vector3(0, hr * 0.90, hr * 1.02), skinc, Vector3(1.0, 0.6, 1.0))\n\t# —— 手持竹简（左手）/ handheld bamboo slips (left hand) ——\n\tvar jian := _pivot(weapon_anchor_l, Vector3(0, H * 0.05, H * 0.02))\n\tjian.rotation_degrees = Vector3(-15, 0, 0)\n\tr[\"jian\"] = jian\n\tfor i: int in range(6):\n\t\tvar jx := (i - 2.5) * H * 0.012\n\t\tvar bend: float = abs(jx) * 0.6\n\t\t_box(jian, Vector3(H * 0.010, H * 0.16, H * 0.002),\n\t\t\tVector3(jx, 0, -bend), bamboo, Vector3.ZERO, 0.0, 0.7)\n\t_box(jian, Vector3(H * 0.074, H * 0.008, H * 0.004),\n\t\tVector3(0, H * 0.045, -H * 0.006), Color(0.35, 0.22, 0.12))\n\t_box(jian, Vector3(H * 0.074, H * 0.008, H * 0.004),\n\t\tVector3(0, -H * 0.045, -H * 0.006), Color(0.35, 0.22, 0.12))\n\t# —— 腰间布绦 + 垂结 / waist cloth cord with knot ——\n\t_box(r[\"hips\"], Vector3(H * 0.016, H * 0.034, H * 0.010), Vector3(0, 0, H * 0.068), Color(0.45, 0.34, 0.18))\n\t_cap(r[\"hips\"], H * 0.006, H * 0.05, Vector3(-H * 0.012, -H * 0.045, H * 0.062), Color(0.45, 0.34, 0.18), Vector3(6, 0, 6), 0.0, 0.8, 5)\n\t# —— 宽袖缘 ×2 / wide cuff trims x2 ——\n\t_cyl(r[\"elbow_l\"], H * 0.032, H * 0.030, H * 0.030, Vector3(0, -H * 0.145, 0), Color(0.20, 0.22, 0.26))\n\t_cyl(r[\"elbow_r\"], H * 0.032, H * 0.030, H * 0.030, Vector3(0, -H * 0.145, 0), Color(0.20, 0.22, 0.26))\n",
+  "source": "builtin"
+}

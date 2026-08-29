@@ -1,0 +1,90 @@
+; ============================================================================
+; main.tscn — 产品展示主场景 / Product Showcase Main Scene
+; 模板：marketing/product_showcase
+; 双输出：视频模式（Movie Maker）+ 游戏模式（交互拖拽）
+; Dual output: video (Movie Maker) + game (interactive drag)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── SpotLight3D            — 产品聚光灯 / Product spotlight
+;   ├── Platform (MeshInstance3D) — 展示台 / Display platform (cylinder)
+;   ├── ProductRoot (Node3D)   — 产品挂载点（AI 填充模型）/ Product mount (AI fills model)
+;   ├── SellingPointLabel (Label3D) — 卖点文字3D标签 / Selling point 3D label
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── BGM (AudioStreamPlayer)— 背景音乐 / Background music
+;   ├── Cinematic (Node)       — 视频编排（cinematic.gd）/ Video orchestration
+;   └── Gameplay (Node)        — 交互逻辑（gameplay.gd）/ Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=6 format=3 uid="uid://bproductshowcase01"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[sub_resource type="CylinderMesh" id="CylMesh_platform"]
+; 展示台圆柱网格 / Display platform cylinder mesh
+top_radius = 2.0
+bottom_radius = 2.0
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_platform"]
+; 展示台材质（金属质感）/ Platform material (metallic look)
+albedo_color = Color(0.15, 0.15, 0.2, 1)
+metallic = 0.8
+roughness = 0.2
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：俯视产品 / Main camera: looking down at product
+position = Vector3(0, 2.5, 5)
+rotation = Vector3(-0.436332, 0, 0)
+fov = 50.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+; 聚光灯：从上方照亮产品 / Spotlight: illuminates product from above
+position = Vector3(2, 6, 3)
+rotation = Vector3(-0.7, 0.3, 0)
+spot_range = 25.0
+spot_angle = 40.0
+light_energy = 6.0
+shadow_enabled = true
+
+[node name="Platform" type="MeshInstance3D" parent="."]
+; 展示台 / Display platform
+position = Vector3(0, 0, 0)
+mesh = SubResource("CylMesh_platform")
+material_override = SubResource("Mat_platform")
+
+[node name="ProductRoot" type="Node3D" parent="."]
+; 产品挂载点（产品模型加载到此节点下）
+; Product mount (product model loaded as child)
+position = Vector3(0, 0.3, 0)
+
+[node name="SellingPointLabel" type="Label3D" parent="."]
+; 卖点文字标签（初始透明，淡入显示）
+; Selling point label (initially transparent, fades in)
+position = Vector3(0, 3, 0)
+billboard = 1
+text = ""
+font_size = 48
+outline_size = 10
+modulate = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器（AI 可添加预设动画）/ Animation player (AI can add preset animations)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器 / Background music player
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

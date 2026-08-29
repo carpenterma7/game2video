@@ -1,0 +1,33 @@
+{
+  "id": "story/emotional_romance",
+  "name": "情感爱情 / Emotional Romance",
+  "category": "story",
+  "description": "浪漫爱情故事，多场景地点转换与情绪音乐推进 / Romantic love story with location transitions and mood music",
+  "default_duration": 60,
+  "fill_points": [
+    {
+      "name": "characters",
+      "type": "list",
+      "description": "角色设定（2位主角外观/性格）/ Two romantic leads settings"
+    },
+    {
+      "name": "script",
+      "type": "list",
+      "description": "剧本（场景+对话+动作+机位+地点引用）/ Script with scenes/dialogue/actions/locations"
+    },
+    {
+      "name": "locations",
+      "type": "list",
+      "description": "场景地点（名称+灯光+氛围色+雾效）/ Location settings with lighting/mood/fog"
+    },
+    {
+      "name": "bgm_mood",
+      "type": "dict",
+      "description": "背景音乐情绪（情绪类型+音量+淡入时长）/ BGM mood configuration"
+    }
+  ],
+  "constraints": {
+    "max_characters": 2,
+    "resolution": "1080p"
+  }
+}

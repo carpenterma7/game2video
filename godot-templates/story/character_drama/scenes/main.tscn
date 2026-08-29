@@ -1,0 +1,114 @@
+; ============================================================================
+; main.tscn — 角色剧情主场景 / Character Drama Main Scene
+; 模板 / Template: story/character_drama
+; 双输出：视频模式（多机位+对话气泡+旁白）+ 游戏模式（分支选择）
+; Dual output: video (multi-camera + dialogue + narration) + game (branch choices)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光 / Directional light
+;   ├── Characters (Node)      — 角色容器（AI 填充角色）/ Character container (AI fills)
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框（底部锚定）/ Dialogue box (bottom anchored)
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   └── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   ├── ChoiceLayer (CanvasLayer) — 选择按钮层 / Choice button layer
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐 / Background music
+;   ├── Cinematic (Node)          — 视频编排（cinematic.gd）/ Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑（gameplay.gd）/ Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=4 format=3 uid="uid://bchardrama001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：正面中景 / Main camera: front medium shot
+position = Vector3(0, 2.5, 6)
+rotation = Vector3(-0.349066, 0, 0)
+fov = 45.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+; 方向光：模拟日光 / Directional light: simulates sunlight
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.523599, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Characters" type="Node" parent="."]
+; 角色容器节点（角色在 _spawn_characters() 中动态添加）
+; Character container (characters added dynamically in _spawn_characters())
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器 / Animation player
+
+[node name="UI" type="CanvasLayer" parent="."]
+; UI 覆盖层 / UI overlay layer
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+; 对话框（底部锚定，支持 BBCode）/ Dialogue box (bottom anchored, BBCode enabled)
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+; 说话者名称标签（对话框上方）/ Speaker name label (above dialogue box)
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(1, 0.9, 0.5, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 旁白文字（顶部居中）/ Narration text (top centered)
+anchor_left = 0.2
+anchor_top = 0.05
+anchor_right = 0.8
+anchor_bottom = 0.12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.9, 0.9, 0.9, 0)
+
+[node name="ChoiceLayer" type="CanvasLayer" parent="."]
+; 选择按钮层（分支选项在此动态添加）/ Choice button layer (options added dynamically)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器 / Background music player
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

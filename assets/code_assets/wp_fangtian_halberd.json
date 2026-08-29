@@ -1,0 +1,22 @@
+{
+  "id": "wp_fangtian_halberd",
+  "name": "方天画戟 / Sky-Piercing Halberd",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "长柄",
+    "戟",
+    "吕布",
+    "月牙枝",
+    "缨穗",
+    "weapon"
+  ],
+  "description": "吕布方天画戟：直刺矛尖+侧月牙枝（小弧刃带）、戟杆缠绳描金、枝端双缨穗。/ Lü Bu's halberd: straight piercing tip, side crescent branch (small arc band), rope-wrapped gilded shaft, twin tassels at the branch ends.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_fangtian_halberd.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_fangtian_halberd\n## @name 方天画戟 / Sky-Piercing Halberd\n## @category weapon\n## @tags 三国,长柄,戟,吕布,月牙枝,缨穗\n## @desc 吕布方天画戟：直刺矛尖+侧月牙枝（小弧刃带）、戟杆缠绳描金、枝端双缨穗。/ Lü Bu's halberd: straight piercing tip, side crescent branch (small arc band), rope-wrapped gilded shaft, twin tassels at the branch ends.\n## @usage preload(\"res://assets/wp_fangtian_halberd.gd\").new()\n\nconst SHAFT_TOP := 1.62    ## 杆顶 / shaft top\nconst SHAFT_BOT := -1.32   ## 杆底 / shaft bottom\nconst CREST_Y := 1.58      ## 月牙枝圆心高度 / crescent branch center height\n\nfunc _ready() -> void:\n\tvar lacquer := Color(0.45, 0.18, 0.12)    ## 朱漆杆 / vermilion shaft\n\tvar gold := Color(0.82, 0.64, 0.2)        ## 描金 / gold\n\tvar steel := Color(0.76, 0.78, 0.83)      ## 刃钢 / steel\n\tvar rope_col := Color(0.55, 0.42, 0.24)   ## 缠绳 / rope\n\tvar red := Color(0.8, 0.12, 0.08)         ## 缨穗 / tassel red\n\t# ===== 戟杆（旋转体）/ shaft\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.017, 0.0], [0.021, 0.7], [0.022, 1.7],\n\t\t[0.018, 2.9], [0.0, 2.92],\n\t], lacquer, Vector3(0, SHAFT_BOT, 0), Vector3.ZERO, 10, 0.05, 0.7)\n\t# ===== 缠绳段（上/中/下三段）/ three rope-wrapped sections\n\t_grip(self, 0.027, 0.2, Vector3(0, -0.9, 0))\n\t_grip(self, 0.029, 0.34, Vector3.ZERO)\n\t_grip(self, 0.027, 0.2, Vector3(0, 0.9, 0))\n\t# 描金箍 ×2 / gold decor rings\n\t_torus(self, 0.026, 0.009, Vector3(0, 0.5, 0), gold, Vector3.ZERO, 0.9, 0.3)\n\t_torus(self, 0.026, 0.009, Vector3(0, -0.5, 0), gold, Vector3.ZERO, 0.9, 0.3)\n\t# ===== 刃座铜套 / steel socket\n\t_cyl(self, 0.028, 0.033, 0.22, Vector3(0, SHAFT_TOP - 0.06, 0), gold, Vector3.ZERO, 0.88, 0.3, 10)\n\t# ===== 直刺矛尖 / straight piercing tip\n\t_taper_blade(self, 0.5, 0.052, 0.004, 0.022, steel, Vector3(0, SHAFT_TOP + 0.4, 0))\n\t# 血槽 / fullers\n\t_box(self, Vector3(0.01, 0.34, 0.005), Vector3(0, SHAFT_TOP + 0.36, 0.012), Color(0.45, 0.47, 0.52))\n\t_box(self, Vector3(0.01, 0.34, 0.005), Vector3(0, SHAFT_TOP + 0.36, -0.012), Color(0.45, 0.47, 0.52))\n\t# ===== 横枝梁（月牙枝安装梁）/ crossbar branch beam\n\t_box(self, Vector3(0.2, 0.028, 0.05), Vector3(0.06, CREST_Y, 0), gold, Vector3.ZERO, 0.88, 0.3)\n\t# ===== 侧月牙枝（小弧刃带，约115°）/ side crescent branch ~115 deg\n\t_arc_band(self, 0.15, 0.026, 0.17, 115.0, steel, Vector3(0, CREST_Y, 0), Vector3(90, 0, 0), 16)\n\t# 枝端回勾尖 / small barbs at branch tips\n\tfor side in [-1.0, 1.0]:\n\t\tvar tip_a := deg_to_rad(side * 57.5)\n\t\tvar tip_pos := Vector3(cos(tip_a) * 0.15, CREST_Y - sin(tip_a) * 0.15, 0)\n\t\t_taper_blade(self, 0.09, 0.024, 0.003, 0.012, steel, tip_pos, Vector3(0, 0, side * 40))\n\t\t# ===== 缨穗（枝端双缨）/ twin tassels at barbs\n\t\t_torus(self, 0.014, 0.008, tip_pos + Vector3(side * 0.01, -0.02, 0), red, Vector3.ZERO, 0.0, 0.95)\n\t\tfor j in range(5):\n\t\t\tvar off := (j - 2.0) * 0.012\n\t\t\t_cap(self, 0.006, 0.16, tip_pos + Vector3(side * 0.012 + off * 0.4, -0.11, off), red, Vector3.ZERO, 0.0, 0.95)\n\t# ===== 杆末镦 / butt cap\n\t_lathe(self, [\n\t\t[0.0, -0.1], [0.017, -0.09], [0.025, -0.03], [0.018, 0.01], [0.0, 0.01],\n\t], gold, Vector3(0, SHAFT_BOT + 0.1, 0), Vector3.ZERO, 10, 0.88, 0.3)\n",
+  "source": "builtin"
+}

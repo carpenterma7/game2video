@@ -1,0 +1,22 @@
+{
+  "id": "char_lvmeng",
+  "name": "吕蒙 / Lü Meng",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "东吴",
+    "白衣渡江",
+    "士别三日",
+    "手不释卷",
+    "大环刀",
+    "character"
+  ],
+  "description": "士别三日的东吴都督：剽悍短须、吴绿战袍铁甲，腰悬书卷横刀。The reformed scholar-general of Wu: sturdy build, short goatee, green Wu war robe, a scroll at his belt and a ring saber in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_lvmeng.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_lvmeng\n## @name 吕蒙 / Lü Meng\n## @category character\n## @tags 三国,东吴,白衣渡江,士别三日,手不释卷,大环刀\n## @desc 士别三日的东吴都督：剽悍短须、吴绿战袍铁甲，腰悬书卷横刀。The reformed scholar-general of Wu: sturdy build, short goatee, green Wu war robe, a scroll at his belt and a ring saber in hand.\n## @usage preload(\"res://assets/char_lvmeng.gd\").new()\n\n@export var armed := true  ## 自动佩戴大环刀 / auto-wield the ring saber\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——剽悍精壮、短须、吴绿战袍\n\t## English: body & face — sturdy and fierce, goatee, green Wu robe\n\treturn {\n\t\t\"height\": 1.85, \"bulk\": 1.12, \"shoulder_w\": 1.06, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.85, 0.66, 0.48),\n\t\t\"robe\": Color(0.18, 0.30, 0.24), \"robe2\": Color(0.10, 0.18, 0.14),\n\t\t\"armor\": Color(0.42, 0.44, 0.42), \"metal\": 0.7,\n\t\t\"hair\": Color(0.08, 0.06, 0.05),\n\t\t\"belt_metal\": Color(0.74, 0.58, 0.22),\n\t\t\"beard\": \"goatee\", \"brow\": \"thick\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——束胸革带、护心镜、腰悬书卷（手不释卷）、\n\t##      护腕×2、下摆甲片×3、盔下抹额；剪影为束甲佩卷的吴将。\n\t## English: signature parts — leather chest band, heart mirror, a\n\t##          scroll at the waist (always studying), bracers x2, skirt\n\t##          plates x3, forehead band under the helm; silhouette: a\n\t##          general who reads between battles.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar iron: Color = C[\"armor\"]\n\tvar gold := Color(0.74, 0.58, 0.22)\n\tvar leather := Color(0.32, 0.21, 0.12)\n\tvar bamboo := Color(0.74, 0.64, 0.42)\n\t# —— 束胸革带 / leather chest band ——\n\t_cyl(r[\"chest\"], H * 0.076, H * 0.078, H * 0.05, Vector3(0, H * 0.018, 0), leather, Vector3.ZERO, 0.0, 0.9, 14)\n\t# —— 护心镜 / heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.028, H * 0.028, H * 0.012, Vector3(0, H * 0.052, H * 0.078), gold, Vector3(90, 0, 0), 0.9, 0.25, 12)\n\t# —— 腰悬书卷（卷身+绑绳×2）/ scroll at the waist ——\n\tvar scroll := _pivot(r[\"hips\"], Vector3(H * 0.070, -H * 0.030, H * 0.055))\n\tscroll.rotation_degrees = Vector3(0, 0, -75)\n\t_cap(scroll, H * 0.011, H * 0.085, Vector3.ZERO, bamboo, Vector3.ZERO, 0.0, 0.85, 8)\n\t_torus(scroll, H * 0.013, H * 0.004, Vector3(0, H * 0.018, 0), Color(0.45, 0.30, 0.16), Vector3(0, 0, 90))\n\t_torus(scroll, H * 0.013, H * 0.004, Vector3(0, -H * 0.018, 0), Color(0.45, 0.30, 0.16), Vector3(0, 0, 90))\n\t# —— 护腕 ×2 / bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.05, Vector3(0, -H * 0.130, 0), iron, Vector3.ZERO, 0.7, 0.4)\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.05, Vector3(0, -H * 0.130, 0), iron, Vector3.ZERO, 0.7, 0.4)\n\t# —— 下摆甲片 ×3 / skirt plates ——\n\tfor i in range(3):\n\t\tvar px := (i - 1) * H * 0.055\n\t\tvar dz: float = abs(px) * 0.30\n\t\t_box(r[\"hips\"], Vector3(H * 0.050, H * 0.10, H * 0.012), Vector3(px, -H * 0.16, H * 0.090 - dz), iron, Vector3.ZERO, 0.6, 0.45)\n\t# —— 盔下抹额 / forehead band under the helm ——\n\t_box(r[\"head\"], Vector3(hr * 1.5, hr * 0.10, hr * 0.20), Vector3(0, hr * 1.06, hr * 0.55), leather)\n\t# —— 武器：大环刀 / auto-wield the ring saber ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_zhandao.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

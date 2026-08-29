@@ -1,0 +1,27 @@
+{
+  "id": "scene_tree_peach",
+  "name": "桃夭灼灼 / Peach Tree in Bloom",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "scene",
+  "tags": [
+    "scene",
+    "tree",
+    "peach",
+    "blossom",
+    "petal",
+    "nature",
+    "场景",
+    "树木",
+    "桃树",
+    "桃花",
+    "花瓣",
+    "自然"
+  ],
+  "description": "虬曲三段枝干+枝头粉红花团（深浅粉小球簇+花苞）+八片飘落花瓣 _process 螺旋缓降、落地重升。",
+  "params": {},
+  "usage": "preload(\"res://assets/scene_tree_peach.gd\").new()",
+  "code": "extends \"res://assets/scene_base.gd\"\n## @id   scene_tree_peach\n## @name 桃夭灼灼 / Peach Tree in Bloom\n## @category scene\n## @tags scene,tree,peach,blossom,petal,nature,场景,树木,桃树,桃花,花瓣,自然\n## @desc 虬曲三段枝干+枝头粉红花团（深浅粉小球簇+花苞）+八片飘落花瓣 _process 螺旋缓降、落地重升。\n## @usage preload(\"res://assets/scene_tree_peach.gd\").new()\n\n## 中文：单片花瓣记录 / one falling petal record\n## English: one falling petal record\nclass Petal:\n\textends Node3D\n\tvar phase := 0.0\n\tvar fall := 0.32\n\tvar sway := 0.55\n\tvar spin := 1.6\n\nvar _t := 0.0\nvar _petals: Array[Petal] = []\nvar _respawn := 0\n\nfunc _ready() -> void:\n\t## 中文：虬枝、花团、落瓣 / gnarled trunk, blossom clusters & drifting petals\n\t## English: gnarled trunk, blossom clusters & drifting petals\n\tvar bark := Color(0.36, 0.22, 0.16)\n\tvar pink := Color(0.95, 0.62, 0.72)\n\tvar pink_l := Color(0.98, 0.78, 0.84)\n\t# 中文：三段虬曲主干 / three gnarled trunk segments\n\tvar prev: Node3D = self\n\tvar leans: Array[float] = [12.0, -14.0, 9.0]\n\tvar turns: Array[float] = [18.0, -15.0, 10.0]\n\tfor i in range(3):\n\t\tvar piv := Node3D.new()\n\t\tpiv.position = Vector3(0, 0.3, 0) if i == 0 else Vector3(0, 0.95, 0)\n\t\tpiv.rotation_degrees = Vector3(0, turns[i], leans[i])\n\t\tprev.add_child(piv)\n\t\tvar rt := 0.22 - i * 0.045\n\t\t_cyl(piv, rt, rt + 0.05, 1.0, Vector3(0, 0.5, 0), bark, Vector3.ZERO, 0.0, 0.95, 10)\n\t\tprev = piv\n\t# 中文：四支虬枝（不同仰角外翻）/ four twisted branches at varied angles\n\tfor k in range(4):\n\t\tvar a := k * TAU / 4.0 + 0.7\n\t\tvar br := Node3D.new()\n\t\tbr.position = Vector3(0, 0.7, 0)\n\t\tbr.rotation_degrees = Vector3(0, rad_to_deg(a), 48.0 + k * 6.0)\n\t\tprev.add_child(br)\n\t\t_cyl(br, 0.035, 0.07, 1.3, Vector3(0, 0.65, 0), bark, Vector3.ZERO, 0.0, 0.95, 8)\n\t\t# 中文：枝梢小杈 / forked twig at the branch tip\n\t\t_cyl(br, 0.02, 0.04, 0.5, Vector3(0.12, 1.35, 0), bark, Vector3(0, 0, -30.0), 0.0, 0.95, 6)\n\t# 中文：六簇粉红花团——深浅粉球+深红花苞 / six blossom clusters of light/dark pink + buds\n\tvar spots: Array[Vector3] = [\n\t\tVector3(0.7, 2.5, 0.3), Vector3(-0.6, 2.7, -0.5), Vector3(-0.2, 2.2, 0.8),\n\t\tVector3(0.5, 2.9, -0.7), Vector3(0.0, 3.1, 0.1), Vector3(-0.85, 2.35, 0.45),\n\t]\n\tfor ci in range(6):\n\t\tvar root := Node3D.new()\n\t\tvar sp: Vector3 = spots[ci]\n\t\troot.position = sp\n\t\tadd_child(root)\n\t\tfor j in range(5):\n\t\t\tvar off := Vector3(\n\t\t\t\t_hash_noise(ci * 31 + j, 1) * 0.22,\n\t\t\t\t_hash_noise(ci * 31 + j, 2) * 0.18,\n\t\t\t\t_hash_noise(ci * 31 + j, 3) * 0.22)\n\t\t\tvar r := 0.13 + absf(_hash_noise(ci * 31 + j, 4)) * 0.09\n\t\t\tvar col: Color = pink_l if (ci + j) % 2 == 0 else pink\n\t\t\t_sph(root, r, off, col)\n\t\t# 中文：两枚深红花苞 / two deep-pink buds\n\t\tfor b in range(2):\n\t\t\t_sph(root, 0.07, Vector3(_hash_noise(ci * 7 + b, 5) * 0.3, 0.2 + b * 0.08,\n\t\t\t\t_hash_noise(ci * 7 + b, 6) * 0.3), Color(0.85, 0.35, 0.48))\n\t# 中文：八片飘落花瓣 / eight drifting petals\n\tfor pi in range(8):\n\t\tvar p := Petal.new()\n\t\tvar a := pi * TAU / 8.0\n\t\tvar rr := 1.2 + absf(_hash_noise(pi * 13, 1)) * 1.4\n\t\tp.position = Vector3(cos(a) * rr, 2.0 + absf(_hash_noise(pi * 17, 2)) * 1.8, sin(a) * rr)\n\t\tp.phase = _hash_noise(pi * 19, 3) * TAU\n\t\tp.fall = 0.28 + absf(_hash_noise(pi * 23, 4)) * 0.14\n\t\tp.sway = 0.45 + absf(_hash_noise(pi * 29, 5)) * 0.35\n\t\tp.spin = 1.2 + absf(_hash_noise(pi * 5, 6)) * 1.4\n\t\t_box(p, Vector3(0.09, 0.012, 0.065), Vector3.ZERO, Color(0.96, 0.72, 0.80))\n\t\tadd_child(p)\n\t\t_petals.append(p)\n\nfunc _process(d: float) -> void:\n\t## 中文：花瓣螺旋缓降，落地后从树冠重洒 / petals spiral down, respawn from the crown on landing\n\t## English: petals spiral down and respawn from the crown on landing\n\t_t += d\n\tfor pi in range(_petals.size()):\n\t\tvar p: Petal = _petals[pi]\n\t\tp.position.y -= p.fall * d\n\t\tp.position.x += cos(_t * 1.7 + p.phase) * p.sway * d\n\t\tp.position.z += sin(_t * 1.4 + p.phase) * p.sway * d\n\t\tp.rotation_degrees.y += p.spin * d * 57.3\n\t\tp.rotation_degrees.z = sin(_t * 2.2 + p.phase) * 40.0\n\t\tif p.position.y < 0.02:\n\t\t\t_respawn += 1\n\t\t\tvar a := _hash_noise(_respawn * 37, 1) * TAU\n\t\t\tvar rr := 0.8 + absf(_hash_noise(_respawn * 41, 2)) * 1.6\n\t\t\tp.position = Vector3(cos(a) * rr, 3.2 + absf(_hash_noise(_respawn * 43, 3)) * 0.8, sin(a) * rr)\n\t\t\tp.phase = _hash_noise(_respawn * 47, 4) * TAU\n",
+  "source": "builtin"
+}

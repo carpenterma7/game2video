@@ -1,0 +1,43 @@
+{
+  "title": "Create New Content",
+  "subtitle": "Describe the interactive content you want; AI generates video and game automatically",
+  "placeholder": "Generate a solar system planets orbiting science video, clickable to explore each planet",
+  "template": "Choose Template",
+  "templateOptional": "Auto Select",
+  "outputMode": {
+    "label": "Output Mode",
+    "video": "Video",
+    "game": "Playable Game"
+  },
+  "advanced": {
+    "label": "Advanced Options",
+    "resolution": "Resolution",
+    "fps": "Frame Rate",
+    "duration": "Duration (s)"
+  },
+  "generating": "Generating",
+  "complete": "Generation Complete",
+  "preview": "Video Preview",
+  "playGame": "Play Game",
+  "cost": "Cost",
+  "tokens": "Tokens",
+  "thinking": "AI Thinking Process",
+  "estimatedCost": "Estimated Cost",
+  "promptRequired": "Please enter your requirement",
+  "startGenerate": "Start Generating",
+  "generatingTip": "Generating, please wait patiently...",
+  "noOutput": "No output yet",
+  "videoReady": "Video Ready",
+  "gameReady": "Game Ready",
+  "renderFailed": "Generation Failed",
+  "retryGenerate": "Retry",
+  "newCreation": "New Creation",
+  "attempts": "Repair Rounds",
+  "elapsed": "Elapsed",
+  "configWarning": {
+    "both": "LLM API Key and Godot path are not configured yet. Generation is unavailable. Please go to Settings to configure.",
+    "apiKey": "LLM API Key is not configured yet. Generation is unavailable. Please go to Settings to configure.",
+    "godot": "Godot path is not configured yet. Game export will be unavailable. Please go to Settings to configure.",
+    "goSettings": "Go to Settings"
+  }
+}

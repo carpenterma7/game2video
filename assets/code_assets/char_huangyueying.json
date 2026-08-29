@@ -1,0 +1,23 @@
+{
+  "id": "char_huangyueying",
+  "name": "黄月英 / Huang Yueying",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "才女",
+    "诸葛亮之妻",
+    "布衣长裙",
+    "发簪",
+    "工具囊",
+    "character"
+  ],
+  "description": "诸葛亮之妻：朴素布衣长裙的巧手才女，木簪绾发，腰挂工具囊。Zhuge Liang's wife: a gifted craftswoman in a plain cloth robe and long skirt, hair bound with a wooden hairpin and a tool pouch at her waist.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_huangyueying.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_huangyueying\n## @name 黄月英 / Huang Yueying\n## @category character\n## @tags 三国,蜀汉,才女,诸葛亮之妻,布衣长裙,发簪,工具囊\n## @desc 诸葛亮之妻：朴素布衣长裙的巧手才女，木簪绾发，腰挂工具囊。Zhuge Liang's wife: a gifted craftswoman in a plain cloth robe and long skirt, hair bound with a wooden hairpin and a tool pouch at her waist.\n## @usage preload(\"res://assets/char_huangyueying.gd\").new()\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——女子身形、布衣长裙、发髻木簪、朴素无华\n\t## English: body & face — female figure, plain cloth robe and long skirt, hair bun with a wooden hairpin\n\treturn {\n\t\t\"height\": 1.63, \"bulk\": 0.78, \"shoulder_w\": 0.86, \"head_scale\": 0.96,\n\t\t\"skin\": Color(0.93, 0.82, 0.72),\n\t\t\"robe\": Color(0.45, 0.40, 0.32), \"robe2\": Color(0.30, 0.26, 0.20),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.05, 0.04, 0.03),\n\t\t\"belt_metal\": Color(0.62, 0.50, 0.30),\n\t\t\"beard\": \"none\", \"brow\": \"thin\", \"eye\": \"normal\",\n\t\t\"headwear\": \"bun\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——木簪垂穗、腰挂工具囊（木盒+扣带+铜扣+\n\t##      垂穗×2）、袖口布缘×2、交领缘边与裙摆深缘；\n\t##      剪影为布裙木簪、腰悬工具的巧手女子。\n\t## English: signature parts — wooden hairpin with a tassel, waist\n\t##          tool pouch (wood box + strap + brass clasp + hanging\n\t##          tassels x2), cloth cuff trims x2, crossed lapel trim\n\t##          and dark skirt hem; silhouette: a plain-skirted\n\t##          craftswoman with a hairpin and tool pouch.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar dark: Color = C[\"robe2\"]\n\tvar wood := Color(0.42, 0.29, 0.16)\n\tvar brass: Color = C[\"belt_metal\"]\n\t# —— 木簪垂穗 / wooden hairpin with tassel ——\n\t_cyl(r[\"head\"], hr * 0.014, hr * 0.014, hr * 1.2,\n\t\tVector3(0, hr * 1.34, -hr * 0.20), wood, Vector3(0, 0, 80), 0.0, 0.6, 6)\n\t_cap(r[\"head\"], hr * 0.006, hr * 0.16, Vector3(-hr * 0.62, hr * 1.20, -hr * 0.20), wood, Vector3(8, 0, 10), 0.0, 0.7, 5)\n\t# —— 腰挂工具囊 / waist tool pouch ——\n\tvar pouch := _pivot(r[\"hips\"], Vector3(H * 0.075, -H * 0.04, H * 0.045))\n\tpouch.rotation_degrees = Vector3(0, 0, -6)\n\tr[\"pouch\"] = pouch\n\t_box(pouch, Vector3(H * 0.045, H * 0.055, H * 0.030), Vector3.ZERO, wood)\n\t_box(pouch, Vector3(H * 0.050, H * 0.010, H * 0.034), Vector3(0, H * 0.022, 0), dark)\n\t_sph(pouch, H * 0.007, Vector3(0, H * 0.010, H * 0.018), brass, Vector3.ONE, 0.8, 0.3)\n\t_cap(pouch, H * 0.005, H * 0.05, Vector3(-H * 0.012, -H * 0.05, 0.0), Color(0.55, 0.40, 0.22), Vector3(6, 0, 4), 0.0, 0.8, 5)\n\t_cap(pouch, H * 0.005, H * 0.04, Vector3(H * 0.012, -H * 0.045, 0.0), Color(0.55, 0.40, 0.22), Vector3(6, 0, -4), 0.0, 0.8, 5)\n\t# —— 袖口布缘 ×2 / cloth cuff trims x2 ——\n\t_cyl(r[\"elbow_l\"], H * 0.028, H * 0.026, H * 0.028, Vector3(0, -H * 0.145, 0), dark)\n\t_cyl(r[\"elbow_r\"], H * 0.028, H * 0.026, H * 0.028, Vector3(0, -H * 0.145, 0), dark)\n\t# —— 交领缘边 ×2 / crossed lapel trims x2 ——\n\t_box(r[\"chest\"], Vector3(H * 0.024, H * 0.22, H * 0.008),\n\t\tVector3(-H * 0.036, H * 0.01, H * 0.050), dark, Vector3(0, 0, 22))\n\t_box(r[\"chest\"], Vector3(H * 0.024, H * 0.22, H * 0.008),\n\t\tVector3(H * 0.036, H * 0.01, H * 0.050), dark, Vector3(0, 0, -22))\n\t# —— 曳地长裙深缘 / dark hem of the floor-length skirt ——\n\tr[\"skirt\"].scale.y = 1.8\n\tvar hem := _cyl(r[\"hips\"], H * 0.064, H * 0.070, H * 0.05,\n\t\tVector3(0, -H * 0.375, 0), dark, Vector3.ZERO, 0.0, 0.85, 14)\n\them.scale.z = 0.82\n",
+  "source": "builtin"
+}

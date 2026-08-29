@@ -1,0 +1,50 @@
+{
+  "button": {
+    "generate": "Generate",
+    "cancel": "Cancel",
+    "download": "Download",
+    "delete": "Delete",
+    "retry": "Retry",
+    "confirm": "Confirm",
+    "save": "Save",
+    "test": "Test",
+    "play": "Play",
+    "fullscreen": "Fullscreen",
+    "back": "Back",
+    "refresh": "Refresh",
+    "actions": "Actions"
+  },
+  "status": {
+    "queued": "Queued",
+    "agent": "AI Generating",
+    "test": "Testing & Repair",
+    "render": "Recording & Export",
+    "postprocess": "Post-processing",
+    "done": "Completed",
+    "failed": "Failed",
+    "story": "Story Analysis",
+    "asset_gen": "Asset Generation"
+  },
+  "nav": {
+    "home": "Create",
+    "projects": "Projects",
+    "studio": "Studio",
+    "aiModel": "AI Model",
+    "voice": "Voice",
+    "runtime": "Engine & Modules",
+    "materials": "Materials",
+    "bgmLibrary": "BGM Music",
+    "resources": "Resources",
+    "settings": "Settings"
+  },
+  "lang": {
+    "label": "Language",
+    "zh": "中文",
+    "en": "English"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "Toggle theme"
+  }
+}

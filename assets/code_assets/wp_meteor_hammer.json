@@ -1,0 +1,22 @@
+{
+  "id": "wp_meteor_hammer",
+  "name": "流星锤 / Meteor Hammer",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "软兵",
+    "流星锤",
+    "铁索",
+    "锤球",
+    "meteor hammer",
+    "weapon"
+  ],
+  "description": "流星锤：木柄引编织长索（细索+链环阵列），末端铁锤球带棱纹与铆钉，_process 索链微摆。/ Meteor hammer: wooden handle leading to a braided rope with chain links, ending in a ridged riveted iron ball; the rope sways gently in _process.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_meteor_hammer.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_meteor_hammer\n## @name 流星锤 / Meteor Hammer\n## @category weapon\n## @tags 三国,软兵,流星锤,铁索,锤球,meteor hammer\n## @desc 流星锤：木柄引编织长索（细索+链环阵列），末端铁锤球带棱纹与铆钉，_process 索链微摆。/ Meteor hammer: wooden handle leading to a braided rope with chain links, ending in a ridged riveted iron ball; the rope sways gently in _process.\n## @usage preload(\"res://assets/wp_meteor_hammer.gd\").new()\n\nvar _pivot: Node3D   ## 索链摆动枢轴 / rope sway pivot\nvar _t := 0.0\n\nfunc _ready() -> void:\n\tvar wood := Color(0.42, 0.19, 0.1)      ## 木柄 / wooden handle\n\tvar rope := Color(0.62, 0.5, 0.32)      ## 索绳 / rope\n\tvar iron := Color(0.34, 0.33, 0.37)     ## 铁件 / iron\n\t# ===== 柄与缠绳 / handle and grip\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.02, 0.0], [0.023, 0.24], [0.02, 0.5], [0.0, 0.5],\n\t], wood, Vector3(0, -0.22, 0), Vector3.ZERO, 10, 0.05, 0.7)\n\t_grip(self, 0.03, 0.34, Vector3.ZERO)\n\t# 柄底镦 / butt cap\n\t_sph(self, 0.026, Vector3(0, -0.24, 0), iron, Vector3.ONE, 0.8, 0.4)\n\t# 柄顶铁鼻环 / iron eye at handle top\n\t_torus(self, 0.02, 0.007, Vector3(0, 0.29, 0), iron, Vector3(90, 0, 0), 0.85, 0.35)\n\t# ===== 索链摆动枢轴 / swaying rope pivot\n\t_pivot = Node3D.new()\n\t_pivot.position = Vector3(0, 0.31, 0)\n\tadd_child(_pivot)\n\t# 长索 / long rope\n\t_cyl(_pivot, 0.007, 0.007, 0.95, Vector3(0, 0.475, 0), rope, Vector3.ZERO, 0.0, 0.95, 8)\n\t# 链环阵列（交替垂直排列）/ chain links in alternating planes\n\tfor i in range(7):\n\t\tvar yy := 0.09 + i * 0.14\n\t\t_torus(_pivot, 0.02, 0.006, Vector3(0, yy, 0), iron,\n\t\t\tVector3(90, 0, 0) if i % 2 == 0 else Vector3(0, 0, 90), 0.85, 0.35)\n\t# ===== 末端铁锤球 / iron hammer ball\n\tvar hb := Vector3(0, 1.04, 0)\n\t_sph(_pivot, 0.1, hb, iron, Vector3.ONE, 0.8, 0.35)\n\t# 棱纹箍 ×2 / ridged bands\n\t_torus(_pivot, 0.096, 0.012, hb, Color(0.5, 0.5, 0.55), Vector3.ZERO, 0.85, 0.35)\n\t_torus(_pivot, 0.09, 0.011, hb, Color(0.5, 0.5, 0.55), Vector3(24, 0, 0), 0.85, 0.35)\n\t# 链鼻环 / connecting eye above the ball\n\t_torus(_pivot, 0.018, 0.006, hb + Vector3(0, 0.115, 0), iron, Vector3(90, 0, 0), 0.85, 0.35)\n\t# 环体铆钉 / rivets around the ball\n\tfor i in range(6):\n\t\tvar ang := i / 6.0 * TAU\n\t\t_sph(_pivot, 0.014, hb + Vector3(cos(ang) * 0.098, 0.0, sin(ang) * 0.098), Color(0.55, 0.55, 0.6), Vector3.ONE, 0.85, 0.35)\n\nfunc _process(d: float) -> void:\n\t## 中文：索链微摆（锤球惯性甩动）/ the rope sways gently with the ball's inertia\n\t## English: the rope sways gently with the ball's inertia\n\t_t += d\n\t_pivot.rotation_degrees.z = sin(_t * 1.8) * 5.0\n\t_pivot.rotation_degrees.x = cos(_t * 1.3) * 3.0\n",
+  "source": "builtin"
+}

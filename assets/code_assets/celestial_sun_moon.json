@@ -1,0 +1,28 @@
+{
+  "id": "celestial_sun_moon",
+  "name": "日月天体 / Sun & Moon",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "scene",
+  "tags": [
+    "scene",
+    "sky",
+    "sun",
+    "moon",
+    "celestial",
+    "glow",
+    "light",
+    "场景",
+    "天空",
+    "太阳",
+    "月亮",
+    "天体",
+    "发光"
+  ],
+  "description": "可切换天体：mode=\"sun\" 炽亮金球+三层半透光晕+八道辐射光芒；mode=\"moon\" 灰白玉盘+环形山群+柔清辉光环；均内置 OmniLight3D，_process 缓慢脉动。",
+  "params": {},
+  "usage": "var c := preload(\"res://assets/celestial_sun_moon.gd\").new(); c.mode = \"moon\"; add_child(c)",
+  "code": "extends \"res://assets/scene_base.gd\"\n## @id   celestial_sun_moon\n## @name 日月天体 / Sun & Moon\n## @category scene\n## @tags scene,sky,sun,moon,celestial,glow,light,场景,天空,太阳,月亮,天体,发光\n## @desc 可切换天体：mode=\"sun\" 炽亮金球+三层半透光晕+八道辐射光芒；mode=\"moon\" 灰白玉盘+环形山群+柔清辉光环；均内置 OmniLight3D，_process 缓慢脉动。\n## @usage var c := preload(\"res://assets/celestial_sun_moon.gd\").new(); c.mode = \"moon\"; add_child(c)\n\n@export var mode := \"sun\":\n\tset(v):\n\t\tmode = \"moon\" if v == \"moon\" else \"sun\"\n\t\tif is_node_ready():\n\t\t\t_rebuild()\n\nvar _t := 0.0\nvar _lamp_base := 1.0\nvar _body := Node3D.new()\n# 中文：延迟到 _build_sun/_build_moon 中创建，避免声明处实例无人挂载/释放而泄漏\n# English: created lazily in _build_sun/_build_moon, so the initial instance is never orphaned/leaked\nvar _lamp: OmniLight3D = null\nvar _halos: Array[MeshInstance3D] = []\n\nfunc _ready() -> void:\n\t## 中文：挂载天体容器并按模式构建 / mount the body container and build by mode\n\t## English: mount the body container and build by mode\n\t_body.name = \"Celestial\"\n\tadd_child(_body)\n\t_rebuild()\n\nfunc _process(d: float) -> void:\n\t## 中文：光晕呼吸式脉动，灯能随波动 / halos breathe, lamp energy flickers gently\n\t## English: halos breathe, lamp energy flickers gently\n\t_t += d\n\tvar pulse := 1.0 + sin(_t * 0.9) * 0.035\n\tfor hi in range(_halos.size()):\n\t\t_halos[hi].scale = Vector3.ONE * pulse * (1.0 + hi * 0.04)\n\t_lamp.light_energy = _lamp_base + sin(_t * 2.1) * 0.18\n\nfunc _rebuild() -> void:\n\t## 中文：清空重建（切模式用）/ clear & rebuild (mode switch)\n\t## English: clear & rebuild (mode switch)\n\tfor c in _body.get_children():\n\t\t_body.remove_child(c)\n\t\tc.free()\n\t_halos.clear()\n\tif mode == \"moon\":\n\t\t_build_moon()\n\telse:\n\t\t_build_sun()\n\nfunc _build_sun() -> void:\n\t## 中文：太阳——炽亮核心+三重光晕+八道光芒+暖光源\n\t## English: sun — blazing core, triple halo, eight rays, warm light\n\tvar core := _sph(_body, 1.5, Vector3.ZERO, Color(1.0, 0.95, 0.78))\n\tcore.material_override = _glow(Color(1.0, 0.93, 0.70), 5.0)\n\tvar halo_cols: Array[Color] = [\n\t\tColor(1.0, 0.85, 0.50, 0.38),\n\t\tColor(1.0, 0.75, 0.42, 0.18),\n\t\tColor(1.0, 0.68, 0.35, 0.08),\n\t]\n\tfor hi in range(3):\n\t\tvar hc: Color = halo_cols[hi]\n\t\tvar halo := _sph(_body, 2.2 + hi * 1.05, Vector3.ZERO, hc)\n\t\thalo.material_override = _glow(hc, 1.6 - hi * 0.35)\n\t\t_halos.append(halo)\n\t# 中文：八道辐射光芒（长短相间）/ eight radiating rays, alternating lengths\n\tfor ri in range(8):\n\t\tvar a := ri * TAU / 8.0 + 0.39\n\t\tvar l := 5.6 if ri % 2 == 0 else 3.6\n\t\tvar dirv := Vector3(cos(a), sin(a), 0.0)\n\t\tvar ray := _box(_body, Vector3(l, 0.07, 0.07), dirv * (1.55 + l * 0.5), Color(1.0, 0.85, 0.5))\n\t\tray.rotation_degrees.z = rad_to_deg(a)\n\t\tray.material_override = _glow(Color(1.0, 0.85, 0.50, 0.30), 1.8)\n\t_lamp = OmniLight3D.new()\n\t_lamp.light_color = Color(1.0, 0.92, 0.72)\n\t_lamp.light_energy = 3.0\n\t_lamp.omni_range = 90.0\n\t_lamp_base = 3.0\n\t_body.add_child(_lamp)\n\nfunc _build_moon() -> void:\n\t## 中文：月亮——灰白玉盘+环形山暗斑+月海+清辉双层晕+冷光源\n\t## English: moon — pale disc, crater spots, lunar seas, twin glow shells, cool light\n\tvar core := _sph(_body, 1.25, Vector3.ZERO, Color(0.88, 0.89, 0.93))\n\tvar cm := _mat(Color(0.88, 0.89, 0.93), 0.0, 0.9)\n\tcm.emission_enabled = true\n\tcm.emission = Color(0.70, 0.74, 0.85)\n\tcm.emission_energy_multiplier = 0.35\n\tcore.material_override = cm\n\t# 中文：环形山——沉入表面的暗色圆斑 / craters as dark lenses sunk into the surface\n\tvar craters: Array[Vector3] = [\n\t\tVector3(0.35, 0.42, 1.08), Vector3(-0.50, 0.20, 0.95), Vector3(0.15, -0.45, 1.10),\n\t\tVector3(-0.30, -0.25, 0.98), Vector3(0.62, -0.10, 0.85), Vector3(-0.15, 0.75, 0.80),\n\t\tVector3(0.85, 0.30, 0.50),\n\t]\n\tfor ci in range(craters.size()):\n\t\tvar n: Vector3 = craters[ci]\n\t\tn = n.normalized()\n\t\tvar r := 0.09 + absf(_hash_noise(ci * 31, 7)) * 0.10\n\t\t_sph(_body, r, n * (1.25 - r * 0.55), Color(0.62, 0.64, 0.72))\n\t# 中文：两块更大的月海暗斑 / two larger lunar-maria patches\n\tfor si in range(2):\n\t\tvar sn := Vector3(0.30 - si * 0.75, 0.10 + si * 0.28, 0.95 - si * 0.3).normalized()\n\t\t_sph(_body, 0.26, sn * 1.08, Color(0.70, 0.72, 0.79))\n\t# 中文：柔和清辉双层晕 / soft twin glow shells\n\tvar h1c := Color(0.85, 0.90, 1.0, 0.25)\n\tvar h2c := Color(0.80, 0.87, 1.0, 0.10)\n\tvar h1 := _sph(_body, 1.9, Vector3.ZERO, h1c)\n\th1.material_override = _glow(h1c, 0.9)\n\tvar h2 := _sph(_body, 2.6, Vector3.ZERO, h2c)\n\th2.material_override = _glow(h2c, 0.5)\n\t_halos.append(h1)\n\t_halos.append(h2)\n\t_lamp = OmniLight3D.new()\n\t_lamp.light_color = Color(0.70, 0.78, 0.95)\n\t_lamp.light_energy = 1.4\n\t_lamp.omni_range = 65.0\n\t_lamp_base = 1.4\n\t_body.add_child(_lamp)\n",
+  "source": "builtin"
+}

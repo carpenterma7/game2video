@@ -1,0 +1,22 @@
+{
+  "id": "wp_xizhang",
+  "name": "九环锡杖 / Nine-Ring Tin Staff",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "西游",
+    "唐僧",
+    "法器",
+    "九环锡杖",
+    "佛门",
+    "塔形宝顶",
+    "weapon"
+  ],
+  "description": "九环锡杖：锡杆缠木握把、杖头竖立大环上串九枚垂挂小环、塔形宝顶托金色宝珠。The Nine-Ring Tin Staff: tin shaft with wooden grip, a large upright ring carrying nine dangling rings, topped by a pagoda finial with a golden pearl.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_xizhang.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_xizhang\n## @name 九环锡杖 / Nine-Ring Tin Staff\n## @category weapon\n## @tags 西游,唐僧,法器,九环锡杖,佛门,塔形宝顶\n## @desc 九环锡杖：锡杆缠木握把、杖头竖立大环上串九枚垂挂小环、塔形宝顶托金色宝珠。The Nine-Ring Tin Staff: tin shaft with wooden grip, a large upright ring carrying nine dangling rings, topped by a pagoda finial with a golden pearl.\n## @usage preload(\"res://assets/wp_xizhang.gd\").new()\n\nconst TIN := Color(0.72, 0.73, 0.76)      ## 锡杆 / tin shaft\nconst WOOD := Color(0.32, 0.20, 0.12)     ## 木握把 / wood grip\nconst GOLD := Color(0.86, 0.66, 0.24)     ## 金饰 / gold trims\n\nfunc _ready() -> void:\n\t## 中文：构建九环锡杖——锡杆 + 大环串九小环 + 塔形宝顶。\n\t## English: build the staff — tin shaft + big ring with nine small\n\t##          rings + pagoda-shaped finial.\n\t# —— 锡杆 / tin shaft ——\n\t_cyl(self, 0.023, 0.027, 2.2, Vector3(0, -0.1, 0), TIN, Vector3.ZERO, 0.7, 0.4, 12)\n\t# —— 木握把 / wooden grip ——\n\t_grip(self, 0.028, 0.3, Vector3(0, -0.15, 0))\n\t# —— 杆箍 ×2 / shaft rings ×2 ——\n\t_torus(self, 0.028, 0.007, Vector3(0, -0.7, 0), GOLD, Vector3.ZERO, 0.85, 0.3)\n\t_torus(self, 0.028, 0.007, Vector3(0, 0.5, 0), GOLD, Vector3.ZERO, 0.85, 0.3)\n\t# —— 杆尾鐏 / butt cap ——\n\t_cyl(self, 0.027, 0.016, 0.05, Vector3(0, -1.22, 0), GOLD, Vector3.ZERO, 0.85, 0.3, 10)\n\t# ===== 大环 + 九小环 / big ring with nine small rings =====\n\t_torus(self, 0.11, 0.009, Vector3(0, 0.90, 0), GOLD, Vector3(90, 0, 0), 0.9, 0.28)\n\tfor i in range(9):\n\t\tvar a := TAU * i / 9.0 + 0.31\n\t\tvar px := cos(a) * 0.11\n\t\tvar py := 0.90 + sin(a) * 0.11\n\t\t_torus(self, 0.026, 0.007, Vector3(px, py, 0), GOLD, Vector3(90, 0, 0), 0.9, 0.3)\n\t# ===== 塔形宝顶 / pagoda finial =====\n\tvar pts: Array = [\n\t\t[0.02, 0.99], [0.05, 1.0], [0.052, 1.04], [0.028, 1.06],\n\t\t[0.028, 1.12], [0.045, 1.14], [0.045, 1.17], [0.02, 1.19],\n\t\t[0.03, 1.23], [0.012, 1.26],\n\t]\n\t_lathe(self, pts, GOLD, Vector3.ZERO, Vector3.ZERO, 12, 0.9, 0.3)\n\t# 塔尖宝珠（发光）/ glowing pearl on top\n\tvar pearl := _sph(self, 0.028, Vector3(0, 1.29, 0), Color(0.95, 0.86, 0.55), Vector3.ONE, 0.1, 0.3)\n\tpearl.material_override = _glow(Color(1.0, 0.88, 0.5))\n\t# 宝珠光圈 / halo ring\n\tvar halo := _torus(self, 0.033, 0.005, Vector3(0, 1.29, 0), Color(1.0, 0.9, 0.6), Vector3(90, 0, 0))\n\thalo.material_override = _glow(Color(1.0, 0.92, 0.6))\n",
+  "source": "builtin"
+}

@@ -1,0 +1,27 @@
+{
+  "title": "项目管理",
+  "empty": "暂无项目，去创作第一个吧",
+  "search": "搜索项目名称",
+  "recreate": "重新生成",
+  "delete": "删除",
+  "deleteConfirm": "确定删除项目「{{name}}」？关联的渲染任务也会被删除。",
+  "createdAt": "创建时间",
+  "status": "状态",
+  "actions": "操作",
+  "name": "名称",
+  "template": "模板",
+  "prompt": "需求描述",
+  "renders": "渲染任务",
+  "viewDetail": "查看详情",
+  "editNarration": "编辑旁白",
+  "rendersTitle": "项目的渲染任务",
+  "noRenders": "暂无渲染任务",
+  "deleteSuccess": "删除成功",
+  "total": "共 {{total}} 个项目",
+  "statusMap": {
+    "draft": "草稿",
+    "active": "进行中",
+    "generated": "已生成",
+    "archived": "已归档"
+  }
+}

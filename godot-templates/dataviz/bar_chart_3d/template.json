@@ -1,0 +1,14 @@
+{
+  "id": "dataviz/bar_chart_3d",
+  "name": "3D柱状图 / 3D Bar Chart",
+  "category": "dataviz",
+  "description": "3D空间柱状图，柱体高度对应数值 / 3D bar chart, height = value",
+  "default_duration": 30,
+  "fill_points": [
+    {"name": "data", "type": "list", "description": "数据列表，含标签和数值 / Data list with label and value"},
+    {"name": "colors", "type": "list", "description": "颜色方案 / Color scheme"},
+    {"name": "narration", "type": "text", "description": "旁白文本 / Narration"},
+    {"name": "animation_timing", "type": "list", "description": "增长动画时序 / Growth animation timing"}
+  ],
+  "constraints": {"max_bars": 20, "resolution": "1080p"}
+}

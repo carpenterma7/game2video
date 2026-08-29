@@ -1,0 +1,97 @@
+; ============================================================================
+; main.tscn — 治愈系日常主场景 / Healing Daily Main Scene
+; 模板 / Template: story/healing_daily
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光 / Directional light
+;   ├── WorldEnvironment       — 世界环境（雾效/天空）/ World environment
+;   ├── Characters (Node)      — 角色容器（单人）/ Character container (single)
+;   ├── MoodItems (Node)       — 情绪视觉元素容器 / Mood visual elements container
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── NarrationLabel (Label) — 旁白文字（居中）/ Narration text (centered)
+;   │   └── TimeLabel (Label)      — 时间标签 / Time label
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐 / Background music
+;   ├── Cinematic (Node)          — 视频编排 / Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑 / Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=4 format=3 uid="uid://bhealingdaily01"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(2, 2, 4)
+rotation = Vector3(-0.3, 0.3, 0)
+fov = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.523599, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_001")
+
+[sub_resource type="Environment" id="env_001"]
+background_mode = 1
+background_color = Color(0.06, 0.05, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.3, 0.25, 1)
+ambient_light_energy = 0.4
+fog_enabled = false
+glow_enabled = true
+glow_intensity = 0.5
+glow_strength = 1.0
+
+[node name="Characters" type="Node" parent="."]
+; 单人角色容器 / Single character container
+
+[node name="MoodItems" type="Node" parent="."]
+; 情绪视觉元素容器（粒子/光晕等动态生成）
+; Mood visual elements container (particles/glow spawned dynamically)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 治愈旁白（居中，半透明背景）/ Healing narration (centered, semi-transparent)
+anchor_left = 0.15
+anchor_top = 0.4
+anchor_right = 0.85
+anchor_bottom = 0.6
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.95, 0.92, 0.85, 0)
+
+[node name="TimeLabel" type="Label" parent="UI"]
+; 时间标签（右上角）/ Time label (top right)
+anchor_left = 0.8
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.1
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+modulate = Color(0.8, 0.75, 0.65, 0.7)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+
+[node name="Cinematic" type="Node" parent="."]
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+script = ExtResource("3_game")

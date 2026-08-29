@@ -1,0 +1,24 @@
+{
+  "id": "scene_tree_pine",
+  "name": "千年古松 / Ancient Pine",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "scene",
+  "tags": [
+    "scene",
+    "tree",
+    "pine",
+    "nature",
+    "场景",
+    "树木",
+    "古松",
+    "松树",
+    "自然"
+  ],
+  "description": "粗干多段歪扭成虬龙之姿+分层针叶冠（四层扁圆锥）+横出侧枝+盘露树根，_process 冠层随风轻摇。",
+  "params": {},
+  "usage": "preload(\"res://assets/scene_tree_pine.gd\").new()",
+  "code": "extends \"res://assets/scene_base.gd\"\n## @id   scene_tree_pine\n## @name 千年古松 / Ancient Pine\n## @category scene\n## @tags scene,tree,pine,nature,场景,树木,古松,松树,自然\n## @desc 粗干多段歪扭成虬龙之姿+分层针叶冠（四层扁圆锥）+横出侧枝+盘露树根，_process 冠层随风轻摇。\n## @usage preload(\"res://assets/scene_tree_pine.gd\").new()\n\nvar _t := 0.0\nvar _crown := Node3D.new()\n\nfunc _ready() -> void:\n\t## 中文：根、干、枝、冠四段构建 / build roots, trunk, branches & crown\n\t## English: build roots, trunk, branches & crown\n\tvar bark := Color(0.38, 0.26, 0.18)\n\t# 中文：盘露树根——五条放射粗根 / exposed buttress roots radiating outward\n\tfor k in range(5):\n\t\tvar a := k * TAU / 5.0 + 0.35\n\t\t_cap(self, 0.15, 1.05, Vector3(cos(a) * 0.6, 0.16, sin(a) * 0.6), bark,\n\t\t\tVector3(0, rad_to_deg(-a), -65.0))\n\t# 中文：根颈收分 / root flare collar\n\t_cyl(self, 0.52, 0.68, 0.4, Vector3(0, 0.18, 0), bark, Vector3.ZERO, 0.0, 0.95, 10)\n\t# 中文：主干——四段歪扭圆柱链（枢轴级联）/ trunk — four twisted segments chained on pivots\n\tvar pivots: Array[Node3D] = []\n\tvar prev: Node3D = self\n\tvar leans: Array[float] = [7.0, -9.0, 6.0, -4.0]\n\tvar turns: Array[float] = [12.0, -10.0, 8.0, -6.0]\n\tfor i in range(4):\n\t\tvar piv := Node3D.new()\n\t\tpiv.position = Vector3(0, 0.35, 0) if i == 0 else Vector3(0, 1.32, 0)\n\t\tpiv.rotation_degrees = Vector3(0, turns[i], leans[i])\n\t\tprev.add_child(piv)\n\t\tvar rt := 0.36 - i * 0.055\n\t\t_cyl(piv, rt, rt + 0.06, 1.34, Vector3(0, 0.67, 0), bark, Vector3.ZERO, 0.0, 0.95, 10)\n\t\t# 中文：树皮瘤脊 / bark burl ridge\n\t\t_box(piv, Vector3(0.06, 1.1, 0.09), Vector3(rt + 0.01, 0.6, 0), bark * 0.8, Vector3(0, 0, 4.0))\n\t\tpivots.append(piv)\n\t\tprev = piv\n\t# 中文：横出侧枝两支（挂于第二段，世界高约 2.5m）/ side branches on the 2nd segment (~2.5m up)\n\tfor side in [-1.0, 1.0]:\n\t\tvar bp := Node3D.new()\n\t\tbp.position = Vector3(0, 0.8, side * 0.15)\n\t\tbp.rotation_degrees = Vector3(0, 40.0 * side, side * 58.0)\n\t\tpivots[1].add_child(bp)\n\t\t_cyl(bp, 0.06, 0.11, 1.6, Vector3(0, 0.8, 0), bark, Vector3.ZERO, 0.0, 0.95, 8)\n\t\t_cyl(bp, 0.04, 0.1, 0.55, Vector3(1.15, 1.35, 0), Color(0.10, 0.26, 0.13),\n\t\t\tVector3(0, 0, 55.0), 0.0, 0.95, 8)\n\t# 中文：针叶冠——四层扁圆锥层层收分，随干势偏移 / crown — four tapering flat cones offset along the lean\n\t_crown.name = \"Crown\"\n\t_crown.position = Vector3(0.45, 1.0, 0.1)\n\tpivots[3].add_child(_crown)\n\tvar radii: Array[float] = [1.55, 1.2, 0.9, 0.58]\n\tvar hts: Array[float] = [0.75, 0.62, 0.52, 0.42]\n\tvar ylv: Array[float] = [0.0, 0.72, 1.36, 1.9]\n\tvar xoff: Array[float] = [0.1, 0.25, 0.42, 0.55]\n\tvar greens: Array[Color] = [\n\t\tColor(0.08, 0.22, 0.12), Color(0.10, 0.26, 0.14),\n\t\tColor(0.09, 0.24, 0.13), Color(0.11, 0.28, 0.15),\n\t]\n\tfor i in range(4):\n\t\t_cyl(_crown, 0.1, radii[i], hts[i], Vector3(xoff[i], ylv[i], xoff[i] * 0.4),\n\t\t\tgreens[i], Vector3.ZERO, 0.0, 0.95, 10)\n\nfunc _process(d: float) -> void:\n\t## 中文：冠层风摆（低频摇摆）/ crown sways in the breeze\n\t## English: crown sways in the breeze\n\t_t += d\n\t_crown.rotation_degrees.z = sin(_t * 0.8) * 1.4\n\t_crown.rotation_degrees.x = sin(_t * 0.6 + 1.0) * 0.9\n",
+  "source": "builtin"
+}

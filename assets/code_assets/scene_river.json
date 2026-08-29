@@ -1,0 +1,25 @@
+{
+  "id": "scene_river",
+  "name": "大江东去 / Great River",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "scene",
+  "tags": [
+    "scene",
+    "river",
+    "water",
+    "nature",
+    "reeds",
+    "场景",
+    "大江",
+    "河流",
+    "水面",
+    "芦苇"
+  ],
+  "description": "90m×40m 动态水面（顶点波浪着色器）+两岸沙洲卵石+江心沙洲+岸边芦苇丛（细长胶囊，_process 迎风轻摆）。",
+  "params": {},
+  "usage": "preload(\"res://assets/scene_river.gd\").new()",
+  "code": "extends \"res://assets/scene_base.gd\"\n## @id   scene_river\n## @name 大江东去 / Great River\n## @category scene\n## @tags scene,river,water,nature,reeds,场景,大江,河流,水面,芦苇\n## @desc 90m×40m 动态水面（顶点波浪着色器）+两岸沙洲卵石+江心沙洲+岸边芦苇丛（细长胶囊，_process 迎风轻摆）。\n## @usage preload(\"res://assets/scene_river.gd\").new()\n\nvar _t := 0.0\nvar _reeds: Array[Node3D] = []\nvar _reed_tilt: Array[float] = []\nvar _reed_phase: Array[float] = []\n\nfunc _ready() -> void:\n\t## 中文：江面、两岸、沙洲、卵石与芦苇 / water, banks, shoals, pebbles & reeds\n\t## English: water, banks, shoals, pebbles & reeds\n\t# 中文：主水面（波浪+波光着色器）/ main water sheet (vertex waves + shimmer)\n\t_water(self, 90.0, 40.0, Color(0.07, 0.22, 0.38, 0.86), 0.05)\n\t# 中文：两岸沙洲带 / sandy shoal strips on both banks\n\tfor side in [-1.0, 1.0]:\n\t\t_box(self, Vector3(92.0, 0.35, 4.5), Vector3(0, 0.16, side * 19.6),\n\t\t\tColor(0.68, 0.60, 0.44), Vector3(-side * 4.0, 0, 0))\n\t\t# 中文：草坡堤岸 / grassy embankment\n\t\t_box(self, Vector3(92.0, 0.9, 15.0), Vector3(0, 0.55, side * 27.2),\n\t\t\tColor(0.33, 0.42, 0.22), Vector3(side * 5.0, 0, 0))\n\t# 中文：卵石滩——沿岸散布扁平卵石 / pebble strand along the water line\n\tvar peb_cols: Array[Color] = [Color(0.50, 0.48, 0.44), Color(0.42, 0.38, 0.32), Color(0.55, 0.52, 0.46)]\n\tfor i in range(16):\n\t\tvar side := -1.0 if i % 2 == 0 else 1.0\n\t\tvar px := -42.0 + (i / 2.0) * 11.2 + _hash_noise(i * 13, 1) * 2.2\n\t\tvar pz := side * (18.5 + absf(_hash_noise(i * 17, 2)) * 1.8)\n\t\tvar r := 0.14 + absf(_hash_noise(i * 19, 3)) * 0.17\n\t\t_sph(self, r, Vector3(px, 0.2, pz), peb_cols[i % 3], Vector3(1.0, 0.55, 0.85))\n\t# 中文：江心沙洲（扁椭沙丘+几粒卵石）/ mid-river shoal with pebbles\n\tvar bar := _sph(self, 4.0, Vector3(12, 0.06, -3), Color(0.70, 0.63, 0.47), Vector3(2.0, 0.16, 0.8))\n\tbar.rotation_degrees.y = 8.0\n\tfor k in range(3):\n\t\t_sph(self, 0.16 + k * 0.05, Vector3(12.0 - 3.5 + k * 3.0, 0.22, -3.0 + _hash_noise(k * 7, 1) * 1.4),\n\t\t\tColor(0.52, 0.48, 0.42), Vector3(1.0, 0.5, 0.9))\n\t# 中文：芦苇丛（迎岸而立）/ reed clusters along the banks\n\t_reed_cluster(Vector3(-32, 0, 18.8))\n\t_reed_cluster(Vector3(-6, 0, 18.2))\n\t_reed_cluster(Vector3(26, 0, -18.6))\n\t_reed_cluster(Vector3(44, 0, -18.2))\n\t_reed_cluster(Vector3(15.5, 0, -2.0), true)\n\nfunc _process(d: float) -> void:\n\t## 中文：芦苇迎风轻摆（各株相位错开）/ reeds sway in the wind with per-stalk phase\n\t## English: reeds sway in the wind with per-stalk phase\n\t_t += d\n\tfor ri in range(_reeds.size()):\n\t\tvar p: Node3D = _reeds[ri]\n\t\tvar base: float = _reed_tilt[ri]\n\t\tp.rotation_degrees.z = base + sin(_t * 1.5 + _reed_phase[ri]) * 3.4\n\t\tp.rotation_degrees.x = sin(_t * 1.1 + _reed_phase[ri] * 0.7) * 1.6\n\nfunc _reed_cluster(at: Vector3, dry := false) -> void:\n\t## 中文：一丛芦苇——5 株细长胶囊+棕色穗尖，单株枢轴可摆\n\t## English: one reed cluster — five slim capsules with brown tips on swaying pivots\n\tvar root := Node3D.new()\n\troot.position = at\n\tadd_child(root)\n\tvar sd := int(at.x * 3.0 + at.z * 7.0) + 11\n\tfor j in range(5):\n\t\tvar piv := Node3D.new()\n\t\tvar h := 1.6 + absf(_hash_noise(sd + j, 1)) * 0.9\n\t\tvar ox := _hash_noise(sd + j, 2) * 0.7\n\t\tvar oz := _hash_noise(sd + j, 3) * 0.5\n\t\tpiv.position = Vector3(ox, 0, oz)\n\t\tvar tilt := _hash_noise(sd + j, 4) * 6.0\n\t\tpiv.rotation_degrees.z = tilt\n\t\troot.add_child(piv)\n\t\t# 中文：茎秆——绿色或枯黄 / stalk — green or dry yellow\n\t\tvar col := Color(0.30, 0.44, 0.20) if (j % 3 != 0 and not dry) else Color(0.60, 0.55, 0.30)\n\t\t_cap(piv, 0.028, h, Vector3(0, h * 0.5, 0), col)\n\t\t# 中文：隔株加穗尖 / tassel tip on every other stalk\n\t\tif j % 2 == 0:\n\t\t\t_cap(piv, 0.05, 0.3, Vector3(0, h + 0.12, 0), Color(0.45, 0.35, 0.18))\n\t\t_reeds.append(piv)\n\t\t_reed_tilt.append(tilt)\n\t\t_reed_phase.append(_hash_noise(sd + j, 5) * TAU)\n",
+  "source": "builtin"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "wp_serpent_spear",
+  "name": "丈八蛇矛 / Serpent Spear",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "长柄",
+    "矛",
+    "张飞",
+    "蛇形",
+    "weapon"
+  ],
+  "description": "张飞丈八蛇矛：乌木长杆、矛尖多段微弯圆柱错位成波状蛇形、矛头分叉带血槽、暗红缨。/ Zhang Fei's Serpent Spear: dark shaft, wavy snake-neck tip built from alternating bent segments, forked head with fullers, dark red tassel.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_serpent_spear.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_serpent_spear\n## @name 丈八蛇矛 / Serpent Spear\n## @category weapon\n## @tags 三国,长柄,矛,张飞,蛇形\n## @desc 张飞丈八蛇矛：乌木长杆、矛尖多段微弯圆柱错位成波状蛇形、矛头分叉带血槽、暗红缨。/ Zhang Fei's Serpent Spear: dark shaft, wavy snake-neck tip built from alternating bent segments, forked head with fullers, dark red tassel.\n## @usage preload(\"res://assets/wp_serpent_spear.gd\").new()\n\nconst SHAFT_TOP := 1.44    ## 杆顶（蛇颈起点）/ shaft top where snake-neck begins\nconst SHAFT_BOT := -1.34   ## 杆底 / shaft bottom\n\nfunc _ready() -> void:\n\tvar dark_wood := Color(0.13, 0.11, 0.10)   ## 乌杆 / ebony shaft\n\tvar steel := Color(0.74, 0.77, 0.82)       ## 矛钢 / spear steel\n\tvar dark_red := Color(0.55, 0.1, 0.08)     ## 暗红缨 / dark crimson\n\t# ===== 乌杆（旋转体）/ dark shaft\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.017, 0.0], [0.021, 0.6], [0.022, 1.6],\n\t\t[0.018, 2.76], [0.0, 2.78],\n\t], dark_wood, Vector3(0, SHAFT_BOT, 0), Vector3.ZERO, 10, 0.05, 0.75)\n\t# ===== 握把缠绳 / wrapped grip\n\t_grip(self, 0.029, 0.34, Vector3.ZERO)\n\t# 杆箍 ×2 / shaft collars\n\t_torus(self, 0.023, 0.008, Vector3(0, 0.7, 0), Color(0.3, 0.28, 0.26), Vector3.ZERO, 0.7, 0.4)\n\t_torus(self, 0.023, 0.008, Vector3(0, -0.7, 0), Color(0.3, 0.28, 0.26), Vector3.ZERO, 0.7, 0.4)\n\t# ===== 刃座铜套 / steel socket\n\t_cyl(self, 0.026, 0.03, 0.16, Vector3(0, SHAFT_TOP + 0.02, 0), steel, Vector3.ZERO, 0.85, 0.3, 10)\n\t_torus(self, 0.03, 0.009, Vector3(0, SHAFT_TOP - 0.05, 0), steel, Vector3.ZERO, 0.85, 0.3)\n\t# ===== 蛇颈（多段微弯圆柱左右错位成波状）/ snake neck: alternating bent segments\n\tvar cur := _pivot_like(self, Vector3(0, SHAFT_TOP + 0.1, 0))\n\tvar bend := 1.0\n\tfor i in range(6):\n\t\tvar rr := 0.02 - i * 0.0012\n\t\t_cyl(cur, rr, rr + 0.0015, 0.15, Vector3(0, 0.075, 0), steel, Vector3.ZERO, 0.9, 0.25, 10)\n\t\t# 蛇鳞环 / scale ring\n\t\t_torus(cur, rr * 0.95, rr * 0.28, Vector3(0, 0.14, 0), Color(0.6, 0.63, 0.7), Vector3.ZERO, 0.9, 0.3)\n\t\tvar nxt := _pivot_like(cur, Vector3(0, 0.15, 0))\n\t\tnxt.rotation_degrees.z = 9.5 * bend\n\t\tnxt.rotation_degrees.x = 4.0 * bend\n\t\tbend = -bend\n\t\tcur = nxt\n\t# ===== 矛头（锥形主刃+分叉侧刃，挂于链末枢轴）/ head on last chain pivot\n\t_cyl(cur, 0.016, 0.019, 0.07, Vector3(0, 0.035, 0), steel, Vector3.ZERO, 0.9, 0.25, 10)\n\t_taper_blade(cur, 0.36, 0.055, 0.004, 0.022, steel, Vector3(0, 0.25, 0))\n\t# 血槽（主刃两侧凹槽）/ fullers on both faces\n\t_box(cur, Vector3(0.012, 0.26, 0.005), Vector3(0, 0.24, 0.013), Color(0.45, 0.47, 0.52))\n\t_box(cur, Vector3(0.012, 0.26, 0.005), Vector3(0, 0.24, -0.013), Color(0.45, 0.47, 0.52))\n\t# 分叉侧刃 / forked side prongs\n\tfor side in [-1.0, 1.0]:\n\t\tvar fork := _taper_blade(cur, 0.17, 0.03, 0.003, 0.013, steel,\n\t\t\tVector3(side * 0.018, 0.13, 0), Vector3(0, 0, -side * 26))\n\t\tfork.scale.z = 0.7\n\t# ===== 暗红缨（刃座下）/ dark crimson tassel below socket\n\t_torus(self, 0.03, 0.011, Vector3(0, SHAFT_TOP - 0.1, 0), dark_red, Vector3.ZERO, 0.0, 0.95)\n\tfor i in range(8):\n\t\tvar ang := i / 8.0 * TAU\n\t\tvar tp := _cap(self, 0.006, 0.18, Vector3(cos(ang) * 0.032, SHAFT_TOP - 0.21, sin(ang) * 0.032), dark_red, Vector3.ZERO, 0.0, 0.95)\n\t\ttp.rotate(Vector3(-sin(ang), 0, cos(ang)), deg_to_rad(15))\n\t# ===== 杆末镦 / butt cap\n\t_lathe(self, [\n\t\t[0.0, -0.1], [0.017, -0.09], [0.026, -0.03], [0.019, 0.01], [0.0, 0.01],\n\t], Color(0.3, 0.28, 0.26), Vector3(0, SHAFT_BOT + 0.1, 0), Vector3.ZERO, 10, 0.8, 0.35)\n\n## 轻量枢轴 / lightweight pivot helper\nfunc _pivot_like(p: Node, pos: Vector3) -> Node3D:\n\tvar n := Node3D.new()\n\tn.position = pos\n\tp.add_child(n)\n\treturn n\n",
+  "source": "builtin"
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ============================================================================
+	     macOS 权限配置 / macOS Entitlements
+	     ----------------------------------------------------------------------------
+	     中文：Electron 应用签名时申请的最小权限集。需开启 hardenedRuntime。
+	     English: Minimal entitlements for Electron app signing with hardenedRuntime.
+	     ============================================================================ -->
+
+	<!-- 允许 JIT 调试（Electron 需要）/ Allow JIT (required by Electron) -->
+	<key>com.apple.security.cs.allow-jit</key>
+	<true/>
+
+	<!-- 允许加载未签名库（Python 引擎打包后的 .so）/ Allow unsigned libs -->
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+
+	<!-- 允许 DYLD 环境变量 / Allow DYLD env vars -->
+	<key>com.apple.security.cs.disable-library-validation</key>
+	<true/>
+
+	<!-- 网络客户端（调 LLM API、SSE）/ Network client (LLM API, SSE) -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+
+	<!-- 网络服务端（Python sidecar 监听 7878）/ Network server (Python sidecar :7878) -->
+	<key>com.apple.security.network.server</key>
+	<true/>
+
+	<!-- 文件读写（项目/输出/配置）/ File read-write (projects/outputs/config) -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+
+	<!-- 子进程（spawn Godot/FFmpeg/Python）/ Subprocesses (Godot/FFmpeg/Python) -->
+	<key>com.apple.security.cs.allow-unsigned-executable-memory</key>
+	<true/>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+{
+  "id": "city/aerial_tour",
+  "name": "城市航拍 / Aerial Tour",
+  "category": "city",
+  "description": "程序化城市建筑群，摄像机航拍 / Procedural city with aerial camera tour",
+  "default_duration": 60,
+  "fill_points": [
+    {"name": "landmarks", "type": "list", "description": "地标列表（名称/位置/简介）/ Landmark list"},
+    {"name": "flight_path", "type": "list", "description": "航拍路径 / Flight path"},
+    {"name": "narration", "type": "text", "description": "旁白文本 / Narration"},
+    {"name": "city_config", "type": "dict", "description": "城市配置（建筑密度/高度范围）/ City config"}
+  ],
+  "constraints": {"resolution": "1080p"}
+}

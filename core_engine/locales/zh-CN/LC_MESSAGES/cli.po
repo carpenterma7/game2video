@@ -1,0 +1,11 @@
+# game2video CLI 中文翻译（源语言占位）/ Chinese translation (source language placeholder)
+# 中文是源语言（msgid 即中文原文），此文件可为空或与英文 .po 结构一致。
+# Chinese is the source language (msgid = Chinese), this file can be empty.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: game2video 0.1.0\n"
+"Language: zh-CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"

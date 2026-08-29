@@ -1,0 +1,24 @@
+{
+  "id": "scene_snowfield",
+  "name": "雪原 / Snowfield",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "scene",
+  "tags": [
+    "scene",
+    "snow",
+    "winter",
+    "dead tree",
+    "icicle",
+    "场景",
+    "雪原",
+    "枯树",
+    "冰凌"
+  ],
+  "description": "白雪原野：雪地雪丘、挂雪枯树、檐下冰凌、远山雪峰，_process 飘雪缓降。/ White snowfield: snowy floor and drifts, snow-capped dead trees, icicles under a ledge, distant peaks, snowflakes drifting down in _process.",
+  "params": {},
+  "usage": "preload(\"res://assets/scene_snowfield.gd\").new()",
+  "code": "extends \"res://assets/scene_base.gd\"\n## @id   scene_snowfield\n## @name 雪原 / Snowfield\n## @category scene\n## @tags scene,snow,winter,dead tree,icicle,场景,雪原,枯树,冰凌\n## @desc 白雪原野：雪地雪丘、挂雪枯树、檐下冰凌、远山雪峰，_process 飘雪缓降。/ White snowfield: snowy floor and drifts, snow-capped dead trees, icicles under a ledge, distant peaks, snowflakes drifting down in _process.\n## @usage preload(\"res://assets/scene_snowfield.gd\").new()\n\nvar _t := 0.0\nvar _flakes: Array[MeshInstance3D] = []\nvar _flake_spd: Array[float] = []\nvar _flake_bx: Array[float] = []\n\nfunc _ready() -> void:\n\t## 中文：雪地、雪丘、枯树、冰凌与飘雪 / snow floor, drifts, dead trees, icicles & falling snow\n\t## English: snow floor, drifts, dead trees, icicles & falling snow\n\t_ground(self, 110.0, 70.0, Color(0.9, 0.93, 0.97))\n\t# 远处雪峰 / distant snow peaks\n\tvar m1 := _mountain(self, 26.0, 30.0, Color(0.62, 0.68, 0.78), true, 0.2, 14, 7)\n\tm1.position = Vector3(-45, 0, -52)\n\tvar m2 := _mountain(self, 20.0, 22.0, Color(0.66, 0.71, 0.8), true, 0.2, 12, 6)\n\tm2.position = Vector3(38, 0, -55)\n\t# 雪丘 / snow drifts\n\tfor hi in range(4):\n\t\tvar hx := -36.0 + hi * 22.0 + _hash_noise(hi * 7, 1) * 8.0\n\t\tvar hz := -18.0 + _hash_noise(hi * 11, 2) * 32.0\n\t\tvar hr := 3.5 + absf(_hash_noise(hi * 13, 3)) * 4.0\n\t\t_sph(self, hr, Vector3(hx, -hr * 0.84, hz), Color(0.93, 0.95, 0.98), Vector3(1.7, 0.42, 1.2))\n\t# 枯树（挂雪枝）/ snow-capped dead trees\n\t_dead_tree(Vector3(-14, 0, 6), 3)\n\t_dead_tree(Vector3(8, 0, -10), 7)\n\t_dead_tree(Vector3(26, 0, 8), 11)\n\t# 冰凌岩檐 / icicle ledge\n\t_box(self, Vector3(3.2, 0.9, 1.2), Vector3(-28, 1.4, -8), Color(0.42, 0.44, 0.5))\n\tfor k in range(5):\n\t\tvar ic_r := 0.03 + absf(_hash_noise(k * 7, 4)) * 0.03\n\t\tvar ic_h := 0.4 + absf(_hash_noise(k * 9, 5)) * 0.5\n\t\tvar ice := _cyl(self, 0.0, ic_r, ic_h, Vector3(-29.2 + k * 0.6, 0.9 - ic_h * 0.5, -8.1), Color(0.72, 0.84, 0.94), Vector3(180, 0, 0), 0.1, 0.25, 6)\n\t\tvar im := _mat(Color(0.72, 0.84, 0.94, 0.72), 0.1, 0.25)\n\t\tim.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA\n\t\tice.material_override = im\n\t# 飘雪 / snowflakes\n\tfor i in range(40):\n\t\tvar bx := _hash_noise(i * 13, 6) * 30.0\n\t\tvar bz := _hash_noise(i * 17, 7) * 22.0\n\t\tvar by := absf(_hash_noise(i * 19, 8)) * 9.0\n\t\tvar fk := _sph(self, 0.028 + absf(_hash_noise(i * 23, 9)) * 0.022, Vector3(bx, by, bz), Color(0.97, 0.98, 1.0))\n\t\t_flakes.append(fk)\n\t\t_flake_spd.append(0.8 + absf(_hash_noise(i * 29, 1)) * 0.8)\n\t\t_flake_bx.append(bx)\n\nfunc _dead_tree(at: Vector3, sd: int) -> void:\n\t## 中文：挂雪枯树——主干+三横枝+雪帽 / dead tree — trunk, three branches, snow caps\n\t## English: dead tree — trunk, three branches, snow caps\n\tvar bark := Color(0.24, 0.2, 0.17)\n\tvar snow := Color(0.93, 0.95, 0.98)\n\t_cyl(self, 0.07, 0.14, 3.2, at + Vector3(0, 1.6, 0), bark, Vector3(0, 0, 4))\n\t# 干顶积雪 / snow on the trunk top\n\t_sph(self, 0.13, at + Vector3(0.05, 3.22, 0), snow, Vector3(1.3, 0.5, 1.1))\n\tvar dirs: Array[Vector3] = [Vector3(1, 0.7, 0.2), Vector3(-0.6, 0.9, 0.7), Vector3(0.2, 1.1, -0.9)]\n\tfor dvec: Vector3 in dirs:\n\t\tvar dn := dvec.normalized()\n\t\tvar bl := 1.2 + absf(_hash_noise(sd + int(dvec.x * 10.0), 1)) * 0.6\n\t\tvar base := at + Vector3(0, 2.2, 0)\n\t\tvar br := _cyl(self, 0.02, 0.045, bl, base + dn * (bl * 0.5), bark)\n\t\tbr.quaternion = Quaternion(Vector3.UP, dn)\n\t\t# 枝上积雪 / snow caps on branches\n\t\t_sph(self, 0.09, base + dn * bl * 0.8, snow, Vector3(1.4, 0.5, 0.8))\n\nfunc _process(d: float) -> void:\n\t## 中文：飘雪缓降并侧移，落地回卷天际 / snowflakes fall slowly, drifting sideways, recycled at the ground\n\t## English: snowflakes fall slowly, drifting sideways, recycled at the ground\n\t_t += d\n\tfor i in range(_flakes.size()):\n\t\tvar f: MeshInstance3D = _flakes[i]\n\t\tf.position.y -= _flake_spd[i] * d\n\t\tf.position.x = _flake_bx[i] + sin(_t * 0.8 + i * 1.7) * 0.6\n\t\tif f.position.y < 0.02:\n\t\t\tf.position.y = 8.5 + absf(_hash_noise(i * 31, 2)) * 1.5\n",
+  "source": "builtin"
+}

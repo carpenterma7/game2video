@@ -1,0 +1,22 @@
+{
+  "id": "char_liushan",
+  "name": "刘禅 / Liu Shan",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "后主",
+    "昏弱君主",
+    "冕旒",
+    "玉笏",
+    "character"
+  ],
+  "description": "蜀汉后主：微胖而面色白腻无神的昏弱君主，玄绛王袍冕旒，手持玉笏。The weak last ruler of Shu: chubby with a pale listless face, dark-crimson royal robe with bead curtain crown, holding the jade tablet.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_liushan.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_liushan\n## @name 刘禅 / Liu Shan\n## @category character\n## @tags 三国,蜀汉,后主,昏弱君主,冕旒,玉笏\n## @desc 蜀汉后主：微胖而面色白腻无神的昏弱君主，玄绛王袍冕旒，手持玉笏。The weak last ruler of Shu: chubby with a pale listless face, dark-crimson royal robe with bead curtain crown, holding the jade tablet.\n## @usage preload(\"res://assets/char_liushan.gd\").new()\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——微胖、面色白腻、细目无神、王冠玄袍\n\t## English: body & face — chubby, pale greasy face, slit listless eyes, royal crown and dark-crimson robe\n\treturn {\n\t\t\"height\": 1.72, \"bulk\": 1.12, \"shoulder_w\": 1.00, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.93, 0.83, 0.76),\n\t\t\"robe\": Color(0.24, 0.07, 0.09), \"robe2\": Color(0.14, 0.04, 0.06),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.06, 0.05, 0.04),\n\t\t\"belt_metal\": Color(0.85, 0.68, 0.28),\n\t\t\"beard\": \"none\", \"brow\": \"thin\", \"eye\": \"narrow\",\n\t\t\"headwear\": \"crown\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——冕板与旒珠串（前 7 串×3 珠）、冠口金箍、\n\t##      手持玉笏（笏板+笏顶）、广袖缘×2、腰间玉佩绦带\n\t##      与领口金缘；剪影为冕旒执笏的胖君主。\n\t## English: signature parts — crown board with bead curtains (7\n\t##          front strands x3 beads), gold crown rim, handheld jade\n\t##          tablet (board + top bar), wide cuff trims x2, jade\n\t##          pendant sash and gold collar trim; silhouette: a chubby\n\t##          crowned ruler holding the jade tablet.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold: Color = C[\"belt_metal\"]\n\tvar jade := Color(0.55, 0.78, 0.62)\n\tvar bead := Color(0.75, 0.76, 0.78)\n\t# —— 冕板 / flat crown board ——\n\t_box(r[\"head\"], Vector3(hr * 1.30, hr * 0.06, hr * 1.10),\n\t\tVector3(0, hr * 1.44, hr * 0.10), Color(0.12, 0.09, 0.07))\n\t_box(r[\"head\"], Vector3(hr * 1.32, hr * 0.03, hr * 1.12),\n\t\tVector3(0, hr * 1.46, hr * 0.10), gold, Vector3.ZERO, 0.85, 0.3)\n\t# —— 旒珠串（前 7 串 ×3 珠）/ bead curtains x7 (3 beads each) ——\n\tfor i: int in range(7):\n\t\tvar bx := (i - 3) * hr * 0.24\n\t\tfor j: int in range(3):\n\t\t\t_sph(r[\"head\"], hr * 0.032,\n\t\t\t\tVector3(bx, hr * 1.36 - j * hr * 0.15, hr * 0.60), bead, Vector3.ONE, 0.3, 0.4)\n\t# —— 冠口金箍 / gold rim at the crown mouth ——\n\t_cyl(r[\"head\"], hr * 0.96, hr * 0.98, hr * 0.06,\n\t\tVector3(0, hr * 1.16, -hr * 0.10), gold, Vector3.ZERO, 0.85, 0.3, 12)\n\t# —— 手持玉笏（左手）/ handheld jade tablet (left hand) ——\n\t_box(weapon_anchor_l, Vector3(H * 0.055, H * 0.26, H * 0.008),\n\t\tVector3(0, H * 0.12, H * 0.006), jade, Vector3(-6, 0, 0), 0.1, 0.35)\n\t_box(weapon_anchor_l, Vector3(H * 0.062, H * 0.012, H * 0.010),\n\t\tVector3(0, H * 0.24, H * 0.006), jade, Vector3(-6, 0, 0), 0.1, 0.35)\n\t# —— 广袖缘 ×2 / wide cuff trims x2 ——\n\t_cyl(r[\"elbow_l\"], H * 0.040, H * 0.036, H * 0.030, Vector3(0, -H * 0.150, 0), Color(0.16, 0.05, 0.06))\n\t_cyl(r[\"elbow_r\"], H * 0.040, H * 0.036, H * 0.030, Vector3(0, -H * 0.150, 0), Color(0.16, 0.05, 0.06))\n\t# —— 腰间玉佩绦带 / jade pendant sash ——\n\t_sph(r[\"hips\"], H * 0.020, Vector3(0, -H * 0.01, H * 0.075), jade, Vector3(0.9, 0.9, 0.35), 0.1, 0.3)\n\t_cap(r[\"hips\"], H * 0.006, H * 0.07, Vector3(H * 0.012, -H * 0.06, H * 0.070), gold, Vector3(6, 0, -5), 0.0, 0.7, 5)\n\t# —— 领口金缘 / gold collar trim ——\n\t_box(r[\"chest\"], Vector3(H * 0.08, H * 0.012, H * 0.008),\n\t\tVector3(0, H * 0.115, H * 0.040), gold, Vector3(0, 0, 0), 0.7, 0.4)\n",
+  "source": "builtin"
+}

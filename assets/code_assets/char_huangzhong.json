@@ -1,0 +1,23 @@
+{
+  "id": "char_huangzhong",
+  "name": "黄忠 / Huang Zhong",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "五虎将",
+    "老将",
+    "神射",
+    "白须",
+    "铁胎弓",
+    "character"
+  ],
+  "description": "蜀汉老将：须发皆白、面容坚毅，褐金战袍铜甲，背负箭囊，手持铁胎弓百步穿杨。The veteran of Shu: snow-white hair and long beard, resolute face, bronze armor, quiver on the back and the iron bow in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_huangzhong.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_huangzhong\n## @name 黄忠 / Huang Zhong\n## @category character\n## @tags 三国,蜀汉,五虎将,老将,神射,白须,铁胎弓\n## @desc 蜀汉老将：须发皆白、面容坚毅，褐金战袍铜甲，背负箭囊，手持铁胎弓百步穿杨。The veteran of Shu: snow-white hair and long beard, resolute face, bronze armor, quiver on the back and the iron bow in hand.\n## @usage preload(\"res://assets/char_huangzhong.gd\").new()\n\n@export var armed := true  ## 自动佩戴铁胎弓 / auto-wield the iron bow\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——老将魁朗、灰白须发长髯、坚毅面容\n\t## English: body & face — sturdy veteran, gray-white hair and long beard, resolute look\n\treturn {\n\t\t\"height\": 1.80, \"bulk\": 1.06, \"shoulder_w\": 1.06, \"head_scale\": 1.02,\n\t\t\"skin\": Color(0.86, 0.68, 0.55),\n\t\t\"robe\": Color(0.62, 0.50, 0.20), \"robe2\": Color(0.40, 0.31, 0.12),\n\t\t\"armor\": Color(0.55, 0.44, 0.25), \"metal\": 0.60,\n\t\t\"hair\": Color(0.85, 0.85, 0.82),\n\t\t\"belt_metal\": Color(0.72, 0.55, 0.22),\n\t\t\"beard\": \"long\", \"brow\": \"angled\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——背负箭囊（皮筒+铜箍+箭羽×4）与斜肩背带、\n\t##      铜护心镜、袖口缚带×2、战裙甲片×3 与腰间铜钩；\n\t##      剪影为白须老将负囊挽弓。\n\t## English: signature parts — back quiver (leather tube + bronze rim\n\t##          + 4 fletched arrows) with diagonal strap, bronze heart\n\t##          mirror, bound sleeves x2, skirt plates x3 and belt hook;\n\t##          silhouette: white-bearded veteran with quiver and bow.\n\tvar H := float(C[\"height\"])\n\tvar bronze: Color = C[\"armor\"]\n\tvar gold: Color = C[\"belt_metal\"]\n\tvar quiver_col := Color(0.28, 0.18, 0.10)\n\tvar fletch := Color(0.82, 0.80, 0.75)\n\t# —— 背负箭囊（皮筒）/ back quiver tube ——\n\tvar quiver := _cyl(r[\"chest\"], H * 0.045, H * 0.040, H * 0.22,\n\t\tVector3(H * 0.065, H * 0.05, -H * 0.075), quiver_col, Vector3(12, 0, -9), 0.0, 0.85, 10)\n\tr[\"quiver\"] = quiver\n\t# 箭囊铜箍 / bronze rim of the quiver\n\t_cyl(r[\"chest\"], H * 0.047, H * 0.047, H * 0.030,\n\t\tVector3(H * 0.065, H * 0.15, -H * 0.075), gold, Vector3(12, 0, -9), 0.7, 0.4, 10)\n\t# —— 箭羽 ×4（箭杆+羽）/ arrows x4 (shaft + fletching) ——\n\tfor i: int in range(4):\n\t\tvar off := (i - 1.5) * H * 0.012\n\t\t_cap(r[\"chest\"], H * 0.006, H * 0.26,\n\t\t\tVector3(H * 0.065 + off, H * 0.25, -H * 0.075 + off * 0.5),\n\t\t\tColor(0.55, 0.40, 0.22), Vector3(10, 0, -6 - i * 2), 0.0, 0.8, 5)\n\t\t_box(r[\"chest\"], Vector3(H * 0.022, H * 0.030, H * 0.004),\n\t\t\tVector3(H * 0.065 + off, H * 0.19, -H * 0.075 + off * 0.5),\n\t\t\tfletch, Vector3(10, 0, -6 - i * 2))\n\t# —— 箭囊斜肩背带 / diagonal quiver strap ——\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.32, H * 0.010),\n\t\tVector3(-H * 0.03, H * 0.02, H * 0.055), quiver_col, Vector3(0, 0, 24))\n\t# —— 铜护心镜 / bronze heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.030, H * 0.030, H * 0.012,\n\t\tVector3(0, H * 0.045, H * 0.078), gold, Vector3(90, 0, 0), 0.85, 0.3, 12)\n\t# —— 袖口缚带 ×2 / bound sleeves ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.030, Vector3(0, -H * 0.135, 0), Color(0.30, 0.22, 0.10))\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.030, Vector3(0, -H * 0.135, 0), Color(0.30, 0.22, 0.10))\n\t# —— 战裙甲片 ×3 / skirt armor plates ——\n\tfor i: int in range(3):\n\t\tvar px := (i - 1) * H * 0.055\n\t\tvar pz: float = H * 0.092 - abs(px) * 0.30\n\t\t_box(r[\"hips\"], Vector3(H * 0.050, H * 0.10, H * 0.012),\n\t\t\tVector3(px, -H * 0.16, pz), bronze, Vector3.ZERO, 0.5, 0.5)\n\t# —— 腰间铜钩 / belt bronze hook ——\n\t_sph(r[\"hips\"], H * 0.014, Vector3(0, 0, H * 0.092), gold, Vector3.ONE, 0.85, 0.3)\n\t# —— 武器：铁胎弓 / auto-wield the iron bow ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_bow_arrow.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

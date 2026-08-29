@@ -1,0 +1,23 @@
+{
+  "id": "char_yinjiao",
+  "name": "银角大王 / Silver Horn King",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "西游",
+    "银角大王",
+    "平顶山",
+    "莲花洞",
+    "银角",
+    "紫金红葫芦",
+    "妖王",
+    "character"
+  ],
+  "description": "平顶山银角大王：头顶银色弯角、面色银灰、络腮钢髯、身披狰狞白银甲胄、腰挂紫金红葫芦，凶悍威猛。The Silver Horn King of Lotus Cave: curved silver horns, pale silver-gray face, bristly beard, fierce silver armor, the purple-gold gourd hanging at his hip.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_yinjiao.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_yinjiao\n## @name 银角大王 / Silver Horn King\n## @category character\n## @tags 西游,银角大王,平顶山,莲花洞,银角,紫金红葫芦,妖王\n## @desc 平顶山银角大王：头顶银色弯角、面色银灰、络腮钢髯、身披狰狞白银甲胄、腰挂紫金红葫芦，凶悍威猛。The Silver Horn King of Lotus Cave: curved silver horns, pale silver-gray face, bristly beard, fierce silver armor, the purple-gold gourd hanging at his hip.\n## @usage preload(\"res://assets/char_yinjiao.gd\").new()\n\n@export var armed := true  ## 腰挂紫金红葫芦 / purple-gold gourd at the hip\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——魁伟妖王、银灰面色、络腮钢髯、银甲蓝袍\n\t## English: body & face — burly demon king, silver-gray skin,\n\t##          bristly beard, silver armor over dark-blue robe\n\treturn {\n\t\t\"height\": 1.90, \"bulk\": 1.18, \"shoulder_w\": 1.10, \"head_scale\": 1.04,\n\t\t\"skin\": Color(0.74, 0.74, 0.76),\n\t\t\"robe\": Color(0.10, 0.13, 0.22), \"robe2\": Color(0.06, 0.07, 0.13),\n\t\t\"armor\": Color(0.66, 0.68, 0.72), \"metal\": 0.9,\n\t\t\"armor_on\": true,\n\t\t\"hair\": Color(0.10, 0.10, 0.12),\n\t\t\"belt_metal\": Color(0.78, 0.80, 0.84),\n\t\t\"beard\": \"bristly\", \"brow\": \"angled\", \"eye\": \"round\",\n\t\t\"headwear\": \"none\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——银色弯角×2（角根粗段+弯尖）、肩甲尖刺×2、\n\t##      铠甲腰裙（叠片×4）、护腕×2、面颊战纹×2、\n\t##      腰间红绦系挂紫金红葫芦。\n\t## English: signature parts — curved silver horns ×2 (thick\n\t##          base + curved tip), pauldron spikes ×2, armor\n\t##          skirt (4 layered strips), bracers ×2, cheek war\n\t##          stripes ×2, red cord with the purple-gold gourd\n\t##          hanging at the hip.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar horn := Color(0.80, 0.82, 0.86)\n\t# ===== 银色弯角 ×2 / curved silver horns ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar base := Vector3(side * hr * 0.50, hr * 1.40, -hr * 0.06)\n\t\t_cyl(r[\"head\"], hr * 0.07, hr * 0.13, hr * 0.72,\n\t\t\tbase + Vector3(side * hr * 0.16, hr * 0.28, 0), horn, Vector3(6, 0, side * -34.0), 0.9, 0.28, 8)\n\t\t_cap(r[\"head\"], hr * 0.065, hr * 0.80,\n\t\t\tbase + Vector3(side * hr * 0.46, hr * 0.72, hr * 0.02), horn, Vector3(4, 0, side * -64.0), 0.9, 0.28, 8)\n\t# ===== 肩甲尖刺 ×2 / pauldron spikes ×2 =====\n\tvar sh_x := H * 0.105 * B * float(C[\"shoulder_w\"])\n\tfor side: float in [-1.0, 1.0]:\n\t\t_cyl(r[\"chest\"], 0.0, hr * 0.09, hr * 0.34,\n\t\t\tVector3(side * sh_x, H * 0.115, 0), horn, Vector3(0, 0, side * -18.0), 0.9, 0.28, 6)\n\t# ===== 铠甲腰裙（叠片×4）/ layered armor skirt strips =====\n\tfor i in range(4):\n\t\tvar a: float = -0.6 + i * 0.4\n\t\t_box(r[\"hips\"], Vector3(H * 0.045, H * 0.10, H * 0.008),\n\t\t\tVector3(sin(a) * H * 0.09 * B, -H * 0.07, cos(a) * H * 0.09 * B),\n\t\t\tC[\"armor\"], Vector3(12, rad_to_deg(-a), 0), float(C[\"metal\"]), 0.4)\n\t# ===== 护腕 ×2 / bracers ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar key := \"elbow_l\" if side < 0.0 else \"elbow_r\"\n\t\t_cyl(r[key], H * 0.026, H * 0.030, H * 0.07, Vector3(0, -H * 0.115, 0), C[\"armor\"], Vector3.ZERO, 0.85, 0.4, 10)\n\t# ===== 面颊战纹 ×2 / cheek war stripes ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\t_box(r[\"head\"], Vector3(hr * 0.02, hr * 0.24, hr * 0.006),\n\t\t\tVector3(side * hr * 0.55, hr * 0.60, hr * 0.72), Color(0.10, 0.16, 0.34), Vector3(0, 0, side * -14.0))\n\t# ===== 腰间红绦 + 紫金红葫芦 / red cord + gourd at the hip =====\n\t_cap(r[\"hips\"], H * 0.007, H * 0.09, Vector3(H * 0.07, -H * 0.02, H * 0.05), Color(0.60, 0.12, 0.10), Vector3(0, 0, -40), 0.0, 0.9, 4)\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_purple_gourd.gd\")\n\t\tif w:\n\t\t\tvar g: Node3D = w.new()\n\t\t\tg.position = Vector3(H * 0.105, -H * 0.05, H * 0.055)\n\t\t\tg.rotation_degrees = Vector3(0, 0, -72.0)\n\t\t\tr[\"hips\"].add_child(g)\n",
+  "source": "builtin"
+}

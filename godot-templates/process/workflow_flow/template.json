@@ -1,0 +1,14 @@
+{
+  "id": "process/workflow_flow",
+  "name": "流程图动效 / Workflow Flow",
+  "category": "process",
+  "description": "3D流程图，节点+连线，展示工作流 / 3D flowchart with nodes and connections",
+  "default_duration": 30,
+  "fill_points": [
+    {"name": "nodes", "type": "list", "description": "流程节点（名称/描述/图标）/ Flow nodes"},
+    {"name": "connections", "type": "list", "description": "连线关系（源节点/目标节点）/ Connections"},
+    {"name": "narration", "type": "text", "description": "旁白文本 / Narration"},
+    {"name": "layout", "type": "dict", "description": "布局参数（方向/间距）/ Layout parameters"}
+  ],
+  "constraints": {"max_nodes": 20, "resolution": "1080p"}
+}

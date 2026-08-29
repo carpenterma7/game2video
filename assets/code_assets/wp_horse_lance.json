@@ -1,0 +1,22 @@
+{
+  "id": "wp_horse_lance",
+  "name": "马槊 / Horse Lance",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "长柄",
+    "槊",
+    "破甲",
+    "菱刃",
+    "horse lance",
+    "weapon"
+  ],
+  "description": "破甲马槊：两米九硬木长杆、窄长菱刃起脊衬亮边、皮条缠杆、镦末铁纂。/ Armor-piercing horse lance: 2.9m hardwood shaft, long narrow ridged diamond blade with bright edge strips, leather-bound grip and an iron butt spike.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_horse_lance.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_horse_lance\n## @name 马槊 / Horse Lance\n## @category weapon\n## @tags 三国,长柄,槊,破甲,菱刃,horse lance\n## @desc 破甲马槊：两米九硬木长杆、窄长菱刃起脊衬亮边、皮条缠杆、镦末铁纂。/ Armor-piercing horse lance: 2.9m hardwood shaft, long narrow ridged diamond blade with bright edge strips, leather-bound grip and an iron butt spike.\n## @usage preload(\"res://assets/wp_horse_lance.gd\").new()\n\nconst POLE_TOP := 1.53  ## 杆顶 / shaft top\nconst POLE_BOT := -1.35 ## 杆底 / shaft bottom\n\nfunc _ready() -> void:\n\tvar wood := Color(0.44, 0.19, 0.1)    ## 漆杆 / lacquered wood\n\tvar iron := Color(0.36, 0.35, 0.39)   ## 铁箍 / iron fittings\n\tvar steel := Color(0.78, 0.80, 0.85)  ## 槊刃 / lance steel\n\tvar leather := Color(0.32, 0.2, 0.11) ## 皮条 / leather straps\n\t# ===== 长杆（旋转体）/ long shaft\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.02, 0.0], [0.023, 0.5], [0.024, 2.2], [0.018, 2.88], [0.0, 2.88],\n\t], wood, Vector3(0, POLE_BOT, 0), Vector3.ZERO, 10, 0.05, 0.7)\n\t_grip(self, 0.031, 0.42, Vector3.ZERO)\n\t# 皮条缠杆 / leather straps beside the grip\n\t_torus(self, 0.03, 0.009, Vector3(0, 0.26, 0), leather, Vector3.ZERO, 0.0, 0.95)\n\t_torus(self, 0.03, 0.009, Vector3(0, -0.26, 0), leather, Vector3.ZERO, 0.0, 0.95)\n\t# 杆中铜箍 ×2 / mid-shaft collars\n\t_torus(self, 0.025, 0.008, Vector3(0, 0.78, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t_torus(self, 0.025, 0.008, Vector3(0, -0.78, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 刃座 / blade socket\n\t_cyl(self, 0.026, 0.032, 0.18, Vector3(0, POLE_TOP - 0.08, 0), iron, Vector3.ZERO, 0.8, 0.4, 10)\n\t_torus(self, 0.032, 0.01, Vector3(0, POLE_TOP - 0.01, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 窄长菱刃（起脊锥锋）/ long narrow ridged diamond blade\n\t_taper_blade(self, 0.55, 0.05, 0.004, 0.024, steel, Vector3(0, POLE_TOP + 0.3, 0))\n\t# 刃面亮边 ×2 / bright edge strips on both faces\n\t_box(self, Vector3(0.004, 0.44, 0.012), Vector3(0.019, POLE_TOP + 0.26, 0), Color(0.88, 0.9, 0.93))\n\t_box(self, Vector3(0.004, 0.44, 0.012), Vector3(-0.019, POLE_TOP + 0.26, 0), Color(0.88, 0.9, 0.93))\n\t# 刃根箍 / blade root collar\n\t_cyl(self, 0.02, 0.024, 0.04, Vector3(0, POLE_TOP + 0.03, 0), iron, Vector3.ZERO, 0.8, 0.4, 10)\n\t# ===== 红缨 / red tassel\n\tvar red := Color(0.78, 0.1, 0.08)\n\t_torus(self, 0.03, 0.011, Vector3(0, POLE_TOP - 0.18, 0), red, Vector3.ZERO, 0.0, 0.95)\n\tfor i in range(8):\n\t\tvar ang := i / 8.0 * TAU\n\t\tvar tp := _cap(self, 0.006, 0.18, Vector3(cos(ang) * 0.032, POLE_TOP - 0.28, sin(ang) * 0.032), red, Vector3.ZERO, 0.0, 0.95)\n\t\ttp.rotate(Vector3(-sin(ang), 0, cos(ang)), deg_to_rad(14))\n\t# ===== 槊纂（镦末铁尖）/ iron butt spike\n\t_lathe(self, [\n\t\t[0.0, -0.16], [0.017, -0.15], [0.026, -0.06], [0.014, 0.0], [0.0, 0.0],\n\t], iron, Vector3(0, POLE_BOT + 0.16, 0), Vector3.ZERO, 10, 0.8, 0.4)\n",
+  "source": "builtin"
+}

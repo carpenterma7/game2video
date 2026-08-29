@@ -1,0 +1,23 @@
+{
+  "id": "char_xiahouyuan",
+  "name": "夏侯渊 / Xiahou Yuan",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "曹魏",
+    "疾行将军",
+    "神速",
+    "铁胎弓",
+    "箭囊",
+    "轻甲短打",
+    "character"
+  ],
+  "description": "曹魏疾行将军：三日五百六日一千，轻甲短打、背挎箭囊，挽铁胎弓。The Swift General of Wei: light armor and short garb, quiver of arrows on his back, iron bow in hand — five hundred li in three days, a thousand in six.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_xiahouyuan.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_xiahouyuan\n## @name 夏侯渊 / Xiahou Yuan\n## @category character\n## @tags 三国,曹魏,疾行将军,神速,铁胎弓,箭囊,轻甲短打\n## @desc 曹魏疾行将军：三日五百六日一千，轻甲短打、背挎箭囊，挽铁胎弓。The Swift General of Wei: light armor and short garb, quiver of arrows on his back, iron bow in hand — five hundred li in three days, a thousand in six.\n## @usage preload(\"res://assets/char_xiahouyuan.gd\").new()\n\n@export var armed := true  ## 自动佩戴铁胎弓 / auto-wield the iron bow\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——精瘦黝黑、络腮短须、轻甲短打\n\t## English: body & face — lean and tanned, full short beard, light armor\n\treturn {\n\t\t\"height\": 1.87, \"bulk\": 1.02, \"shoulder_w\": 1.04, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.85, 0.66, 0.48),\n\t\t\"robe\": Color(0.34, 0.29, 0.20), \"robe2\": Color(0.20, 0.17, 0.12),\n\t\t\"armor\": Color(0.50, 0.48, 0.44), \"metal\": 0.6,\n\t\t\"hair\": Color(0.08, 0.06, 0.05),\n\t\t\"belt_metal\": Color(0.68, 0.54, 0.22),\n\t\t\"beard\": \"short\", \"brow\": \"thick\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——络腮腮胡×2、背后箭囊+带羽箭×4、束腰宽带、\n\t##      束臂绳×2、束腿×2、短打下摆（裙收短）；\n\t##      剪影为背箭囊、轻装疾行的神速将军。\n\t## English: signature parts — full sideburns x2, back quiver with\n\t##          fletched arrows x4, wide waist sash, arm bindings x2,\n\t##          leg wraps x2, shortened robe skirt; silhouette: the\n\t##          light-armed general always on the march.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar hair_c: Color = C[\"hair\"]\n\tvar leather := Color(0.34, 0.22, 0.12)\n\tvar iron: Color = C[\"armor\"]\n\t# —— 短打：裙摆收短 / shorten the robe skirt ——\n\tr[\"skirt\"].scale.y = 0.72\n\t# —— 络腮腮胡 ×2 / full sideburns ——\n\t_sph(r[\"head\"], hr * 0.30, Vector3(-hr * 0.72, hr * 0.50, hr * 0.28), hair_c, Vector3(0.6, 1.1, 0.7))\n\t_sph(r[\"head\"], hr * 0.30, Vector3(hr * 0.72, hr * 0.50, hr * 0.28), hair_c, Vector3(0.6, 1.1, 0.7))\n\t# —— 背后箭囊 + 箭 ×4 / back quiver with arrows ——\n\tvar quiver := _pivot(r[\"chest\"], Vector3(-H * 0.075, H * 0.040, -H * 0.070))\n\tquiver.rotation_degrees = Vector3(14, 0, -10)\n\tr[\"quiver\"] = quiver\n\t_cyl(quiver, H * 0.020, H * 0.024, H * 0.170, Vector3(0, -H * 0.03, 0), leather, Vector3.ZERO, 0.0, 0.85, 10)\n\t_cyl(quiver, H * 0.021, H * 0.020, H * 0.012, Vector3(0, H * 0.058, 0), iron, Vector3.ZERO, 0.6, 0.4, 10)\n\tfor i in range(4):\n\t\tvar ax: float = -0.03 + i * 0.02\n\t\t_cyl(quiver, H * 0.003, H * 0.003, H * 0.13, Vector3(ax * H, H * 0.13, 0), Color(0.42, 0.28, 0.15), Vector3(-4, 0, ax * 40.0), 0.0, 0.85, 6)\n\t\t_box(quiver, Vector3(H * 0.016, H * 0.020, H * 0.004), Vector3(ax * H * 1.6, H * 0.195, 0), Color(0.70, 0.20, 0.14), Vector3(-4, 0, ax * 40.0))\n\t# —— 束腰宽带 / wide waist sash ——\n\t_cyl(r[\"hips\"], H * 0.088, H * 0.092, H * 0.05, Vector3(0, -H * 0.020, 0), leather, Vector3.ZERO, 0.0, 0.9, 14)\n\t# —— 束臂绳 ×2 / arm bindings ——\n\t_torus(r[\"arm_l\"], H * 0.028, H * 0.008, Vector3(0, -H * 0.050, 0), leather)\n\t_torus(r[\"arm_r\"], H * 0.028, H * 0.008, Vector3(0, -H * 0.050, 0), leather)\n\t# —— 束腿 ×2 / leg wraps ——\n\t_cyl(r[\"knee_l\"], H * 0.030, H * 0.028, H * 0.10, Vector3(0, -H * 0.03, 0), leather, Vector3.ZERO, 0.0, 0.9, 10)\n\t_cyl(r[\"knee_r\"], H * 0.030, H * 0.028, H * 0.10, Vector3(0, -H * 0.03, 0), leather, Vector3.ZERO, 0.0, 0.9, 10)\n\t# —— 武器：铁胎弓 / auto-wield the iron bow ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_bow_arrow.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

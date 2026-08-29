@@ -1,0 +1,22 @@
+{
+  "id": "char_menghuo",
+  "name": "孟获 / Meng Huo",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "南蛮",
+    "蛮王",
+    "羽冠",
+    "兽皮裙",
+    "狼牙骨朵",
+    "character"
+  ],
+  "description": "南蛮王：黝黑虬髯的蛮族之王，彩羽为冠兽皮为裙，铜环骨串饰身，手持狼牙骨朵。King of the Nanman tribes: dark-skinned with bristly beard, colorful feather crown and hide skirt, copper rings and fang necklaces, wielding the wolf-tooth mace.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_menghuo.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_menghuo\n## @name 孟获 / Meng Huo\n## @category character\n## @tags 三国,南蛮,蛮王,羽冠,兽皮裙,狼牙骨朵\n## @desc 南蛮王：黝黑虬髯的蛮族之王，彩羽为冠兽皮为裙，铜环骨串饰身，手持狼牙骨朵。King of the Nanman tribes: dark-skinned with bristly beard, colorful feather crown and hide skirt, copper rings and fang necklaces, wielding the wolf-tooth mace.\n## @usage preload(\"res://assets/char_menghuo.gd\").new()\n\n@export var armed := true  ## 自动佩戴狼牙骨朵 / auto-wield the wolf-tooth mace\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——南蛮魁伟黝黑、虬髯环眼、兽皮褐袍无铁甲\n\t## English: body & face — hulking dark-skinned tribal king, bristly beard, round eyes, hide-brown robe, no metal armor\n\treturn {\n\t\t\"height\": 1.90, \"bulk\": 1.25, \"shoulder_w\": 1.15, \"head_scale\": 1.05,\n\t\t\"skin\": Color(0.50, 0.35, 0.25),\n\t\t\"robe\": Color(0.36, 0.25, 0.15), \"robe2\": Color(0.22, 0.15, 0.09),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.03, 0.02, 0.02),\n\t\t\"belt_metal\": Color(0.62, 0.40, 0.20),\n\t\t\"beard\": \"bristly\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"none\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——彩羽冠（三色羽×7 扇形阵列+皮额带）、\n\t##      兽皮裙毛边（毛锥×8）、胸前铜环×2+兽牙挂串、\n\t##      臂钏×2 与肩披兽皮；剪影为羽冠皮裙的蛮王。\n\t## English: signature parts — feather crown (tri-color fan of 7\n\t##          feathers + leather band), fur hem on the hide skirt (8\n\t##          tufts), copper chest rings x2 with a fang string, arm\n\t##          rings x2 and a shoulder pelt; silhouette: a feather-\n\t##          crowned tribal king in hide skirt.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar copper := Color(0.62, 0.40, 0.20)\n\tvar fur := Color(0.45, 0.33, 0.20)\n\t# —— 彩羽冠（三色羽 ×7 扇形）/ tri-color feather crown fan ——\n\tvar feather_cols := [Color(0.78, 0.22, 0.12), Color(0.88, 0.68, 0.18), Color(0.20, 0.38, 0.62)]\n\tfor i: int in range(7):\n\t\tvar fa := (i - 3) * 0.22\n\t\tvar fc: Color = feather_cols[i % 3]\n\t\tvar f := _cap(r[\"head\"], hr * 0.055, hr * 1.05,\n\t\t\tVector3(sin(fa) * hr * 0.55, hr * 1.30, -hr * 0.15), fc,\n\t\t\tVector3(-14, 0, fa * 40.0), 0.0, 0.85, 5)\n\t\tf.scale.z = 0.4\n\t# 皮额带 / leather forehead band\n\t_cyl(r[\"head\"], hr * 1.02, hr * 1.04, hr * 0.16, Vector3(0, hr * 1.02, 0), Color(0.55, 0.36, 0.20), Vector3.ZERO, 0.0, 0.9, 12)\n\t# —— 兽皮裙毛边（毛锥 ×8）/ fur hem on the hide skirt ——\n\tfor i: int in range(8):\n\t\tvar a := (i - 4) * 0.39\n\t\t_cap(r[\"hips\"], H * 0.016, H * 0.085,\n\t\t\tVector3(sin(a) * H * 0.085 * B, -H * 0.21, cos(a) * H * 0.085 * B * 0.9 - H * 0.01),\n\t\t\tfur, Vector3(170, 0, 0), 0.0, 0.95, 5)\n\t# —— 胸前铜环 ×2 + 兽牙挂串 / copper chest rings with fang string ——\n\t_torus(r[\"chest\"], H * 0.030, H * 0.008, Vector3(-H * 0.055, H * 0.045, H * 0.070), copper, Vector3(85, 0, 0), 0.9, 0.35)\n\t_torus(r[\"chest\"], H * 0.030, H * 0.008, Vector3(H * 0.055, H * 0.045, H * 0.070), copper, Vector3(85, 0, 0), 0.9, 0.35)\n\tfor i: int in range(4):\n\t\tvar fx := (i - 1.5) * H * 0.018\n\t\t_cap(r[\"chest\"], H * 0.007, H * 0.035, Vector3(fx, -H * 0.012, H * 0.074),\n\t\t\tColor(0.82, 0.79, 0.70), Vector3(170, 0, fx * 40.0), 0.0, 0.5, 4)\n\t# —— 臂钏 ×2 / copper arm rings ——\n\t_torus(r[\"arm_l\"], H * 0.028, H * 0.008, Vector3(0, -H * 0.085, 0), copper, Vector3(90, 0, 0), 0.9, 0.35)\n\t_torus(r[\"arm_r\"], H * 0.028, H * 0.008, Vector3(0, -H * 0.085, 0), copper, Vector3(90, 0, 0), 0.9, 0.35)\n\t# —— 肩披兽皮 / shoulder pelt ——\n\t_box(r[\"chest\"], Vector3(H * 0.17, H * 0.022, H * 0.05),\n\t\tVector3(-H * 0.02, H * 0.10, -H * 0.01), fur, Vector3(0, 0, -10))\n\t_box(r[\"chest\"], Vector3(H * 0.07, H * 0.13, H * 0.02),\n\t\tVector3(-H * 0.095, H * 0.025, -H * 0.012), fur, Vector3(0, 0, -8))\n\t# —— 武器：狼牙骨朵 / auto-wield the wolf-tooth mace ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_mace.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

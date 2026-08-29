@@ -1,0 +1,24 @@
+{
+  "id": "fx_arrow_rain",
+  "name": "箭雨 / Arrow Rain",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "battle",
+    "arrow",
+    "rain",
+    "volley",
+    "特效",
+    "打斗",
+    "箭雨",
+    "齐射"
+  ],
+  "description": "24支箭从天而降（随机落点与延迟），插地保持姿态后渐隐，伴随落地尘点与掠空风线；new()+add_child 即播放。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_arrow_rain.gd\").new(); add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_arrow_rain\n## @name 箭雨 / Arrow Rain\n## @category fx\n## @tags fx,battle,arrow,rain,volley,特效,打斗,箭雨,齐射\n## @desc 24支箭从天而降（随机落点与延迟），插地保持姿态后渐隐，伴随落地尘点与掠空风线；new()+add_child 即播放。\n## @usage var fx := preload(\"res://assets/fx_arrow_rain.gd\").new(); add_child(fx)\n\n@export var count := 24          ## 箭数 / arrow count\n@export var spread := 5.0        ## 落点散布半径（米）/ landing spread radius (m)\n@export var fall_speed := 26.0   ## 下落速度 / falling speed\n\nvar _arrows: Array[Arrow] = []\n\n## 中文：单箭数据体（位置+速度+落地状态+材质表）\n## English: per-arrow record (transform, velocity, stuck state, materials)\nclass Arrow:\n\textends Node3D\n\tvar vel := Vector3.DOWN\n\tvar delay := 0.0\n\tvar stuck_t := -1.0\n\tvar mats: Array[StandardMaterial3D] = []\n\nfunc _ready() -> void:\n\tlife = 3.0\n\tfor i in range(count):\n\t\tvar a := Arrow.new()\n\t\t# 中文：随机落点与高空起点 / random landing spot & high start point\n\t\tvar rx := randf_range(-spread, spread)\n\t\tvar rz := randf_range(-spread, spread)\n\t\tvar top := Vector3(rx + randf_range(-1.2, 1.2), 8.5 + randf() * 2.5,\n\t\t\trz - 2.5 + randf() * 1.5)\n\t\ta.position = top\n\t\ta.vel = (Vector3(rx, 0, rz) - top).normalized() * fall_speed\n\t\ta.delay = randf() * 0.55\n\t\ta.basis = Basis.looking_at(a.vel.normalized(), Vector3.UP)\n\t\t_build_arrow(a)\n\t\tadd_child(a)\n\t\t_arrows.append(a)\n\t_winds()\n\nfunc _process(d: float) -> void:\n\tsuper._process(d)\n\tfor a in _arrows:\n\t\tif a.delay > 0.0:\n\t\t\t# 中文：延迟入镜 / staggered entrance\n\t\t\ta.delay -= d\n\t\t\ta.visible = false\n\t\t\tcontinue\n\t\tif a.stuck_t >= 1.3:\n\t\t\tcontinue\n\t\ta.visible = true\n\t\tif a.stuck_t < 0.0:\n\t\t\t# 中文：下落 / falling\n\t\t\ta.position += a.vel * d\n\t\t\tif a.position.y <= 0.36:\n\t\t\t\ta.position.y = 0.36\n\t\t\t\ta.stuck_t = 0.0\n\t\t\t\t_sparks(self, a.position + Vector3(0, -0.2, 0), 4,\n\t\t\t\t\tColor(0.6, 0.5, 0.36), 1.3, Vector3(0, -2.0, 0), 0.45, 0.05)\n\t\telse:\n\t\t\t# 中文：插地渐隐 / stuck in ground, fading out\n\t\t\ta.stuck_t += d\n\t\t\t# 中文：clamp 返回 Variant，显式标注 float 避免推断告警\n\t\t\t# English: clamp() returns Variant; annotate float explicitly to avoid inference warning\n\t\t\tvar k: float = clamp(a.stuck_t / 1.3, 0.0, 1.0)\n\t\t\tfor m in a.mats:\n\t\t\t\tm.albedo_color.a = 1.0 - k\n\t\t\tif k >= 1.0:\n\t\t\t\ta.visible = false\n\nfunc _build_arrow(a: Arrow) -> void:\n\t# 中文：箭体——杆+镞+缠环+两片尾羽 / shaft + head + ring + two fletches\n\tvar wood := Color(0.52, 0.36, 0.18)\n\t_am(a, _cyl(a, 0.012, 0.012, 0.75, Vector3.ZERO, wood, Vector3(-90, 0, 0)))\n\t_am(a, _cyl(a, 0.002, 0.03, 0.09, Vector3(0, 0, -0.4), Color(0.6, 0.62, 0.66), Vector3(-90, 0, 0), 0.85, 0.3))\n\t_am(a, _torus(a, 0.016, 0.005, Vector3(0, 0, -0.35), Color(0.3, 0.2, 0.1), Vector3(90, 0, 0)))\n\tfor i in range(2):\n\t\tvar ang := i * PI\n\t\tvar dir := Vector3(cos(ang), sin(ang), 0)\n\t\tvar f := _box(a, Vector3(0.045, 0.005, 0.09), dir * 0.042 + Vector3(0, 0, 0.31),\n\t\t\tColor(0.8, 0.75, 0.65), Vector3(0, 0, rad_to_deg(-ang)))\n\t\t_am(a, f)\n\nfunc _am(a: Arrow, mi: MeshInstance3D) -> void:\n\t# 中文：登记可透明材质供渐隐 / register alpha-capable material for fading\n\tvar mat: StandardMaterial3D = mi.material_override\n\tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA\n\ta.mats.append(mat)\n\nfunc _winds() -> void:\n\t# 中文：三道掠空风线，强化箭雨风势 / three streaking wind lines\n\tfor i in range(3):\n\t\tvar mi := _box(self, Vector3(0.02, 0.02, 1.6),\n\t\t\tVector3(randf_range(-4.0, 4.0), 5.5 + i * 0.9, -3.0 + i * 1.5),\n\t\t\tColor(0.9, 0.92, 0.95))\n\t\tmi.material_override = _glow(Color(0.9, 0.92, 0.95), 1.4)\n\t\tmi.rotation_degrees.x = 62.0\n\t\tvar mat: StandardMaterial3D = mi.material_override\n\t\tvar tw := create_tween()\n\t\ttw.set_parallel(true)\n\t\tvar _d1 := tw.tween_property(mi, \"position\",\n\t\t\tmi.position + Vector3(0.4, -3.4, 2.6), 0.55).set_delay(i * 0.12)\n\t\tvar _d2 := tw.tween_property(mat, \"albedo_color:a\", 0.0, 0.5).set_delay(i * 0.12)\n",
+  "source": "builtin"
+}

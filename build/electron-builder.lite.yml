@@ -1,0 +1,101 @@
+# ============================================================================
+# electron-builder 轻量版打包配置 / Lite Build Packaging Config
+# ----------------------------------------------------------------------------
+# 中文：不含 Godot/FFmpeg 运行时、CC0 资产、场景模板，用户安装后通过
+#      资源管理页面自行下载。体积约 210MB（Electron 150MB + Python 60MB）。
+# English: Excludes Godot/FFmpeg runtimes, CC0 assets, scene templates;
+#          user downloads them via the Resources page after install.
+#          Size ~210MB (Electron 150MB + Python 60MB).
+#
+# 用法 / Usage:
+#   cd frontend
+#   npm run build:mac:lite    # macOS dmg (lite)
+#   npm run build:win:lite    # Windows nsis (lite)
+#   npm run build:linux:lite  # Linux AppImage + deb (lite)
+# ============================================================================
+
+# 应用标识 / App identity
+appId: com.game2video.app
+productName: game2video
+copyright: Copyright © 2026 game2video
+
+# 目录配置 / Directories
+directories:
+  output: ../dist-lite       # 输出到项目根 dist-lite/ / Output to project root dist-lite/
+  buildResources: build
+
+# 包含的文件 / Files to include (相对 frontend/)
+files:
+  - out/**/*               # Vite 构建产物 / Vite build output
+  - dist-electron/**/*     # Electron 主进程 tsc 编译产物 / Electron main (tsc output)
+  - package.json           # package.json (运行时依赖元数据)
+
+# 额外资源 / Extra resources (不进 asar，便于子进程直接访问)
+# 中文：轻量版仅打包 Python 引擎和标记文件，不含 runtime/assets/templates。
+# English: Lite build bundles only Python engine and marker file; no runtimes/assets/templates.
+extraResources:
+  # Python 核心引擎（必需）/ Python core engine (required, PyInstaller output)
+  - from: ../build/python-dist/
+    to: core_engine/
+    filter: ["**/*"]
+  # 轻量版标记文件（python-manager.ts 检测此文件判断是否轻量版）
+  # Lite build marker (python-manager.ts checks this to detect lite mode)
+  - from: ../build/lite-build.marker
+    to: lite-build.marker
+  # 不含 / Excluded:
+  #   - ../runtimes/godot/    (用户下载 / user downloads)
+  #   - ../runtimes/ffmpeg/   (用户下载 / user downloads)
+  #   - ../assets/            (用户下载 / user downloads)
+  #   - ../godot-templates/   (用户下载 / user downloads)
+
+# ===== macOS 配置 / macOS config =====
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]    # 同时构建 Intel + Apple Silicon / Universal
+  category: public.app-category.developer-tools
+  artifactName: ${productName}-${version}-mac-${arch}-lite.${ext}
+  minimumSystemVersion: "11.0"
+
+# ===== Windows 配置 / Windows config =====
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-${version}-win-${arch}-lite.${ext}
+
+# NSIS 安装器配置 / NSIS installer config
+nsis:
+  oneClick: false                          # 非一键安装，允许选目录 / Non-one-click
+  allowToChangeInstallationDirectory: true # 允许自定义安装路径 / Allow custom path
+  perMachine: false                        # 当前用户安装 / Per-user install
+  createDesktopShortcut: true              # 创建桌面快捷方式 / Desktop shortcut
+  createStartMenuShortcut: true            # 开始菜单快捷方式 / Start menu shortcut
+  shortcutName: game2video
+  installerLanguages:
+    - zh_CN
+    - en_US
+
+# ===== Linux 配置 / Linux config =====
+linux:
+  target:
+    - AppImage
+    - deb
+  artifactName: ${productName}-${version}-linux-${arch}-lite.${ext}
+  category: Development
+  maintainer: game2video team
+  vendor: game2video
+  synopsis: AI-Driven Game Engine Content Generation (Lite)
+  description: |
+    game2video 轻量版 - AI 驱动游戏引擎互动内容生成系统。
+    Lite build - runtimes and assets are downloaded on first use via the Resources page.
+
+# AppImage 配置 / AppImage config
+appImage:
+  artifactName: ${productName}-${version}-${arch}-lite.AppImage
+
+# ===== 发布配置 / Publish config =====
+publish:
+  provider: github
+  owner: carpenterma7
+  repo: game2video

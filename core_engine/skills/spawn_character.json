@@ -1,0 +1,16 @@
+{
+  "name": "spawn_character",
+  "description": "在场景中生成角色（外部覆盖示例）。Spawn a character (external override example).",
+  "category": "character",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "name": {"type": "string", "description": "角色节点名 / character node name"},
+      "asset_id": {"type": "string", "description": "资产库ID / asset ID"},
+      "position": {"type": "object", "properties": {"x": {"type": "number"}, "y": {"type": "number"}, "z": {"type": "number"}}},
+      "rotation_y": {"type": "number", "description": "Y轴旋转角度 / Y rotation"}
+    },
+    "required": ["name", "asset_id", "position"]
+  },
+  "gdscript_example": "var hero = preload(\"res://assets/characters/kenney_char_001.glb\").instantiate()\nhero.position = Vector3(0, 0, 5)\nhero.rotation.y = deg_to_rad(90)\nadd_child(hero)"
+}

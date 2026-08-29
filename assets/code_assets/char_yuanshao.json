@@ -1,0 +1,22 @@
+{
+  "id": "char_yuanshao",
+  "name": "袁绍 / Yuan Shao",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "河北",
+    "诸侯盟主",
+    "金冠锦袍",
+    "仪表堂堂",
+    "长剑",
+    "character"
+  ],
+  "description": "河北盟主：华贵诸侯金冠锦袍，仪表堂堂而色厉胆薄，手持长剑。Lord of Hebei: a splendid vassal in gold crown and brocade robe, dignified in bearing but shallow in nerve, wielding the straight sword.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_yuanshao.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_yuanshao\n## @name 袁绍 / Yuan Shao\n## @category character\n## @tags 三国,河北,诸侯盟主,金冠锦袍,仪表堂堂,长剑\n## @desc 河北盟主：华贵诸侯金冠锦袍，仪表堂堂而色厉胆薄，手持长剑。Lord of Hebei: a splendid vassal in gold crown and brocade robe, dignified in bearing but shallow in nerve, wielding the straight sword.\n## @usage preload(\"res://assets/char_yuanshao.gd\").new()\n\n@export var armed := true  ## 自动佩戴长剑 / auto-wield the straight sword\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——仪表堂堂、锦袍金甲、进贤冠美髯\n\t## English: body & face — dignified bearing, brocade robe and gold armor, scholar crown with a neat goatee\n\treturn {\n\t\t\"height\": 1.88, \"bulk\": 1.05, \"shoulder_w\": 1.04, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.91, 0.78, 0.64),\n\t\t\"robe\": Color(0.44, 0.15, 0.28), \"robe2\": Color(0.26, 0.08, 0.17),\n\t\t\"armor\": Color(0.62, 0.50, 0.26), \"metal\": 0.70,\n\t\t\"hair\": Color(0.05, 0.04, 0.03),\n\t\t\"belt_metal\": Color(0.84, 0.66, 0.26),\n\t\t\"beard\": \"goatee\", \"brow\": \"thick\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"crown\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——金冠缘饰（冠口金箍+冠顶金边+冠顶宝珠）、\n\t##      锦袍大襟×2、腰间玉带钩与绦带、锦护腕×2、\n\t##      裙摆金缘×3 与胸前玉佩；剪影为金冠紫袍的诸侯。\n\t## English: signature parts — gold crown trims (rim + top edge +\n\t##          top gem), brocade lapels x2, jade belt hook with sash,\n\t##          brocade bracers x2, gold hem plates x3 and a chest jade\n\t##          pendant; silhouette: a gold-crowned vassal in purple.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar gold: Color = C[\"belt_metal\"]\n\tvar brocade: Color = C[\"robe\"]\n\tvar armorc: Color = C[\"armor\"]\n\t# —— 金冠缘饰：冠口金箍 / gold crown rim ——\n\t_cyl(r[\"head\"], hr * 0.96, hr * 0.98, hr * 0.06,\n\t\tVector3(0, hr * 1.14, -hr * 0.12), gold, Vector3.ZERO, 0.85, 0.3, 12)\n\t# —— 冠顶金边 / gold crown top edge ——\n\t_box(r[\"head\"], Vector3(hr * 1.32, hr * 0.04, hr * 0.92),\n\t\tVector3(0, hr * 1.58, -hr * 0.18), gold, Vector3.ZERO, 0.85, 0.3)\n\t# —— 冠顶宝珠 / crown top gem ——\n\t_sph(r[\"head\"], hr * 0.07, Vector3(0, hr * 1.64, -hr * 0.10), Color(0.55, 0.16, 0.42), Vector3.ONE, 0.2, 0.3)\n\t# —— 锦袍大襟 ×2 / brocade crossed lapels ——\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.26, H * 0.010),\n\t\tVector3(-H * 0.045, H * 0.01, H * 0.055), brocade, Vector3(0, 0, 26))\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.26, H * 0.010),\n\t\tVector3(H * 0.045, H * 0.01, H * 0.055), brocade, Vector3(0, 0, -26))\n\t# —— 腰间玉带钩 + 绦带 / jade belt hook with sash ——\n\t_sph(r[\"hips\"], H * 0.016, Vector3(0, 0, H * 0.092), gold, Vector3.ONE, 0.9, 0.25)\n\t_box(r[\"hips\"], Vector3(H * 0.014, H * 0.11, H * 0.008),\n\t\tVector3(-H * 0.05, -H * 0.02, H * 0.078), gold, Vector3(0, 0, -14))\n\t# —— 锦护腕 ×2 / brocade bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.024, H * 0.022, H * 0.040, Vector3(0, -H * 0.135, 0), armorc, Vector3.ZERO, 0.8, 0.35)\n\t_cyl(r[\"elbow_r\"], H * 0.024, H * 0.022, H * 0.040, Vector3(0, -H * 0.135, 0), armorc, Vector3.ZERO, 0.8, 0.35)\n\t# —— 裙摆金缘 ×3 / gold hem plates ——\n\tfor i: int in range(3):\n\t\tvar px := (i - 1) * H * 0.055\n\t\tvar pz: float = H * 0.092 - abs(px) * 0.30\n\t\t_box(r[\"hips\"], Vector3(H * 0.050, H * 0.016, H * 0.012),\n\t\t\tVector3(px, -H * 0.115, pz), gold, Vector3.ZERO, 0.8, 0.4)\n\t# —— 胸前玉佩 / chest jade pendant ——\n\t_sph(r[\"chest\"], H * 0.014, Vector3(0, H * 0.005, H * 0.078), Color(0.55, 0.78, 0.62), Vector3(0.9, 0.9, 0.35), 0.1, 0.3)\n\t# —— 高冠叠梁 ×2：盟主的高冠剪影 / stacked crown beams — the leader's tall hat\n\t_tall_crown_beams(r, 2)\n\t# —— 紫红大披风：盟主的华贵剪影 / purple big cape — the alliance lord's pomp\n\t_big_cape(r, C[\"robe2\"])\n\t# —— 武器：长剑 / auto-wield the straight sword ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_straight_sword.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

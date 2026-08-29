@@ -1,0 +1,33 @@
+# CODEOWNERS
+#
+# game2video 代码所有权规则 / Code ownership rules
+# 格式 / Format:  <path>  @<team-or-user>
+# 参见 / See: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# 这些 owner 团队用于 GitHub 自动指派 PR 审查者。
+# These owner teams are used by GitHub to auto-assign PR reviewers.
+
+# Root —— 默认 owner / Default owner for everything else
+* @game2video/core-team
+
+# Core engine —— 后端与核心服务 / Backend & core services
+/core_engine/                   @game2video/core-team
+/core_engine/services/llm/      @game2video/llm
+/core_engine/services/tts/      @game2video/tts
+/core_engine/services/generation/ @game2video/assets
+
+# CLI / SDK
+/game2video/                    @game2video/sdk
+
+# Frontend —— Electron + React / Desktop UI
+/frontend/                      @game2video/frontend
+/frontend/src/pages/studio/     @game2video/studio
+
+# Assets & Templates
+/assets/                        @game2video/assets
+/godot-templates/               @game2video/templates
+
+# CI/CD —— 构建、脚本、工作流 / Build, scripts, workflows
+/.github/                       @game2video/ci
+/scripts/                       @game2video/ci
+/build/                         @game2video/ci

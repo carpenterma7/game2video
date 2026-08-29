@@ -1,0 +1,78 @@
+{
+  "title": "三国武将肾虚大乱斗",
+  "description": "爆笑三国：华佗义诊把出武将肾虚，肾虚队与肾气十足队大乱斗，肾虚队惨败，结尾华佗开方提示补肾 / A hilarious Three Kingdoms parody: physician Hua Tuo diagnoses kidney-deficient generals, the Deficiency Squad loses the brawl, ending with a kidney-care reminder",
+  "template": "",
+  "total_duration": 142.0,
+  "scenes": [
+    {
+      "id": "scene_1",
+      "name": "义诊开张",
+      "duration": 12.0,
+      "camera": {"mode": "clinic_open", "target": "huatuo"},
+      "narration": "虎牢关下华佗摆摊义诊，牌上写着：腰酸腿软脱发多梦，免费号脉！武将们排起了长龙。"
+    },
+    {
+      "id": "scene_2",
+      "name": "吕布中招",
+      "duration": 12.0,
+      "camera": {"mode": "pulse_closeup", "target": "lvbu"},
+      "narration": "华佗号脉直摇头：吕将军，戟重人虚啊！吕布举戟三秒就喘：最近确实力不从心。"
+    },
+    {
+      "id": "scene_3",
+      "name": "张飞曹操",
+      "duration": 12.0,
+      "camera": {"mode": "symptom_shot", "target": "zhangfei"},
+      "narration": "张飞一嗓子吼断桥，却扶着腰直不起身。曹操连夜盗汗湿了锦巾：孤这是操心操的！"
+    },
+    {
+      "id": "scene_4",
+      "name": "开诊断书",
+      "duration": 12.0,
+      "camera": {"mode": "scroll_pan", "target": "teams"},
+      "narration": "华佗开诊断书：吕布张飞曹操董卓袁绍，肾虚队！赵云关羽马超黄忠，肾气十足队！"
+    },
+    {
+      "id": "scene_5",
+      "name": "两队叫阵",
+      "duration": 12.0,
+      "camera": {"mode": "two_camps", "target": "both"},
+      "narration": "肾虚队叫阵，个个扶腰虚张声势；肾好队出阵，人人昂首挺胸脚步生风。"
+    },
+    {
+      "id": "scene_6",
+      "name": "吕布落败",
+      "duration": 16.0,
+      "camera": {"mode": "duel_fx", "target": "duel_lb"},
+      "narration": "吕布挺戟来战，三个回合就扶戟喘气：且慢！容某缓缓！赵云顺势一枪挑飞他的金冠。"
+    },
+    {
+      "id": "scene_7",
+      "name": "全线崩溃",
+      "duration": 16.0,
+      "camera": {"mode": "chaos_fx", "target": "chaos"},
+      "narration": "张飞虚汗糊了眼，一矛抡空闪了腰。董卓跑两步就扶膝直喘，被马超轻推一个屁股蹲。"
+    },
+    {
+      "id": "scene_8",
+      "name": "举白旗",
+      "duration": 12.0,
+      "camera": {"mode": "surrender", "target": "yuanshao"},
+      "narration": "肾虚队瘫成一排，袁绍举白旗喊：不打了不打了！先让俺们……缓缓！"
+    },
+    {
+      "id": "scene_9",
+      "name": "华佗开方",
+      "duration": 14.0,
+      "camera": {"mode": "prescription", "target": "scroll"},
+      "narration": "华佗展开药方：枸杞山药羊腰汤，早睡早起多慢跑，熬夜鏖战最伤肾！"
+    },
+    {
+      "id": "scene_10",
+      "name": "补肾要趁早",
+      "duration": 12.0,
+      "camera": {"mode": "finale", "target": "all"},
+      "narration": "众武将齐喊：补肾要趁早！华佗冲镜头眨眼：本故事纯属虚构，腰酸请找真大夫！"
+    }
+  ]
+}

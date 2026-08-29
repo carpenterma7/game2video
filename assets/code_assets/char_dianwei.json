@@ -1,0 +1,22 @@
+{
+  "id": "char_dianwei",
+  "name": "典韦 / Dian Wei",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "曹魏",
+    "古之恶来",
+    "双铁戟",
+    "背戟",
+    "虎卫",
+    "character"
+  ],
+  "description": "曹魏古之恶来：魁梧黄脸、虬髯环眼、背插小戟阵列，双手各持一柄铁戟。The \"Elai of antiquity\" of Wei: hulking sallow face, bristly beard, a fanned rack of small halberds on his back and twin iron halberds in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_dianwei.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_dianwei\n## @name 典韦 / Dian Wei\n## @category character\n## @tags 三国,曹魏,古之恶来,双铁戟,背戟,虎卫\n## @desc 曹魏古之恶来：魁梧黄脸、虬髯环眼、背插小戟阵列，双手各持一柄铁戟。The \"Elai of antiquity\" of Wei: hulking sallow face, bristly beard, a fanned rack of small halberds on his back and twin iron halberds in hand.\n## @usage preload(\"res://assets/char_dianwei.gd\").new()\n\n@export var armed := true  ## 自动佩戴双铁戟 / auto-wield the double halberds\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——魁梧黄脸、虬髯环眼、铁甲战袍\n\t## English: body & face — hulking sallow face, bristly beard, iron armor\n\treturn {\n\t\t\"height\": 1.92, \"bulk\": 1.30, \"shoulder_w\": 1.16, \"head_scale\": 1.02,\n\t\t\"skin\": Color(0.80, 0.60, 0.38),\n\t\t\"robe\": Color(0.30, 0.15, 0.11), \"robe2\": Color(0.16, 0.08, 0.06),\n\t\t\"armor\": Color(0.38, 0.36, 0.34), \"metal\": 0.7,\n\t\t\"hair\": Color(0.07, 0.05, 0.04),\n\t\t\"belt_metal\": Color(0.70, 0.56, 0.22),\n\t\t\"beard\": \"bristly\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——背插小戟×4（戟杆+戟头+戟枝）、双肩兽面吞头×2、\n\t##      护心铁镜、腰间铁扣与红绦、护腕×2、下摆甲片×3；\n\t##      剪影为背负戟阵、双手持戟的魁伟猛士。\n\t## English: signature parts — back halberd rack x4 (shaft, head and\n\t##          hook), beast-face pauldrons x2, iron heart mirror, iron\n\t##          buckle with red ribbon, bracers x2, skirt plates x3;\n\t##          silhouette: a giant bristling with halberds front and back.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar iron: Color = C[\"armor\"]\n\tvar bronze := Color(0.70, 0.56, 0.22)\n\t# —— 背插小戟 ×4（斜插如扇）/ back halberd rack, fanned ——\n\tfor i in range(4):\n\t\tvar ang: float = -18.0 + i * 12.0\n\t\tvar jian := _pivot(r[\"chest\"], Vector3((i - 1.5) * H * 0.045, H * 0.060, -H * 0.075))\n\t\tjian.rotation_degrees = Vector3(-24.0, 0.0, ang)\n\t\t_cyl(jian, H * 0.006, H * 0.007, H * 0.30, Vector3(0, H * 0.10, 0), Color(0.30, 0.19, 0.10))\n\t\t_box(jian, Vector3(H * 0.016, H * 0.05, H * 0.006), Vector3(0, H * 0.27, 0), iron, Vector3.ZERO, 0.8, 0.35)\n\t\t_box(jian, Vector3(H * 0.004, H * 0.03, H * 0.020), Vector3(0, H * 0.24, H * 0.010), iron, Vector3.ZERO, 0.8, 0.35)\n\t# —— 双肩兽面吞头 ×2 / beast-face pauldrons ——\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar sx := H * 0.105 * B * float(C[\"shoulder_w\"])\n\t\t_sph(r[\"chest\"], H * 0.030, Vector3(side * sx, H * 0.090, 0), bronze, Vector3(1.1, 0.9, 1.0), 0.85, 0.3)\n\t\t_box(r[\"chest\"], Vector3(H * 0.020, H * 0.020, H * 0.026), Vector3(side * sx, H * 0.082, H * 0.024), bronze, Vector3.ZERO, 0.85, 0.3)\n\t# —— 护心铁镜 / iron heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.032, H * 0.032, H * 0.012, Vector3(0, H * 0.045, H * 0.076), iron, Vector3(90, 0, 0), 0.85, 0.3, 12)\n\t# —— 腰间铁扣与红绦 / iron buckle with red ribbon ——\n\t_box(r[\"hips\"], Vector3(H * 0.030, H * 0.024, H * 0.012), Vector3(0, 0, H * 0.086), bronze, Vector3.ZERO, 0.8, 0.3)\n\t_cap(r[\"hips\"], H * 0.007, H * 0.06, Vector3(-H * 0.04, -H * 0.055, H * 0.080), Color(0.55, 0.14, 0.10), Vector3(8, 0, 0), 0.0, 0.9, 5)\n\t# —— 护腕 ×2 / bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.027, H * 0.025, H * 0.05, Vector3(0, -H * 0.130, 0), iron, Vector3.ZERO, 0.7, 0.4)\n\t_cyl(r[\"elbow_r\"], H * 0.027, H * 0.025, H * 0.05, Vector3(0, -H * 0.130, 0), iron, Vector3.ZERO, 0.7, 0.4)\n\t# —— 下摆甲片 ×3 / skirt plates ——\n\tfor i in range(3):\n\t\tvar px := (i - 1) * H * 0.058\n\t\tvar dz: float = abs(px) * 0.30\n\t\t_box(r[\"hips\"], Vector3(H * 0.052, H * 0.11, H * 0.012), Vector3(px, -H * 0.17, H * 0.095 - dz), iron, Vector3.ZERO, 0.6, 0.45)\n\t# —— 武器：双铁戟左右手各一 / twin halberds, one per hand ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_double_halberd.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n\t\t\tvar wp2: Node3D = w.new()\n\t\t\tweapon_anchor_l.add_child(wp2)\n",
+  "source": "builtin"
+}

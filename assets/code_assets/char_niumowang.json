@@ -1,0 +1,23 @@
+{
+  "id": "char_niumowang",
+  "name": "牛魔王 / Bull Demon King",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "西游",
+    "牛魔王",
+    "平天大圣",
+    "牛角",
+    "鼻环",
+    "铁甲",
+    "混铁棍",
+    "character"
+  ],
+  "description": "平天大圣牛魔王：巨弯白角牛头、金环穿鼻、宽鼻阔口、身披重铁甲、手提混铁棍，魔威滔天。The Bull Demon King: massive curved white horns, gold nose ring, broad muzzle, heavy iron armor, wielding the cast-iron rod.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_niumowang.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_niumowang\n## @name 牛魔王 / Bull Demon King\n## @category character\n## @tags 西游,牛魔王,平天大圣,牛角,鼻环,铁甲,混铁棍\n## @desc 平天大圣牛魔王：巨弯白角牛头、金环穿鼻、宽鼻阔口、身披重铁甲、手提混铁棍，魔威滔天。The Bull Demon King: massive curved white horns, gold nose ring, broad muzzle, heavy iron armor, wielding the cast-iron rod.\n## @usage preload(\"res://assets/char_niumowang.gd\").new()\n\n@export var armed := true  ## 手提混铁棍 / auto-wield the iron rod\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——巨躯牛魔、棕红肤色、重铁甲、怒眉环眼\n\t## English: body & face — huge demon build, reddish-brown bull\n\t##          skin, heavy iron armor, angry brows\n\treturn {\n\t\t\"height\": 2.02, \"bulk\": 1.40, \"shoulder_w\": 1.16, \"head_scale\": 1.10,\n\t\t\"skin\": Color(0.52, 0.32, 0.22),\n\t\t\"robe\": Color(0.20, 0.10, 0.08), \"robe2\": Color(0.12, 0.06, 0.05),\n\t\t\"armor\": Color(0.26, 0.25, 0.27), \"metal\": 0.85,\n\t\t\"armor_on\": true,\n\t\t\"hair\": Color(0.10, 0.07, 0.05),\n\t\t\"belt_metal\": Color(0.70, 0.54, 0.20),\n\t\t\"beard\": \"none\", \"brow\": \"angled\", \"eye\": \"round\",\n\t\t\"headwear\": \"none\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——巨弯白角×2（主角干+弯尖+角根环）、\n\t##      宽鼻牛吻（吻部+鼻孔×2+金鼻环）、牛耳×2、\n\t##      胸口铆钉×2、兽面腰带扣、护腕×2；手提混铁棍。\n\t## English: signature parts — massive white curved horns ×2\n\t##          (shaft + curved tip + base ring), broad bovine\n\t##          muzzle (snout + nostrils ×2 + gold nose ring),\n\t##          bull ears ×2, chest rivets ×2, beast-face buckle,\n\t##          bracers ×2; auto-wields the iron rod.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar horn_col := Color(0.90, 0.85, 0.78)\n\t# ===== 巨弯白角 ×2 / massive white curved horns ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar base := Vector3(side * hr * 0.62, hr * 1.38, -hr * 0.10)\n\t\t_cyl(r[\"head\"], hr * 0.075, hr * 0.17, hr * 1.15,\n\t\t\tbase + Vector3(side * hr * 0.20, hr * 0.44, 0), horn_col, Vector3(-4, 0, side * -26.0), 0.15, 0.5, 10)\n\t\t_cap(r[\"head\"], hr * 0.070, hr * 1.0,\n\t\t\tbase + Vector3(side * hr * 0.58, hr * 1.05, hr * 0.10), horn_col, Vector3(12, 0, side * -58.0), 0.15, 0.5, 8)\n\t\t_torus(r[\"head\"], hr * 0.17, hr * 0.030, base, Color(0.45, 0.30, 0.18), Vector3.ZERO, 0.1, 0.6)\n\t# ===== 宽鼻牛吻：吻部 + 鼻孔×2 + 金鼻环 / broad muzzle =====\n\t_sph(r[\"head\"], hr * 0.58, Vector3(0, hr * 0.42, hr * 0.58), Color(0.42, 0.26, 0.18), Vector3(1.55, 0.85, 1.0))\n\t_sph(r[\"head\"], hr * 0.07, Vector3(-hr * 0.20, hr * 0.40, hr * 1.05), Color(0.20, 0.10, 0.08))\n\t_sph(r[\"head\"], hr * 0.07, Vector3(hr * 0.20, hr * 0.40, hr * 1.05), Color(0.20, 0.10, 0.08))\n\t_torus(r[\"head\"], hr * 0.17, hr * 0.030, Vector3(0, hr * 0.30, hr * 1.06), Color(0.78, 0.60, 0.22), Vector3(90, 0, 0), 0.9, 0.35)\n\t# ===== 牛耳 ×2 / bull ears ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\t_cyl(r[\"head\"], 0.0, hr * 0.13, hr * 0.34,\n\t\t\tVector3(side * hr * 1.00, hr * 1.10, -hr * 0.05), Color(0.40, 0.24, 0.17), Vector3(0, 0, side * -62.0), 0.0, 0.6, 6)\n\t# ===== 胸口铆钉 ×2 / chest rivets ×2 =====\n\t_sph(r[\"chest\"], H * 0.012, Vector3(-H * 0.045, H * 0.085, H * 0.062), Color(0.16, 0.15, 0.16), Vector3.ONE, 0.8, 0.4)\n\t_sph(r[\"chest\"], H * 0.012, Vector3(H * 0.045, H * 0.085, H * 0.062), Color(0.16, 0.15, 0.16), Vector3.ONE, 0.8, 0.4)\n\t# ===== 兽面腰带扣 / beast-face belt buckle =====\n\t_box(r[\"hips\"], Vector3(0.05, 0.04, 0.012), Vector3(0, 0, H * 0.080), Color(0.20, 0.16, 0.10))\n\t_sph(r[\"hips\"], H * 0.012, Vector3(-H * 0.012, 0, H * 0.086), Color(0.78, 0.60, 0.22))\n\t_sph(r[\"hips\"], H * 0.012, Vector3(H * 0.012, 0, H * 0.086), Color(0.78, 0.60, 0.22))\n\t# ===== 护腕 ×2 / bracers ×2 =====\n\tfor side: float in [-1.0, 1.0]:\n\t\tvar key := \"elbow_l\" if side < 0.0 else \"elbow_r\"\n\t\t_cyl(r[key], H * 0.030, H * 0.035, H * 0.08, Vector3(0, -H * 0.115, 0), C[\"armor\"], Vector3.ZERO, 0.85, 0.4, 10)\n\t# ===== 手提混铁棍 / auto-wield the iron rod =====\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_iron_rod.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

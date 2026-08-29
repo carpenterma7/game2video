@@ -1,0 +1,45 @@
+; ============================================================================
+; project.godot — 生日贺卡 / Birthday Card
+; Godot 4.4 项目配置：gl_compatibility 渲染器 + Movie Maker 模式
+; Godot 4.4 project config: gl_compatibility renderer + Movie Maker mode
+; ============================================================================
+
+config_version=5
+
+[application]
+
+; 项目名称 / Project name
+config/name="Birthday Card"
+; 主场景 / Main scene
+run/main_scene="res://scenes/main.tscn"
+; 功能特性 / Features
+config/features=PackedStringArray("4.4", "GL Compatibility")
+
+[display]
+
+; 分辨率 1920x1080 / Resolution 1920x1080
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+
+[movie]
+
+; Movie Maker 视频模式启用 / Movie Maker video mode enabled
+movies/mode=1
+; 录制帧率 30fps / Recording fps 30
+movies/fps=30
+; 输出格式 avi / Output format avi
+movies/output_format="avi"
+
+[rendering]
+
+; gl_compatibility 渲染器（兼容性最佳，适合 headless 录制）/ gl_compatibility renderer
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.08, 0.05, 0.12, 1)
+
+[physics]
+
+; 物理帧率 / Physics ticks per second
+common/physics_ticks_per_second=60

@@ -1,0 +1,23 @@
+{
+  "id": "fx_arrow_shot",
+  "name": "箭矢飞行 / Arrow Shot",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "battle",
+    "arrow",
+    "projectile",
+    "特效",
+    "打斗",
+    "箭矢",
+    "弹道"
+  ],
+  "description": "实体箭矢（细杆+铁镞+三片尾羽+缠绳）沿直线飞行，途中拖出微光尾迹，命中终点迸溅小火花并渐隐。用法：new() 后先 shoot(from,to) 再 add_child，或 add_child 后调用 shoot 均可。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_arrow_shot.gd\").new(); fx.shoot(from_a, to_b, 42.0); add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_arrow_shot\n## @name 箭矢飞行 / Arrow Shot\n## @category fx\n## @tags fx,battle,arrow,projectile,特效,打斗,箭矢,弹道\n## @desc 实体箭矢（细杆+铁镞+三片尾羽+缠绳）沿直线飞行，途中拖出微光尾迹，命中终点迸溅小火花并渐隐。用法：new() 后先 shoot(from,to) 再 add_child，或 add_child 后调用 shoot 均可。\n## @usage var fx := preload(\"res://assets/fx_arrow_shot.gd\").new(); fx.shoot(from_a, to_b, 42.0); add_child(fx)\n\n@export var shaft_col := Color(0.52, 0.36, 0.18)  ## 箭杆色 / shaft color\n\nvar _bolt := Node3D.new()\nvar _dir := Vector3.BACK\nvar _from := Vector3.ZERO\nvar _to := Vector3.ZERO\nvar _speed := 40.0\nvar _flying := false\nvar _trail_acc := 0.0\nvar _mats: Array[StandardMaterial3D] = []\nvar _pending := {}\n\nfunc _ready() -> void:\n\tlife = 8.0\n\t_build_bolt()\n\t# 中文：若 add_child 前已调用 shoot，此处补发射 / launch if shoot() was called pre-add\n\tif not _pending.is_empty():\n\t\tvar pf: Vector3 = _pending[\"from\"]\n\t\tvar pt: Vector3 = _pending[\"to\"]\n\t\tvar ps: float = _pending[\"speed\"]\n\t\t_pending = {}\n\t\t_launch(pf, pt, ps)\n\nfunc shoot(from: Vector3, to: Vector3, s := 40.0) -> void:\n\t## 中文：设定弹道并发射（add_child 前后调用皆可）\n\t## English: set trajectory & fire (works before or after add_child)\n\tif is_node_ready():\n\t\t_launch(from, to, s)\n\telse:\n\t\t_pending = {\"from\": from, \"to\": to, \"speed\": s}\n\nfunc _launch(from: Vector3, to: Vector3, s: float) -> void:\n\t_from = from\n\t_to = to\n\t_dir = (to - from).normalized()\n\t_speed = s\n\tlife = from.distance_to(to) / max(s, 0.1) + 0.9\n\tposition = from\n\t_bolt.basis = Basis.looking_at(_dir, Vector3.UP)\n\t_flying = true\n\nfunc _process(d: float) -> void:\n\tsuper._process(d)\n\tif not _flying:\n\t\treturn\n\tvar step := _speed * d\n\t# 中文：到达终点即命中 / hit when reaching the target\n\tif position.distance_to(_to) <= step:\n\t\t_hit()\n\t\treturn\n\tposition += _dir * step\n\t# 中文：动态尾迹微光点 / dynamic glowing trail dots\n\t_trail_acc += d\n\tif _trail_acc >= 0.028:\n\t\t_trail_acc = 0.0\n\t\t_trail_dot(position - _dir * 0.3)\n\nfunc _hit() -> void:\n\t# 中文：命中——停在终点、迸溅小火花、轨迹补光点串、箭体渐隐\n\t# English: impact — stop at target, small spark burst, path glow dots, fade bolt\n\t_flying = false\n\tposition = _to\n\t_sparks(self, Vector3.ZERO, 10, Color(1.0, 0.95, 0.8), 3.6, Vector3(0, -7, 0), 0.3, 0.03)\n\t_flash(self, Vector3.ZERO, 0.16, Color(1.0, 0.96, 0.82), 0.14)\n\t_trail_puffs(self, _from.lerp(_to, 0.7), _to, 5, Color(1.0, 0.94, 0.78), 0.045)\n\tfor m in _mats:\n\t\tvar tw := create_tween()\n\t\tvar _discard := tw.tween_property(m, \"albedo_color:a\", 0.0, 0.55).set_delay(0.1)\n\nfunc _trail_dot(pos: Vector3) -> void:\n\t# 中文：一枚缩小淡出的微光点 / one glow dot shrinking & fading out\n\tvar mi := _sph(self, 0.035, pos, Color(1.0, 0.95, 0.85))\n\tmi.material_override = _glow(Color(1.0, 0.95, 0.85), 2.4)\n\tvar mat: StandardMaterial3D = mi.material_override\n\tvar tw := create_tween()\n\ttw.set_parallel(true)\n\tvar _d1 := tw.tween_property(mi, \"scale\", Vector3.ONE * 0.15, 0.3)\n\tvar _d2 := tw.tween_property(mat, \"albedo_color:a\", 0.0, 0.3)\n\tvar _d3 := tw.chain().tween_callback(mi.queue_free)\n\nfunc _build_bolt() -> void:\n\t# 中文：箭体——细杆+铁镞+镞根缠绳+三片尾羽，-Z 为镞方向\n\t# English: bolt — slim shaft, iron head, whipping ring, three fletches; nose toward -Z\n\t_bolt.name = \"Bolt\"\n\t_am(_cyl(_bolt, 0.013, 0.013, 0.78, Vector3.ZERO, shaft_col, Vector3(-90, 0, 0)))\n\t_am(_cyl(_bolt, 0.002, 0.032, 0.1, Vector3(0, 0, -0.42), Color(0.62, 0.64, 0.68), Vector3(-90, 0, 0), 0.85, 0.3))\n\t_am(_torus(_bolt, 0.017, 0.006, Vector3(0, 0, -0.36), Color(0.3, 0.2, 0.1), Vector3(90, 0, 0)))\n\tfor i in range(3):\n\t\tvar a := i * TAU / 3.0\n\t\tvar dir := Vector3(cos(a), sin(a), 0)\n\t\tvar fle := Color(0.75, 0.2, 0.16) if i == 0 else Color(0.85, 0.8, 0.7)\n\t\tvar f := _box(_bolt, Vector3(0.05, 0.005, 0.1), dir * 0.048 + Vector3(0, 0, 0.33), fle,\n\t\t\tVector3(0, 0, rad_to_deg(-a)))\n\t\t_am(f)\n\tadd_child(_bolt)\n\nfunc _am(mi: MeshInstance3D) -> MeshInstance3D:\n\t# 中文：材质改为可透明并登记，供命中渐隐 / make material alpha-capable & register for fading\n\tvar mat: StandardMaterial3D = mi.material_override\n\tmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA\n\t_mats.append(mat)\n\treturn mi\n",
+  "source": "builtin"
+}

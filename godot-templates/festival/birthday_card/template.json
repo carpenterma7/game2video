@@ -1,0 +1,14 @@
+{
+  "id": "festival/birthday_card",
+  "name": "生日贺卡 / Birthday Card",
+  "category": "festival",
+  "description": "3D生日场景（蛋糕/气球/礼物），含祝福文字 / 3D birthday scene with cake/balloons/gifts",
+  "default_duration": 15,
+  "fill_points": [
+    {"name": "blessing_text", "type": "text", "description": "祝福语 / Blessing text"},
+    {"name": "recipient_name", "type": "string", "description": "寿星名字 / Recipient name"},
+    {"name": "theme", "type": "dict", "description": "场景主题（颜色/装饰）/ Scene theme"},
+    {"name": "music", "type": "string", "description": "背景音乐路径 / Background music path"}
+  ],
+  "constraints": {"resolution": "1080p"}
+}

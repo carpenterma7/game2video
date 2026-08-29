@@ -1,0 +1,25 @@
+{
+  "id": "fx_cloud_somersault",
+  "name": "筋斗云 / Somersault Cloud",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "cloud",
+    "gold",
+    "ride",
+    "fly",
+    "west",
+    "特效",
+    "筋斗云",
+    "飞行",
+    "乘坐"
+  ],
+  "description": "金色筋斗云：多团金云聚合翻滚、缓缓膨胀托举；ride() 延寿约 3 秒供角色乘坐，末段外扩消散。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_cloud_somersault.gd\").new(); fx.position = pos; add_child(fx); fx.ride()",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id fx_cloud_somersault\n## @name 筋斗云 / Somersault Cloud\n## @category fx\n## @tags fx,cloud,gold,ride,fly,west,特效,筋斗云,飞行,乘坐\n## @desc 金色筋斗云：多团金云聚合翻滚、缓缓膨胀托举；ride() 延寿约 3 秒供角色乘坐，末段外扩消散。\n## @usage var fx := preload(\"res://assets/fx_cloud_somersault.gd\").new(); fx.position = pos; add_child(fx); fx.ride()\n\nvar _puffs: Array[MeshInstance3D] = []   ## 金云团 / golden puffs\nvar _puff_ph: Array[float] = []          ## 各团相位 / per-puff phase\nvar _root: Node3D                        ## 云体容器 / cloud body container\nvar _cloud_mat: StandardMaterial3D\n\nfunc _ready() -> void:\n\t## 中文：构建筋斗云——12 团金白云聚合 + 云底微光光斑。\n\t## English: build the somersault cloud — 12 golden puffs clustered\n\t##          over a soft glow patch underneath.\n\tlife = 1.6\n\t_root = Node3D.new()\n\tadd_child(_root)\n\t_cloud_mat = _glow(Color(1.0, 0.88, 0.5), 1.6)\n\t_cloud_mat.albedo_color = Color(1.0, 0.92, 0.62, 0.62)\n\t# 12 团金云：黄金角分布 + 半径/高度抖动 / 12 puffs at golden-angle spread\n\tfor i: int in range(12):\n\t\tvar a := (i / 12.0) * TAU + 0.3 * sin(i * 2.7)\n\t\tvar rad := 0.36 + 0.22 * absf(sin(i * 1.9))\n\t\tvar yy := -0.06 + 0.15 * cos(i * 3.3)\n\t\tvar sr := 0.26 + 0.12 * cos(i * 2.1)\n\t\tvar puff := _sph(_root, sr, Vector3(cos(a) * rad, yy, sin(a) * rad), Color(1.0, 0.92, 0.62))\n\t\tpuff.material_override = _cloud_mat\n\t\tpuff.scale = Vector3(1.15, 0.8, 1.15)\n\t\t_puffs.append(puff)\n\t\t_puff_ph.append(i * 0.53)\n\t# 云底微光 / soft glow beneath the cloud\n\tvar under := _sph(_root, 0.5, Vector3(0.0, -0.28, 0.0), Color(1.0, 0.9, 0.6))\n\tvar um := _glow(Color(1.0, 0.88, 0.5), 1.2)\n\tum.albedo_color = Color(1.0, 0.92, 0.62, 0.2)\n\tunder.material_override = um\n\tunder.scale = Vector3(1.7, 0.22, 1.7)\n\t# 云尾拖带 / trailing wisps\n\tfor i: int in range(4):\n\t\tvar w := _sph(_root, 0.14 + 0.04 * sin(i * 2.2), Vector3(-0.9 - 0.3 * i, -0.1, 0.4 * sin(i * 2.4)), Color(1.0, 0.9, 0.6))\n\t\tw.material_override = _cloud_mat\n\nfunc ride(dur := 3.0) -> void:\n\t## 中文：乘坐 API——把云的寿命至少延长到 dur 秒（默认 3 秒），\n\t##      期间云团稳定膨胀托举，接近寿命末才外扩消散；可反复调用续时。\n\t## English: ride API — extends the cloud's life to at least `dur` seconds\n\t##          (3 s by default); the cloud stays steady for riding and only\n\t##          dissipates near the end. Call repeatedly to renew.\n\tlife = maxf(life, _t + dur)\n\nfunc _process(d: float) -> void:\n\t## 中文：云体整体翻滚旋转、各团上下浮动、出生膨胀、末段外扩淡出。\n\t## English: the whole cloud spins, puffs bob, it inflates at birth and\n\t##          expands + fades out near the end of its life.\n\tsuper._process(d)\n\t# 整体绕 Y 翻滚 / the whole cloud rolls around Y\n\t_root.rotation_degrees.y += 46.0 * d\n\t# 各团上下浮动 / each puff bobs\n\tfor i: int in range(_puffs.size()):\n\t\tvar puff := _puffs[i]\n\t\tpuff.position.y = -0.06 + 0.15 * cos(_puff_ph[i] * 3.3) + 0.06 * sin(_t * 4.0 + _puff_ph[i])\n\t# 出生膨胀（0.5 秒到 1.05 倍）/ birth inflation\n\tvar grow := clampf(_t / 0.5, 0.0, 1.0)\n\tvar base_s := 0.55 + 0.5 * grow\n\t# 末段消散：最后 0.8 秒外扩 + 淡出 / dissipate: last 0.8 s expand and fade\n\tvar diss := 1.0 - clampf((life - _t) / 0.8, 0.0, 1.0)\n\t_root.scale = Vector3.ONE * (base_s * (1.0 + diss * 0.9))\n\t_cloud_mat.albedo_color.a = 0.62 * (1.0 - diss)\n\t_cloud_mat.emission_energy_multiplier = 1.6 * (1.0 - 0.8 * diss)\n",
+  "source": "builtin"
+}

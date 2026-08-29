@@ -1,0 +1,22 @@
+{
+  "id": "char_yanliang",
+  "name": "颜良 / Yan Liang",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "河北",
+    "袁绍麾下",
+    "名将",
+    "环眼虬髯",
+    "开山大斧",
+    "character"
+  ],
+  "description": "河北名将：高大魁梧环眼虬髯，深红战袍黑钢重甲，手持开山大斧威震白马。The famed general of Hebei: tall and hulking with round glaring eyes and bristly beard, crimson robe and black steel armor, wielding the mountain-splitting axe.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_yanliang.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_yanliang\n## @name 颜良 / Yan Liang\n## @category character\n## @tags 三国,河北,袁绍麾下,名将,环眼虬髯,开山大斧\n## @desc 河北名将：高大魁梧环眼虬髯，深红战袍黑钢重甲，手持开山大斧威震白马。The famed general of Hebei: tall and hulking with round glaring eyes and bristly beard, crimson robe and black steel armor, wielding the mountain-splitting axe.\n## @usage preload(\"res://assets/char_yanliang.gd\").new()\n\n@export var armed := true  ## 自动佩戴开山大斧 / auto-wield the mountain-splitting axe\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——高大 bulk1.2、环眼虬髯、深红袍黑钢甲\n\t## English: body & face — tall hulk bulk 1.2, round glaring eyes, bristly beard, crimson robe and black steel armor\n\treturn {\n\t\t\"height\": 1.95, \"bulk\": 1.20, \"shoulder_w\": 1.15, \"head_scale\": 1.05,\n\t\t\"skin\": Color(0.85, 0.66, 0.52),\n\t\t\"robe\": Color(0.34, 0.10, 0.10), \"robe2\": Color(0.20, 0.05, 0.05),\n\t\t\"armor\": Color(0.26, 0.25, 0.28), \"metal\": 0.80,\n\t\t\"hair\": Color(0.04, 0.03, 0.02),\n\t\t\"belt_metal\": Color(0.60, 0.46, 0.24),\n\t\t\"beard\": \"bristly\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——盔顶双缨束（左右各一撮）、肩甲铁环×2、\n\t##      胸前虎纹横带×2+圆扣、泡钉腰带×5、护腕×2 与腿甲×2；\n\t##      剪影为红袍巨斧的河北虬髯将。\n\t## English: signature parts — twin plumes on the helm (left and\n\t##          right), iron shoulder rings x2, tiger-striped chest\n\t##          bands x2 with round buckles, studded belt x5, bracers\n\t##          x2 and greaves x2; silhouette: a crimson-robed Hebei\n\t##          general with a huge axe.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar iron: Color = C[\"armor\"]\n\tvar brass: Color = C[\"belt_metal\"]\n\tvar crimson: Color = C[\"robe\"]\n\tvar sh_x := H * 0.105 * B * float(C[\"shoulder_w\"])\n\t# —— 盔顶双缨束 ×2 / twin plumes on the helm ——\n\tfor side: float in [-1.0, 1.0]:\n\t\t_cap(r[\"head\"], hr * 0.07, hr * 0.42, Vector3(side * hr * 0.18, hr * 1.62, 0),\n\t\t\tcrimson, Vector3(6, 0, side * -14), 0.0, 0.95, 6)\n\t# —— 肩甲铁环 ×2 / iron shoulder rings ——\n\t_torus(r[\"chest\"], H * 0.040 * B, H * 0.012, Vector3(-sh_x, H * 0.070, 0), iron, Vector3(0, 90, 12), 0.8, 0.45)\n\t_torus(r[\"chest\"], H * 0.040 * B, H * 0.012, Vector3(sh_x, H * 0.070, 0), iron, Vector3(0, 90, -12), 0.8, 0.45)\n\t# —— 胸前虎纹横带 ×2 + 圆扣 / tiger-striped chest bands x2 ——\n\tfor i: int in range(2):\n\t\tvar yy := H * (0.086 - i * 0.05)\n\t\t_box(r[\"chest\"], Vector3(H * 0.12, H * 0.020, H * 0.012),\n\t\t\tVector3(0, yy, H * 0.058), crimson, Vector3.ZERO, 0.3, 0.6)\n\t\t_box(r[\"chest\"], Vector3(H * 0.12, H * 0.008, H * 0.013),\n\t\t\tVector3(0, yy, H * 0.060), brass, Vector3.ZERO, 0.8, 0.4)\n\t\t_sph(r[\"chest\"], H * 0.013, Vector3(0, yy, H * 0.072), brass, Vector3.ONE, 0.85, 0.3)\n\t# —— 泡钉腰带 ×5 / studded belt x5 ——\n\tfor i: int in range(5):\n\t\tvar a := (i - 2) * 0.34\n\t\t_sph(r[\"hips\"], H * 0.012,\n\t\t\tVector3(sin(a) * H * 0.088 * B, 0, cos(a) * H * 0.088 * B), brass, Vector3.ONE, 0.9, 0.3)\n\t# —— 护腕 ×2 / bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.8, 0.45)\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.8, 0.45)\n\t# —— 腿甲 ×2 / greaves ——\n\tfor s: String in [\"l\", \"r\"]:\n\t\t_box(r[\"knee_\" + s], Vector3(H * 0.055, H * 0.16, H * 0.030),\n\t\t\tVector3(0, -H * 0.08, H * 0.030), iron, Vector3.ZERO, 0.8, 0.5)\n\t# —— 武器：开山大斧 / auto-wield the mountain-splitting axe ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_battle_axe.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

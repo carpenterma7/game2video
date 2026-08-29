@@ -1,0 +1,38 @@
+{
+  "id": "story/fairytale_fable",
+  "name": "童话寓言 / Fairytale Fable",
+  "category": "story",
+  "description": "动物寓言童话故事，明亮色调+低多边形动物+花瓣粒子，带寓意揭示，支持帮助/无视/绕路分支 / Animal fable tale with bright colors, low-poly animals, petal particles, moral reveal, and help/ignore/detour branches",
+  "default_duration": 60,
+  "fill_points": [
+    {
+      "name": "animal_chars",
+      "type": "list",
+      "description": "动物角色设定（名称/毛色/物种）/ Animal character settings (name/fur color/species)"
+    },
+    {
+      "name": "setting",
+      "type": "text",
+      "description": "童话场景（森林/城堡/村庄）及氛围 / Fairytale setting (forest/castle/village) and atmosphere"
+    },
+    {
+      "name": "quest",
+      "type": "list",
+      "description": "冒险任务（目标/障碍/奖励）+ 寓言剧本 / Quest (goal/obstacle/reward) + fable script"
+    },
+    {
+      "name": "moral",
+      "type": "text",
+      "description": "寓意（帮助/无视/绕路对应不同寓意）/ Moral (different morals for help/ignore/detour)"
+    },
+    {
+      "name": "narrator_voice",
+      "type": "text",
+      "description": "旁白风格（欢快/温暖/神秘/童趣）/ Narrator voice (cheerful/warm/mysterious/childlike)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

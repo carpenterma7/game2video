@@ -1,0 +1,97 @@
+// .devcontainer/devcontainer.json - VSCode Dev Container 一键开发环境
+//
+// 中文：在 GitHub Codespaces 或本地 VSCode Dev Container 中一键拉起完整开发环境。
+//      包含 Python 3.12 + Node.js 20 + FFmpeg，自动安装项目依赖。
+// English: One-click full dev environment in GitHub Codespaces or local VSCode Dev Container.
+//          Includes Python 3.12 + Node.js 20 + FFmpeg, auto-installs project dependencies.
+{
+  "name": "game2video-dev",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    // Node.js 20（前端构建）/ Node.js 20 (frontend build)
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20",
+      "nodeGypDependencies": true
+    },
+    // FFmpeg 系统依赖（视频后处理）/ FFmpeg system dependency (video post-processing)
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true,
+      "username": "vscode",
+      "upgradePackages": true
+    }
+  },
+  // 系统包（FFmpeg 等）/ System packages (FFmpeg etc.)
+  "postCreateCommand": [
+    // 1. 安装 FFmpeg（apt 安装）/ Install FFmpeg via apt
+    "sudo apt-get update && sudo apt-get install -y ffmpeg",
+    // 2. 安装 Python 依赖（含 dev extras）/ Install Python deps (with dev extras)
+    "pip install -e \".[dev]\"",
+    // 3. 安装前端依赖 / Install frontend deps
+    "npm install --prefix frontend"
+    // 注：Godot 运行时不在此处下载（体积过大，平台特定）。
+    //     请运行 `python scripts/download_runtimes.py` 按当前平台下载。
+    //     Note: Godot runtime not downloaded here (too large, platform-specific).
+    //           Run `python scripts/download_runtimes.py` to fetch for current platform.
+  ],
+  // 端口转发：核心引擎 7878 + Vite HMR 5173 / Port forwarding: core engine + Vite HMR
+  "forwardPorts": [7878, 5173],
+  "portsAttributes": {
+    "7878": {
+      "label": "Core Engine (FastAPI)",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "Frontend (Vite HMR)",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  // VSCode 推荐扩展 / Recommended VSCode extensions
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/python/current/bin/python",
+        "python.testing.pytestEnabled": true,
+        "python.testing.pytestArgs": ["tests"],
+        "python.linting.enabled": true,
+        "python.linting.ruffEnabled": true,
+        "python.linting.mypyEnabled": true,
+        "python.formatting.provider": "none",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          }
+        },
+        "[typescript]": {
+          "editor.defaultFormatter": "esbenp.prettier-vscode",
+          "editor.formatOnSave": true
+        },
+        "typescript.tsdk": "frontend/node_modules/typescript/lib",
+        "files.exclude": {
+          "**/__pycache__": true,
+          "**/.pytest_cache": true,
+          "**/*.pyc": true
+        }
+      },
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "ms-python.mypy-type-checker",
+        "ms-python.vscode-pylance",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "redhat.vscode-yaml",
+        "GitHub.copilot",
+        "GitHub.copilot-chat",
+        "ms-azuretools.vscode-docker",
+        "GitHub.vscode-github-actions"
+      ]
+    }
+  },
+  // 远程用户 / Remote user
+  "remoteUser": "vscode"
+}

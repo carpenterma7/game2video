@@ -1,0 +1,24 @@
+# 依赖目录 / Dependencies
+node_modules
+
+# 构建产物 / Build output
+out
+dist
+dist-electron
+
+# 日志 / Logs
+*.log
+npm-debug.log*
+
+# 系统文件 / System files
+.DS_Store
+Thumbs.db
+
+# 编辑器 / Editor
+.idea
+.vscode
+*.swp
+
+# 环境变量 / Env
+.env
+.env.local

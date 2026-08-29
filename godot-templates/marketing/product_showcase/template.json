@@ -1,0 +1,32 @@
+{
+  "id": "marketing/product_showcase",
+  "name": "产品展示 / Product Showcase",
+  "category": "marketing",
+  "description": "产品3D模型旋转展示，配聚光灯与卖点文字 / 3D product on rotating display with spotlight",
+  "default_duration": 30,
+  "fill_points": [
+    {
+      "name": "product_model",
+      "type": "string",
+      "description": "产品GLB路径或资产ID / Product GLB path or asset ID"
+    },
+    {
+      "name": "selling_points",
+      "type": "list",
+      "description": "卖点文字（3-5个，带出现时机）/ Selling points with timing"
+    },
+    {
+      "name": "camera_angles",
+      "type": "list",
+      "description": "摄像机角度序列 / Camera angle sequence"
+    },
+    {
+      "name": "bgm",
+      "type": "string",
+      "description": "背景音乐路径 / Background music path"
+    }
+  ],
+  "constraints": {
+    "resolution": "1080p"
+  }
+}

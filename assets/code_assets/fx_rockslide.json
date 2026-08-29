@@ -1,0 +1,24 @@
+{
+  "id": "fx_rockslide",
+  "name": "落石滚木 / Rockslide & Rolling Logs",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "rockslide",
+    "rocks",
+    "logs",
+    "dust",
+    "特效",
+    "落石",
+    "滚木",
+    "山崩"
+  ],
+  "description": "岩块自高处弹跳滚落、落地扬尘，断木翻滚坠下。/ Boulders bounce down from above kicking up dust, while broken logs tumble after them.",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_rockslide.gd\").new(); fx.position = cliff_base; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_rockslide\n## @name 落石滚木 / Rockslide & Rolling Logs\n## @category fx\n## @tags fx,rockslide,rocks,logs,dust,特效,落石,滚木,山崩\n## @desc 岩块自高处弹跳滚落、落地扬尘，断木翻滚坠下。/ Boulders bounce down from above kicking up dust, while broken logs tumble after them.\n## @usage var fx := preload(\"res://assets/fx_rockslide.gd\").new(); fx.position = cliff_base; add_child(fx)\n\nvar _rocks: Array[MeshInstance3D] = []\nvar _rock_v: Array[Vector3] = []   ## 岩块速度 / rock velocities\nvar _rock_r: Array[float] = []     ## 反弹半径 / bounce radius\nvar _logs: Array[MeshInstance3D] = []\nvar _log_v: Array[Vector3] = []\nvar _log_spin: Array[float] = []\n\nfunc _ready() -> void:\n\tlife = 3.4\n\tvar rock_col := Color(0.46, 0.43, 0.39)\n\t# 岩块 ×6 / six boulders\n\tfor i in range(6):\n\t\tvar rs := 0.22 + absf(sin(i * 2.7)) * 0.3\n\t\tvar rk := _box(self, Vector3(rs * 1.3, rs, rs * 1.1),\n\t\t\tVector3(-1.2 + i * 0.5, 5.2 + (i % 3) * 0.8, sin(i * 1.9) * 0.8), rock_col,\n\t\t\tVector3(sin(i * 13.0) * 30.0, i * 47.0, cos(i * 7.0) * 30.0))\n\t\trk.scale = Vector3(1.0, 0.85, 1.05)\n\t\t_rocks.append(rk)\n\t\t_rock_r.append(rs * 0.5)\n\t\t_rock_v.append(Vector3(0.9 + (i % 3) * 0.5, -1.0 - i * 0.2, 0.4 * (1.0 if i % 2 == 0 else -1.0)))\n\t# 断木 ×2 / two broken logs\n\tfor i in range(2):\n\t\tvar lg := _cyl(self, 0.13, 0.16, 1.5, Vector3(0.4 + i * 0.8, 5.6 + i * 0.6, -0.4 + i * 0.8),\n\t\t\tColor(0.4, 0.28, 0.16), Vector3(0, 0, 90 + i * 25))\n\t\t_logs.append(lg)\n\t\t_log_v.append(Vector3(1.1 + i * 0.4, -0.6, 0.5 - i * 0.9))\n\t\t_log_spin.append(220.0 + i * 80.0)\n\t# 源头尘雾 / source dust\n\t_smoke(self, Vector3(0, 5.0, 0), 14, Color(0.55, 0.5, 0.42), 1.0, 1.4, 0.6)\n\nfunc _process(d: float) -> void:\n\t## 中文：岩块抛物线+反弹扬尘、断木翻滚 / rocks follow parabolas & bounce with dust; logs tumble\n\t## English: rocks follow parabolas & bounce with dust; logs tumble\n\tfor i in range(_rocks.size()):\n\t\tvar rk: MeshInstance3D = _rocks[i]\n\t\tvar v: Vector3 = _rock_v[i]\n\t\tvar rad: float = _rock_r[i]\n\t\tv.y -= 9.8 * d\n\t\trk.position += v * d\n\t\trk.rotation_degrees.x += d * 140.0\n\t\trk.rotation_degrees.z += d * 95.0\n\t\tif rk.position.y <= rad and v.y < 0.0:\n\t\t\trk.position.y = rad\n\t\t\tv.y = -v.y * 0.42\n\t\t\tv.x *= 0.75\n\t\t\tv.z *= 0.75\n\t\t\t_smoke(self, rk.position, 5, Color(0.58, 0.52, 0.44), 0.7, 0.6, 0.3)\n\t\t_rock_v[i] = v\n\tfor i in range(_logs.size()):\n\t\tvar lg: MeshInstance3D = _logs[i]\n\t\tvar lv: Vector3 = _log_v[i]\n\t\tlv.y -= 9.8 * d\n\t\tlg.position += lv * d\n\t\tlg.rotation_degrees.x += d * _log_spin[i]\n\t\tif lg.position.y <= 0.16 and lv.y < 0.0:\n\t\t\tlg.position.y = 0.16\n\t\t\tlv.y = -lv.y * 0.3\n\t\t\tlv.x *= 0.7\n\t\t_log_v[i] = lv\n\tsuper._process(d)\n",
+  "source": "builtin"
+}

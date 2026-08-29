@@ -1,0 +1,38 @@
+{
+  "id": "story/inspirational_struggle",
+  "name": "励志奋斗 / Inspirational Struggle",
+  "category": "story",
+  "description": "主角从低谷奋斗到成功，时间线推进与色调转变，支持坚持/放弃选择 / Protagonist struggles from low point to success with timeline and tone shifts, persist/give-up choices",
+  "default_duration": 75,
+  "fill_points": [
+    {
+      "name": "protagonist",
+      "type": "list",
+      "description": "主角设定与起点（外观/背景/初始状态）/ Protagonist settings & starting point"
+    },
+    {
+      "name": "low_points",
+      "type": "list",
+      "description": "低谷事件场景（暗调、压抑）/ Low point scenes (dark tone, oppressive)"
+    },
+    {
+      "name": "turning_points",
+      "type": "list",
+      "description": "转折点场景（色调渐亮）/ Turning point scenes (tone brightening)"
+    },
+    {
+      "name": "success_scene",
+      "type": "list",
+      "description": "成功场景（亮调、激昂，含失败结局）/ Success scenes (bright tone, with failure ending)"
+    },
+    {
+      "name": "motivational_lines",
+      "type": "list",
+      "description": "励志金句（高潮时居中大字显示）/ Motivational quotes (centered display at climax)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

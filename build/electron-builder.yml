@@ -1,0 +1,125 @@
+# ============================================================================
+# electron-builder 打包配置 / electron-builder Packaging Config
+# ----------------------------------------------------------------------------
+# 中文：将 Electron + React 前端打包成桌面安装包（dmg/nsis/AppImage）。
+#      额外打包 Python 引擎、Godot 运行时、FFmpeg、资产库、模板。
+# English: Packages Electron + React frontend into desktop installers
+#          (dmg/nsis/AppImage). Extra bundles: Python engine, Godot runtime,
+#          FFmpeg, asset library, templates.
+#
+# 用法 / Usage:
+#   cd frontend
+#   npm run build:mac    # macOS dmg
+#   npm run build:win    # Windows nsis
+#   npm run build:linux  # Linux AppImage + deb
+#
+# 体积估算 / Size estimate: ~490MB
+#   Electron runtime ~150MB + Python engine ~60MB + Godot ~80MB +
+#   FFmpeg ~80MB + assets ~100MB + templates ~20MB
+# ============================================================================
+
+# 应用标识 / App identity
+appId: com.game2video.app
+productName: game2video
+copyright: Copyright © 2026 game2video
+# 版本号从 package.json 读取 / Version read from package.json
+
+# 目录配置 / Directories
+directories:
+  output: ../dist          # 输出到项目根 dist/ / Output to project root dist/
+  buildResources: build    # 构建资源 / Build resources
+
+# 包含的文件 / Files to include (相对 frontend/)
+files:
+  - out/**/*               # Vite 构建产物 / Vite build output
+  - dist-electron/**/*     # Electron 主进程 tsc 编译产物 / Electron main (tsc output)
+  - package.json           # package.json (运行时依赖元数据)
+
+# 额外资源 / Extra resources (不进 asar，便于子进程直接访问)
+# 中文：这些资源会被复制到 resourcesPath 下，Python/Godot/FFmpeg 子进程可直接调用。
+# English: Copied to resourcesPath, accessible by Python/Godot/FFmpeg subprocesses.
+extraResources:
+  # Python 核心引擎 / Python core engine (PyInstaller 产出)
+  - from: ../build/python-dist/
+    to: core_engine/
+    filter: ["**/*"]
+  # Godot 运行时 / Godot runtime (由 download_runtimes.py 下载到 ../runtimes/godot/)
+  - from: ../runtimes/godot/
+    to: godot/
+    filter: ["**/*"]
+  # FFmpeg / FFmpeg (由 download_runtimes.py 下载到 ../runtimes/ffmpeg/)
+  - from: ../runtimes/ffmpeg/
+    to: ffmpeg/
+    filter: ["**/*"]
+  # CC0 资产库 / CC0 asset library
+  - from: ../assets/
+    to: assets/
+  # 场景模板 / Scene templates
+  - from: ../godot-templates/
+    to: godot-templates/
+
+# ===== macOS 配置 / macOS config =====
+mac:
+  target:
+    - target: dmg
+      arch: [arm64, x64]    # 同时构建 Intel + Apple Silicon / Universal
+  category: public.app-category.developer-tools
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+  # 代码签名 / Code signing (需配置证书环境变量)
+  # hardenedRuntime: true
+  # gatekeeperAssess: false
+  # entitlements: build/entitlements.mac.plist
+  # entitlementsInherit: build/entitlements.mac.plist
+  # 最低系统版本 / Minimum OS version
+  minimumSystemVersion: "11.0"
+
+# ===== Windows 配置 / Windows config =====
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: ${productName}-${version}-win-${arch}.${ext}
+  # 代码签名 / Code signing (需配置证书)
+  # certificateFile: ''
+  # certificatePassword: ''
+  # icon: build/icon.ico
+
+# NSIS 安装器配置 / NSIS installer config
+nsis:
+  oneClick: false                          # 非一键安装，允许选目录 / Non-one-click, allow dir selection
+  allowToChangeInstallationDirectory: true # 允许自定义安装路径 / Allow custom install path
+  perMachine: false                        # 当前用户安装 / Per-user install
+  createDesktopShortcut: true              # 创建桌面快捷方式 / Create desktop shortcut
+  createStartMenuShortcut: true            # 创建开始菜单快捷方式 / Create start menu shortcut
+  shortcutName: game2video
+  # 安装界面语言 / Installer UI language
+  installerLanguages:
+    - zh_CN
+    - en_US
+
+# ===== Linux 配置 / Linux config =====
+linux:
+  target:
+    - AppImage
+    - deb
+  artifactName: ${productName}-${version}-linux-${arch}.${ext}
+  category: Development
+  maintainer: game2video team
+  vendor: game2video
+  synopsis: AI-Driven Game Engine Content Generation
+  description: |
+    game2video - AI 驱动游戏引擎互动内容生成系统。
+    AI-Driven Game Engine Content Generation. Generate videos and games with LLM + Godot.
+
+# AppImage 配置 / AppImage config
+appImage:
+  artifactName: ${productName}-${version}-${arch}.AppImage
+
+# ===== 发布配置 / Publish config =====
+# 中文：配置 GitHub Releases 自动发布（需 GH_TOKEN 环境变量）。
+# English: Auto-publish to GitHub Releases (requires GH_TOKEN env var).
+publish:
+  provider: github
+  owner: carpenterma7
+  repo: game2video
+  # releaseNotes: ./RELEASE_NOTES.md

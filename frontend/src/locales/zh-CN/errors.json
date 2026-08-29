@@ -1,0 +1,12 @@
+{
+  "network": "网络连接失败，请检查核心引擎是否已启动",
+  "llmFailed": "AI 模型调用失败，请检查 API Key 与网络",
+  "godotNotFound": "未找到 Godot 引擎，请在设置中配置路径",
+  "ffmpegNotFound": "未找到 FFmpeg，请在设置中配置路径",
+  "renderFailed": "渲染失败，请查看详情日志",
+  "unknown": "未知错误",
+  "loadFailed": "加载失败",
+  "submitFailed": "提交失败",
+  "engineNotReady": "核心引擎未就绪，请稍候重试",
+  "retry": "重试"
+}

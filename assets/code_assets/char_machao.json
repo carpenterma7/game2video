@@ -1,0 +1,24 @@
+{
+  "id": "char_machao",
+  "name": "马超 / Ma Chao",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "西凉",
+    "五虎将",
+    "锦马超",
+    "狮盔",
+    "银甲",
+    "白袍",
+    "马槊",
+    "character"
+  ],
+  "description": "锦马超：白袍银甲狮盔兽带，狼牙覆额，人称神威天将军，手持马槊。The Splendid Ma Chao: white robe and bright silver armor, lion helm with wolf-fang brow band, wielding the horse lance.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_machao.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_machao\n## @name 马超 / Ma Chao\n## @category character\n## @tags 三国,西凉,五虎将,锦马超,狮盔,银甲,白袍,马槊\n## @desc 锦马超：白袍银甲狮盔兽带，狼牙覆额，人称神威天将军，手持马槊。The Splendid Ma Chao: white robe and bright silver armor, lion helm with wolf-fang brow band, wielding the horse lance.\n## @usage preload(\"res://assets/char_machao.gd\").new()\n\n@export var armed := true  ## 自动佩戴马槊 / auto-wield the horse lance\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——英武挺拔、白袍亮银甲、狮盔披氅、朗目无须\n\t## English: body & face — tall and heroic, white robe, bright silver armor, lion helm and cape, clean-shaven\n\treturn {\n\t\t\"height\": 1.90, \"bulk\": 1.05, \"shoulder_w\": 1.05, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.90, 0.75, 0.60),\n\t\t\"robe\": Color(0.92, 0.92, 0.90), \"robe2\": Color(0.70, 0.72, 0.76),\n\t\t\"armor\": Color(0.74, 0.77, 0.82), \"metal\": 0.85,\n\t\t\"hair\": Color(0.06, 0.05, 0.04),\n\t\t\"belt_metal\": Color(0.80, 0.64, 0.28),\n\t\t\"beard\": \"none\", \"brow\": \"angled\", \"eye\": \"phoenix\",\n\t\t\"headwear\": \"helmet\", \"cape\": true,\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——狮纹盔前脸（凸额+狮目+鬃纹×3）、盔顶红缨、\n\t##      狼牙覆额带（细齿×5）、胸甲银纹线×3、腰间绦带流苏\n\t##      与银护腕×2；剪影为白袍银枪的狮盔小将。\n\t## English: signature parts — lion-face helm front (brow plate +\n\t##          eyes + mane ridges x3), red plume, wolf-fang forehead\n\t##          band with 5 studs, chest silver lines x3, waist tassel\n\t##          and silver bracers x2; silhouette: lion-helmed young\n\t##          general in white with a lance.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar silver: Color = C[\"armor\"]\n\tvar gold: Color = C[\"belt_metal\"]\n\tvar crimson := Color(0.68, 0.12, 0.10)\n\t# —— 狮纹盔前脸 / lion-face helm front ——\n\t_sph(r[\"head\"], hr * 0.30, Vector3(0, hr * 1.02, hr * 0.58), silver, Vector3(1.0, 0.75, 0.55), 0.85, 0.3)\n\t# 狮目 ×2 / lion eyes x2\n\t_sph(r[\"head\"], hr * 0.055, Vector3(-hr * 0.24, hr * 1.12, hr * 0.66), gold, Vector3.ONE, 0.9, 0.25)\n\t_sph(r[\"head\"], hr * 0.055, Vector3(hr * 0.24, hr * 1.12, hr * 0.66), gold, Vector3.ONE, 0.9, 0.25)\n\t# 狮鬃纹 ×3 / mane ridges x3\n\tfor i: int in range(3):\n\t\t_box(r[\"head\"], Vector3(hr * 0.06, hr * 0.10, hr * 0.10),\n\t\t\tVector3((i - 1) * hr * 0.12, hr * 1.30, hr * 0.30), silver, Vector3.ZERO, 0.85, 0.3)\n\t# —— 盔顶红缨 / tall red plume on the helm ——\n\t_cap(r[\"head\"], hr * 0.09, hr * 0.55, Vector3(0, hr * 1.75, 0), crimson, Vector3(6, 0, 0), 0.0, 0.95, 6)\n\t_sph(r[\"head\"], hr * 0.10, Vector3(0, hr * 1.50, 0), crimson)\n\t# —— 狼牙覆额带 / wolf-fang forehead band ——\n\t_box(r[\"head\"], Vector3(hr * 1.30, hr * 0.12, hr * 0.10), Vector3(0, hr * 1.10, hr * 0.62), Color(0.16, 0.13, 0.10))\n\tfor i: int in range(5):\n\t\tvar fx := (i - 2) * hr * 0.24\n\t\t_cap(r[\"head\"], hr * 0.035, hr * 0.10, Vector3(fx, hr * 1.10, hr * 0.70),\n\t\t\tgold, Vector3(-90, 0, 0), 0.9, 0.3, 5)\n\t# —— 胸甲银纹线 ×3 / chest silver trim lines ——\n\tfor i: int in range(3):\n\t\tvar yy := H * (0.088 - i * 0.036)\n\t\t_box(r[\"chest\"], Vector3(H * 0.10, H * 0.008, H * 0.006),\n\t\t\tVector3(0, yy, H * 0.082), silver, Vector3(0, 0, 2 - i * 3), 0.9, 0.3)\n\t# —— 腰间绦带 + 流苏 / waist ribbon with tassel ——\n\t_box(r[\"hips\"], Vector3(H * 0.014, H * 0.12, H * 0.008),\n\t\tVector3(-H * 0.048, -H * 0.02, H * 0.078), gold, Vector3(0, 0, -14))\n\t_cap(r[\"hips\"], H * 0.006, H * 0.06, Vector3(-H * 0.058, -H * 0.085, H * 0.074), gold, Vector3(8, 0, 0), 0.0, 0.7, 5)\n\t# —— 银护腕 ×2 / silver bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.024, H * 0.022, H * 0.045, Vector3(0, -H * 0.135, 0), silver, Vector3.ZERO, 0.9, 0.25)\n\t_cyl(r[\"elbow_r\"], H * 0.024, H * 0.022, H * 0.045, Vector3(0, -H * 0.135, 0), silver, Vector3.ZERO, 0.9, 0.25)\n\t# —— 武器：马槊 / auto-wield the horse lance ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_horse_lance.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

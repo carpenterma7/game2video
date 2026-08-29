@@ -1,0 +1,192 @@
+# Python / Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.python-version
+# 打包产出目录 / Build outputs (保留 build/ 下的配置文件 / keep config files in build/)
+build/python-dist/
+build/pyinstaller-work/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# ============================================================================
+# ★★★ 敏感配置 / SENSITIVE CONFIG（最重要 / Most Important）★★★
+# ============================================================================
+# 中文：config.json 含 API Key（GLM/DeepSeek/Claude 等），绝对不能提交！
+#       提交模板 config.example.json（api_key 为空字符串）。
+# English: config.json contains API keys, NEVER commit!
+#          Commit config.example.json (empty api_key) as template.
+config.json
+config.local.json
+config.*.local.json
+config.production.json
+config.staging.json
+
+# 环境变量 / Env files
+.env
+.env.*
+!.env.example
+
+# 密钥与证书 / Keys & certs
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*secret*
+*credential*
+*password*
+
+# ============================================================================
+# 运行时二进制（由 download_runtimes.py 下载，平台特定，不入库）
+# Runtime binaries (downloaded by download_runtimes.py, platform-specific, not committed)
+# ============================================================================
+runtimes/
+
+# ============================================================================
+# 内置素材二进制（由 download_assets.py 下载，体积过大不入库；保留清单文件）
+# Asset binaries (downloaded by download_assets.py, too large for repo; keep manifests)
+# ============================================================================
+assets/models/
+assets/textures/
+assets/environment/
+assets/characters/
+assets/sprites/
+assets/bgm/*.mp3
+assets/bgm/*.ogg
+assets/bgm/*.wav
+assets/bgm/*.flac
+assets/bgm/*.m4a
+assets/_tmp/
+# 保留清单与源定义 / Keep manifests and source catalogs
+!assets/manifest.json
+!assets/bgm/bgm_manifest.json
+!assets/asset_sources.json
+!assets/bgm/bgm_sources.json
+# 自定义素材由用户导入，不入库 / Custom assets are user-imported, not committed
+assets/custom/
+
+# ============================================================================
+# 用户数据 / User data
+# ============================================================================
+.data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# 视频输出（保留 docs/ 下的示例）/ Video outputs (keep docs/ examples)
+*.mp4
+*.avi
+*.mov
+*.webm
+*.mkv
+!docs/**/*.mp4
+!docs/assets/**/*.mp4
+# ★ 中文：README 样例视频需要入库（每个 <100MB）/ English: README sample videos are committed (each <100MB)
+!Ex_IDE/videos/*.mp4
+
+# Godot 编辑器临时文件 / Godot editor temp files
+.godot/
+*.import
+
+# ============================================================================
+# IDE / 编辑器 / IDE & Editors
+# ============================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-*
+.project
+.classpath
+.settings/
+
+# Trae IDE 工作目录（开发笔记，非开源内容）/ Trae IDE workspace (dev notes)
+.trae/
+
+# ============================================================================
+# 内部文档（商业敏感）/ Internal docs (business-sensitive)
+# ============================================================================
+# 中文：内部规划/商业文档不入库；08 系统操作手册面向用户，随仓库发布
+# English: internal planning/business docs are not committed; the 08 operations
+#          manuals are user-facing and ARE published with the repo
+.internal/
+0[0-7]_*.md
+
+# ============================================================================
+# Ex_IDE 中间产物（保留 stories / handwritten / videos / 配置）
+# Ex_IDE intermediates (keep stories / handwritten / videos / configs)
+# ============================================================================
+Ex_IDE/build/
+Ex_IDE/projects/
+Ex_IDE/tts/
+
+# ============================================================================
+# 操作系统 / Operating System
+# ============================================================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+$RECYCLEBIN/
+
+# ============================================================================
+# 测试 / Testing
+# ============================================================================
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+coverage.xml
+
+# ============================================================================
+# 构建产物 / Build artifacts
+# ============================================================================
+*.mo
+*.pot
+
+# ============================================================================
+# Node.js / 前端 / Node.js / Frontend
+# ============================================================================
+node_modules/
+frontend/out/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ============================================================================
+# Electron 打包产物 / Electron build artifacts
+# ============================================================================
+*.dmg
+*.exe
+*.msi
+*.AppImage
+*.deb
+*.snap
+*.blockmap
+*.nupkg
+
+# ============================================================================
+# 日志与临时 / Logs & Temporary
+# ============================================================================
+*.log
+logs/
+*.tmp
+*.bak
+*.cache
+tmp/
+temp/

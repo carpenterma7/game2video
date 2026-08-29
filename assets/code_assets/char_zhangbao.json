@@ -1,0 +1,22 @@
+{
+  "id": "char_zhangbao",
+  "name": "张苞 / Zhang Bao",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "蜀汉",
+    "张飞之子",
+    "虎背熊腰",
+    "丈八蛇矛",
+    "家传",
+    "character"
+  ],
+  "description": "张飞之子：虎背熊腰的黑脸小张飞，深蓝战袍黑铁甲，手持家传丈八蛇矛。Zhang Fei's son: broad-backed and burly like a young Zhang Fei, deep-blue robe and black iron armor, wielding his father's Serpent Spear.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_zhangbao.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_zhangbao\n## @name 张苞 / Zhang Bao\n## @category character\n## @tags 三国,蜀汉,张飞之子,虎背熊腰,丈八蛇矛,家传\n## @desc 张飞之子：虎背熊腰的黑脸小张飞，深蓝战袍黑铁甲，手持家传丈八蛇矛。Zhang Fei's son: broad-backed and burly like a young Zhang Fei, deep-blue robe and black iron armor, wielding his father's Serpent Spear.\n## @usage preload(\"res://assets/char_zhangbao.gd\").new()\n\n@export var armed := true  ## 自动佩戴家传丈八蛇矛 / auto-wield the family Serpent Spear\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——虎背熊腰 bulk1.2、环眼虬髯、深蓝袍铁甲\n\t## English: body & face — burly hulk, round glaring eyes, bristly beard, deep-blue robe and iron armor\n\treturn {\n\t\t\"height\": 1.90, \"bulk\": 1.20, \"shoulder_w\": 1.14, \"head_scale\": 1.03,\n\t\t\"skin\": Color(0.78, 0.56, 0.42),\n\t\t\"robe\": Color(0.08, 0.12, 0.22), \"robe2\": Color(0.05, 0.07, 0.13),\n\t\t\"armor\": Color(0.22, 0.21, 0.24), \"metal\": 0.75,\n\t\t\"hair\": Color(0.04, 0.03, 0.03),\n\t\t\"belt_metal\": Color(0.55, 0.42, 0.22),\n\t\t\"beard\": \"bristly\", \"brow\": \"angled\", \"eye\": \"round\",\n\t\t\"headwear\": \"helmet\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——盔顶蓝缨束、吞头肩甲×2（蓝目无牙）、\n\t##      胸前横扣带×2+圆扣、泡钉腰带×5、护腕×2 与腿甲×2；\n\t##      剪影为蓝袍黑甲持家传蛇矛的壮汉。\n\t## English: signature parts — blue plume on the helm, beast-head\n\t##          pauldrons x2 (blue eyes, no fangs), twin horizontal\n\t##          straps with round buckles, studded belt x5, bracers x2\n\t##          and greaves x2; silhouette: a burly blue-robed warrior\n\t##          with the family serpent spear.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar iron: Color = C[\"armor\"]\n\tvar brass: Color = C[\"belt_metal\"]\n\tvar blue := Color(0.20, 0.32, 0.62)\n\tvar sh_x := H * 0.105 * B * float(C[\"shoulder_w\"])\n\t# —— 盔顶蓝缨束 / blue plume bundle on the helm ——\n\t_cap(r[\"head\"], H * 0.062 * 1.03 * 0.08, H * 0.062 * 1.03 * 0.5,\n\t\tVector3(0, H * 0.062 * 1.03 * 1.7, 0), blue, Vector3(6, 0, 0), 0.0, 0.95, 6)\n\t# —— 吞头肩甲 ×2（蓝目无牙）/ beast-head pauldrons x2 ——\n\tfor side: float in [-1.0, 1.0]:\n\t\t_sph(r[\"chest\"], H * 0.045 * B, Vector3(side * sh_x, H * 0.075, 0), iron, Vector3(1.15, 0.85, 1.15), 0.75, 0.45)\n\t\t_sph(r[\"chest\"], H * 0.011, Vector3(side * sh_x, H * 0.088, H * 0.040), blue, Vector3.ONE, 0.4, 0.3)\n\t# —— 胸前横扣带 ×2 + 圆扣 / twin horizontal straps with buckles ——\n\tfor i: int in range(2):\n\t\tvar yy := H * (0.092 - i * 0.052)\n\t\t_box(r[\"chest\"], Vector3(H * 0.11, H * 0.024, H * 0.012),\n\t\t\tVector3(0, yy, H * 0.062), iron, Vector3.ZERO, 0.7, 0.5)\n\t\t_sph(r[\"chest\"], H * 0.013, Vector3(0, yy, H * 0.072), brass, Vector3.ONE, 0.85, 0.3)\n\t# —— 泡钉腰带 ×5 / studded belt x5 ——\n\tfor i: int in range(5):\n\t\tvar a := (i - 2) * 0.34\n\t\t_sph(r[\"hips\"], H * 0.012,\n\t\t\tVector3(sin(a) * H * 0.088 * B, 0, cos(a) * H * 0.088 * B), brass, Vector3.ONE, 0.9, 0.3)\n\t# —— 护腕 ×2 / bracers ——\n\t_cyl(r[\"elbow_l\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.75, 0.45)\n\t_cyl(r[\"elbow_r\"], H * 0.026, H * 0.024, H * 0.055, Vector3(0, -H * 0.125, 0), iron, Vector3.ZERO, 0.75, 0.45)\n\t# —— 腿甲 ×2 / greaves ——\n\tfor s: String in [\"l\", \"r\"]:\n\t\t_box(r[\"knee_\" + s], Vector3(H * 0.055, H * 0.16, H * 0.030),\n\t\t\tVector3(0, -H * 0.08, H * 0.030), iron, Vector3.ZERO, 0.7, 0.5)\n\t# —— 武器：家传丈八蛇矛 / auto-wield the family serpent spear ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_serpent_spear.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

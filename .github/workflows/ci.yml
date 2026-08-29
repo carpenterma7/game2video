@@ -1,0 +1,190 @@
+# ============================================================================
+# game2video - 持续集成主工作流 / Continuous Integration Main Workflow
+# ============================================================================
+# 触发条件 / Triggers:
+#   - push 到 main 分支 / push to main branch
+#   - 所有 Pull Request / all pull requests
+#
+# 任务 / Jobs:
+#   1. python-lint-test : Python 代码检查、类型检查与单元测试 (矩阵运行)
+#   2. frontend-build   : 前端类型检查与构建
+#   3. minimal-install  : 验证 PyPI 安装路径下 CLI 入口可用
+# ============================================================================
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+# 同一分支新提交时取消旧的运行 / Cancel outdated runs when new commits arrive
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# 默认权限最小化 / Least-privilege default permissions
+permissions:
+  contents: read
+
+jobs:
+  # ==========================================================================
+  # Job 1: Python Lint & Test / Python 代码检查与测试
+  # 矩阵: ubuntu-latest / macos-latest × Python 3.11 / 3.12 / 3.13
+  # ==========================================================================
+  python-lint-test:
+    name: Python Lint & Test (${{ matrix.os }} / py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
+    steps:
+      # 1. 检出代码 / Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 安装 Python / Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # 3. 缓存 pip 下载，加速后续安装 / Cache pip downloads
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ matrix.python-version }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-${{ matrix.python-version }}-
+
+      # 4. 安装项目（含 dev 依赖）/ Install project with dev dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      # 5. Ruff 代码检查 / Ruff lint check
+      - name: Run ruff check
+        run: ruff check .
+
+      # 6. Ruff 格式检查 / Ruff format check
+      - name: Check formatting
+        run: ruff format --check .
+
+      # 7. mypy 严格类型检查 / mypy strict type check
+      #    允许失败：strict 模式较严格，渐进式修复 / Allowed to fail (strict mode)
+      - name: Run mypy type check
+        continue-on-error: true
+        run: mypy core_engine game2video
+
+      # 8. pytest 单元测试 + 覆盖率 / Run unit tests with coverage
+      - name: Run tests
+        run: pytest tests/ --cov=core_engine --cov-report=xml
+
+      # 9. 上传覆盖率到 Codecov / Upload coverage to Codecov
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+          fail_ci_if_error: false
+
+  # ==========================================================================
+  # Job 2: Frontend Build / 前端类型检查与构建
+  # ==========================================================================
+  frontend-build:
+    name: Frontend Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # 1. 检出代码 / Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 安装 Node.js 20 / Set up Node.js 20
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # 3. 安装 npm 依赖（使用 lockfile 保证可复现）/ Install dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # 4. TypeScript 类型检查 / TypeScript type check
+      - name: Type check
+        run: npx tsc --noEmit
+
+      # 5. 构建前端产物 / Build frontend bundle
+      - name: Build
+        run: npm run build
+
+      # 6. 上传构建产物供下游使用 / Upload build artifacts
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist-${{ matrix.os }}
+          path: frontend/dist/
+          retention-days: 7
+
+  # ==========================================================================
+  # Job 3: Minimal Install / 最小安装验证
+  # 验证 `pip install .`（模拟 PyPI 发布后安装）后 CLI 入口可用
+  # ==========================================================================
+  minimal-install:
+    name: Minimal Install (${{ matrix.os }} / py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+
+    steps:
+      # 1. 检出代码 / Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. 安装 Python / Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # 3. 从本仓库安装（模拟用户 pip install game2video）/ Install from source
+      - name: Install from repository
+        run: |
+          python -m pip install --upgrade pip
+          pip install .
+
+      # 4. 验证 CLI 入口可用 / Verify CLI entry point works
+      - name: Verify CLI entry point
+        run: g2v --help

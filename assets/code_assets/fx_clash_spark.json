@@ -1,0 +1,23 @@
+{
+  "id": "fx_clash_spark",
+  "name": "兵器碰撞火花 / Weapon Clash Sparks",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "battle",
+    "spark",
+    "clash",
+    "特效",
+    "打斗",
+    "碰撞",
+    "火花"
+  ],
+  "description": "兵器碰撞特效：白金色密集火花迸射 + 中心白闪 + 竖直小冲击环 + 金色铁屑缓落；new()+add_child 即播放，约1.1秒自动销毁。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_clash_spark.gd\").new(); fx.position = clash_point; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_clash_spark\n## @name 兵器碰撞火花 / Weapon Clash Sparks\n## @category fx\n## @tags fx,battle,spark,clash,特效,打斗,碰撞,火花\n## @desc 兵器碰撞特效：白金色密集火花迸射 + 中心白闪 + 竖直小冲击环 + 金色铁屑缓落；new()+add_child 即播放，约1.1秒自动销毁。\n## @usage var fx := preload(\"res://assets/fx_clash_spark.gd\").new(); fx.position = clash_point; add_child(fx)\n\n@export var spark_col := Color(1.0, 0.97, 0.86)  ## 火花主色 / main spark color\n@export var gold_col := Color(1.0, 0.76, 0.32)   ## 金屑色 / gold-fleck color\n@export var power := 1.0                          ## 碰撞强度（缩放粒子量与半径）/ clash power scale\n\nfunc _ready() -> void:\n\tlife = 1.15\n\t# 中文：主火花群——密集、速度快、受重力下坠 / dense fast main spark burst with gravity\n\t_sparks(self, Vector3.ZERO, int(40 * power), spark_col, 9.0 * power, Vector3(0, -11, 0), 0.55, 0.045)\n\t# 中文：高速细碎白火花（第二层爆发）/ second layer of tiny high-speed white sparks\n\t_sparks(self, Vector3.ZERO, int(14 * power), Color(1.0, 1.0, 0.95), 14.0 * power, Vector3(0, -14, 0), 0.38, 0.028)\n\t# 中文：中心白闪 / core white flash\n\t_flash(self, Vector3.ZERO, 0.5 * power, Color(1.0, 1.0, 0.96), 0.22)\n\t# 中文：竖直小冲击环（正对镜头平面）/ small vertical shock ring facing camera\n\t_ring(self, Vector3.ZERO, 1.3 * power, Color(1.0, 0.94, 0.78), 0.42, Vector3(0, 0, 1), 0.09)\n\t# 中文：金屑缓落——低速+长寿命 / slow-falling golden flecks, low speed & long life\n\t_sparks(self, Vector3(0, 0.12, 0), int(12 * power), gold_col, 1.7, Vector3(0, -3.2, 0), 1.0, 0.05)\n",
+  "source": "builtin"
+}

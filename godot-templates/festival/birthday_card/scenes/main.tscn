@@ -1,0 +1,167 @@
+; ============================================================================
+; main.tscn — 生日贺卡主场景 / Birthday Card main scene
+; 预置节点：摄像机 / 主光 / 蛋糕(圆柱+蜡烛锥) / 气球 / 礼物 / 祝福文字 / 烟花 / 动画播放器
+; Preset nodes: camera / key light / cake (cylinder + candle cones) / balloons / gifts / blessing text / fireworks / animation player
+; ============================================================================
+
+[gd_scene load_steps=11 format=3 uid="uid://birthday_card_main_scene"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+; --- 蛋糕材质与网格 / Cake material & mesh ---
+[sub_resource type="StandardMaterial3D" id="mat_cake"]
+albedo_color = Color(1.0, 0.9, 0.85, 1.0)
+
+[sub_resource type="CylinderMesh" id="mesh_cake"]
+material = SubResource("mat_cake")
+top_radius = 1.2
+bottom_radius = 1.2
+height = 0.6
+
+; --- 蜡烛火焰材质与锥形网格 / Candle flame material & cone mesh ---
+[sub_resource type="StandardMaterial3D" id="mat_flame"]
+emission_enabled = true
+emission = Color(1.0, 0.8, 0.2, 1.0)
+emission_energy_multiplier = 2.0
+albedo_color = Color(1.0, 0.85, 0.3, 1.0)
+
+[sub_resource type="ConeMesh" id="mesh_candle"]
+material = SubResource("mat_flame")
+top_radius = 0.0
+bottom_radius = 0.05
+height = 0.2
+
+; --- 气球材质与球形网格 / Balloon material & sphere mesh ---
+[sub_resource type="StandardMaterial3D" id="mat_balloon"]
+albedo_color = Color(1.0, 0.3, 0.4, 1.0)
+
+[sub_resource type="SphereMesh" id="mesh_balloon"]
+material = SubResource("mat_balloon")
+radius = 0.3
+height = 0.6
+
+; --- 礼物材质与方块网格 / Gift material & box mesh ---
+[sub_resource type="StandardMaterial3D" id="mat_gift"]
+albedo_color = Color(0.2, 0.6, 0.9, 1.0)
+
+[sub_resource type="BoxMesh" id="mesh_gift"]
+material = SubResource("mat_gift")
+size = Vector3(0.6, 0.6, 0.6)
+
+; --- 根节点 Node3D / Root Node3D ---
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+; --- 主光（方向光）/ Key light (directional) ---
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 3, 8, 2)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+; --- 主摄像机 / Main camera ---
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 5)
+fov = 55.0
+near = 0.05
+far = 100.0
+current = true
+
+; --- 蛋糕容器 / Cake container ---
+[node name="Cake" type="Node" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+; --- 蛋糕主体（圆柱）/ Cake body (cylinder) ---
+[node name="CakeBody" type="MeshInstance3D" parent="Cake"]
+mesh = SubResource("mesh_cake")
+
+; --- 蜡烛容器 / Candles container ---
+[node name="Candles" type="Node" parent="Cake"]
+
+; --- 蜡烛1（锥形火焰 + 点光源）/ Candle 1 (cone flame + point light) ---
+[node name="Candle1" type="MeshInstance3D" parent="Cake/Candles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.4, 0)
+mesh = SubResource("mesh_candle")
+
+[node name="FlameLight1" type="OmniLight3D" parent="Cake/Candles/Candle1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+light_color = Color(1, 0.8, 0.3, 1)
+light_energy = 1.5
+omni_range = 2.0
+
+; --- 蜡烛2 / Candle 2 ---
+[node name="Candle2" type="MeshInstance3D" parent="Cake/Candles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("mesh_candle")
+
+[node name="FlameLight2" type="OmniLight3D" parent="Cake/Candles/Candle2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+light_color = Color(1, 0.8, 0.3, 1)
+light_energy = 1.5
+omni_range = 2.0
+
+; --- 蜡烛3 / Candle 3 ---
+[node name="Candle3" type="MeshInstance3D" parent="Cake/Candles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.4, 0)
+mesh = SubResource("mesh_candle")
+
+[node name="FlameLight3" type="OmniLight3D" parent="Cake/Candles/Candle3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+light_color = Color(1, 0.8, 0.3, 1)
+light_energy = 1.5
+omni_range = 2.0
+
+; --- 气球容器 / Balloons container ---
+[node name="Balloons" type="Node" parent="."]
+
+[node name="Balloon1" type="MeshInstance3D" parent="Balloons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.5, 0)
+mesh = SubResource("mesh_balloon")
+
+[node name="Balloon2" type="MeshInstance3D" parent="Balloons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 2.5, 0)
+mesh = SubResource("mesh_balloon")
+
+[node name="Balloon3" type="MeshInstance3D" parent="Balloons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, -1)
+mesh = SubResource("mesh_balloon")
+
+; --- 礼物容器 / Gifts container ---
+[node name="Gifts" type="Node" parent="."]
+
+[node name="Gift1" type="MeshInstance3D" parent="Gifts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.3, 1.2)
+mesh = SubResource("mesh_gift")
+
+[node name="Gift2" type="MeshInstance3D" parent="Gifts"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.3, 1.2)
+mesh = SubResource("mesh_gift")
+
+; --- 祝福文字 Label3D / Blessing text Label3D ---
+[node name="BlessingLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+modulate = Color(1, 1, 1, 0)
+text = "Happy Birthday!"
+font_size = 64
+outline_size = 12
+outline_modulate = Color(0, 0, 0, 1)
+pixel_size = 0.01
+billboard = 1
+no_depth_test = true
+
+; --- 烟花粒子 / Fireworks particles ---
+[node name="Fireworks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+emitting = false
+amount = 80
+lifetime = 1.5
+one_shot = true
+direction = Vector3(0, 1, 0)
+spread = 35.0
+gravity = Vector3(0, -2, 0)
+initial_velocity = 4.0
+scale_amount = 0.08
+color = Color(1, 0.4, 0.2, 1)
+
+; --- 动画播放器（摄像机/关键帧时间线）/ Animation player (camera/keyframe timeline) ---
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

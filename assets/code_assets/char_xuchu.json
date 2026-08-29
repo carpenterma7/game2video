@@ -1,0 +1,23 @@
+{
+  "id": "char_xuchu",
+  "name": "许褚 / Xu Chu",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "曹魏",
+    "虎痴",
+    "虎卫军",
+    "赤膊",
+    "束胸皮甲",
+    "开山大斧",
+    "character"
+  ],
+  "description": "曹魏虎痴：虎背熊腰、赤膊束胸皮甲、虬髯环眼，马前无三合之敌。The \"Tiger Fool\" of Wei: massive bare torso bound with leather straps, bristly beard and glaring round eyes, swinging a great battle axe.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_xuchu.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_xuchu\n## @name 许褚 / Xu Chu\n## @category character\n## @tags 三国,曹魏,虎痴,虎卫军,赤膊,束胸皮甲,开山大斧\n## @desc 曹魏虎痴：虎背熊腰、赤膊束胸皮甲、虬髯环眼，马前无三合之敌。The \"Tiger Fool\" of Wei: massive bare torso bound with leather straps, bristly beard and glaring round eyes, swinging a great battle axe.\n## @usage preload(\"res://assets/char_xuchu.gd\").new()\n\n@export var armed := true  ## 自动佩戴开山大斧 / auto-wield the battle axe\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——虎背熊腰、深肤赤膊、虬髯环眼、发髻\n\t## English: body & face — hulking build, bare dark torso, bristly beard\n\treturn {\n\t\t\"height\": 1.94, \"bulk\": 1.35, \"shoulder_w\": 1.18, \"head_scale\": 1.02,\n\t\t\"skin\": Color(0.72, 0.50, 0.36),\n\t\t\"robe\": Color(0.38, 0.26, 0.15), \"robe2\": Color(0.22, 0.15, 0.09),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.07, 0.05, 0.04),\n\t\t\"belt_metal\": Color(0.60, 0.48, 0.20),\n\t\t\"beard\": \"bristly\", \"brow\": \"thick\", \"eye\": \"round\",\n\t\t\"headwear\": \"bun\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——裸胸覆体×2 与裸臂×2（赤膊感）、束胸皮甲宽带、\n\t##      护心铜镜、斜挎肩带、上臂皮环×2、虎纹腰裙斑纹×4；\n\t##      剪影为熊腰虎背、皮甲赤膊的巨汉。\n\t## English: signature parts — bare-chest skin overlays x2 and bare\n\t##          arms x2, wide leather chest band, bronze heart mirror,\n\t##          cross-body strap, leather arm rings x2, tiger-stripe\n\t##          skirt marks x4; silhouette: the bare-chested giant in\n\t##          leather straps.\n\tvar H := float(C[\"height\"])\n\tvar B := float(C[\"bulk\"])\n\tvar leather: Color = C[\"robe\"]\n\tvar leather2: Color = C[\"robe2\"]\n\tvar bronze := Color(0.68, 0.52, 0.22)\n\t# —— 赤膊：胸腹覆肤 ×2 / bare-chested skin overlays ——\n\t_cap(r[\"spine\"], H * 0.077 * B, H * 0.155, Vector3(0, H * 0.045, 0), C[\"skin\"])\n\t_cap(r[\"chest\"], H * 0.072 * B, H * 0.145, Vector3(0, H * 0.035, 0), C[\"skin\"])\n\t# —— 裸臂覆肤 ×2 / bare arm overlays ——\n\t_cap(r[\"arm_l\"], H * 0.028 * B, H * 0.175, Vector3(0, -H * 0.085, 0), C[\"skin\"])\n\t_cap(r[\"arm_r\"], H * 0.028 * B, H * 0.175, Vector3(0, -H * 0.085, 0), C[\"skin\"])\n\t# —— 束胸皮甲宽带 / wide leather chest band ——\n\t_cyl(r[\"chest\"], H * 0.076 * B, H * 0.078 * B, H * 0.055, Vector3(0, H * 0.018, 0), leather, Vector3.ZERO, 0.0, 0.9, 14)\n\t# —— 护心铜镜 / bronze heart mirror ——\n\t_cyl(r[\"chest\"], H * 0.032, H * 0.032, H * 0.014, Vector3(0, H * 0.055, H * 0.076), bronze, Vector3(90, 0, 0), 0.85, 0.3, 12)\n\t# —— 斜挎肩带 / cross-body leather strap ——\n\t_box(r[\"chest\"], Vector3(H * 0.030, H * 0.30, H * 0.012), Vector3(0, H * 0.015, H * 0.060), leather2, Vector3(0, 0, -32))\n\t# —— 上臂皮环 ×2 / leather arm rings ——\n\t_torus(r[\"arm_l\"], H * 0.030 * B, H * 0.010, Vector3(0, -H * 0.045, 0), leather2)\n\t_torus(r[\"arm_r\"], H * 0.030 * B, H * 0.010, Vector3(0, -H * 0.045, 0), leather2)\n\t# —— 虎纹腰裙斑纹 ×4 / tiger-stripe skirt marks ——\n\tfor i in range(4):\n\t\tvar px: float = (i - 1.5) * H * 0.042\n\t\tvar dz: float = abs(px) * 0.28\n\t\t_box(r[\"hips\"], Vector3(H * 0.018, H * 0.16, H * 0.010), Vector3(px, -H * 0.13, H * 0.082 - dz), Color(0.16, 0.10, 0.06), Vector3(0, 0, px * 6.0))\n\t# —— 武器：开山大斧 / auto-wield the battle axe ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_battle_axe.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

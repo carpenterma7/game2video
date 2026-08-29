@@ -1,0 +1,23 @@
+{
+  "id": "char_wangyun",
+  "name": "王允 / Wang Yun",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "东汉",
+    "司徒",
+    "连环计",
+    "白发白须",
+    "朝服",
+    "诏书",
+    "character"
+  ],
+  "description": "汉末老司徒：白发白须、深青朝服玉绶，手捧诏书一卷定连环。The old minister who devised the chained stratagem: white hair and beard, dark cyan court robes with jade ribbon, the imperial edict scroll in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_wangyun.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_wangyun\n## @name 王允 / Wang Yun\n## @category character\n## @tags 三国,东汉,司徒,连环计,白发白须,朝服,诏书\n## @desc 汉末老司徒：白发白须、深青朝服玉绶，手捧诏书一卷定连环。The old minister who devised the chained stratagem: white hair and beard, dark cyan court robes with jade ribbon, the imperial edict scroll in hand.\n## @usage preload(\"res://assets/char_wangyun.gd\").new()\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——老者体态、白发白须、深青朝服\n\t## English: body & face — elder build, white hair, cyan court robe\n\treturn {\n\t\t\"height\": 1.78, \"bulk\": 1.02, \"shoulder_w\": 1.0, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.88, 0.74, 0.60),\n\t\t\"robe\": Color(0.14, 0.20, 0.28), \"robe2\": Color(0.08, 0.11, 0.16),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.80, 0.77, 0.72),\n\t\t\"belt_metal\": Color(0.60, 0.55, 0.35),\n\t\t\"beard\": \"long\", \"brow\": \"round\", \"eye\": \"normal\",\n\t\t\"headwear\": \"crown\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——手持诏书卷轴（卷身+轴头×2+玺印缎带）、\n\t##      朝服绛红佩绶与大流苏、白长须主绺、广袖×2、冠梁金簪、\n\t##      腰间玉佩绦；剪影为捧诏而立的苍白老臣。\n\t## English: signature parts — imperial edict scroll in hand (body,\n\t##          roller caps x2, seal ribbon), crimson ceremonial ribbon\n\t##          with grand tassel, white beard strand, wide sleeves x2,\n\t##          crown beam with gold pin, jade pendant on cord;\n\t##          silhouette: the old minister presenting the scroll.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar cyan: Color = C[\"robe\"]\n\tvar gold := Color(0.68, 0.58, 0.30)\n\tvar paper := Color(0.88, 0.83, 0.72)\n\tvar white := Color(0.86, 0.83, 0.78)\n\t# —— 手持诏书卷轴：卷身+轴头×2+玺印缎带 / edict scroll in hand ——\n\tvar edict := _pivot(r[\"hand_r\"], Vector3(0, -H * 0.006, H * 0.022))\n\tedict.rotation_degrees = Vector3(0, 0, 90)\n\tr[\"edict\"] = edict\n\t_cyl(edict, H * 0.013, H * 0.013, H * 0.085, Vector3.ZERO, paper, Vector3.ZERO, 0.0, 0.85, 10)\n\t_cyl(edict, H * 0.016, H * 0.016, H * 0.008, Vector3(0, H * 0.046, 0), Color(0.35, 0.16, 0.10), Vector3.ZERO, 0.0, 0.6, 10)\n\t_cyl(edict, H * 0.016, H * 0.016, H * 0.008, Vector3(0, -H * 0.046, 0), Color(0.35, 0.16, 0.10), Vector3.ZERO, 0.0, 0.6, 10)\n\t_box(edict, Vector3(H * 0.006, H * 0.020, H * 0.015), Vector3(0, H * 0.010, 0), Color(0.62, 0.14, 0.12), Vector3(0, 30, 0))\n\t# —— 朝服绛红佩绶 + 大流苏 / crimson ceremonial ribbon with tassel ——\n\t_box(r[\"chest\"], Vector3(H * 0.018, H * 0.32, H * 0.008), Vector3(0, H * 0.02, H * 0.056), Color(0.40, 0.12, 0.12), Vector3(0, 0, -28))\n\t_cap(r[\"hips\"], H * 0.008, H * 0.08, Vector3(-H * 0.058, -H * 0.06, H * 0.070), gold, Vector3(12, 0, 0), 0.0, 0.7, 5)\n\t# —— 白长须主绺 / white beard strand ——\n\t_cap(r[\"head\"], hr * 0.32, hr * 1.5, Vector3(0, hr * 0.12, hr * 0.58), white, Vector3(154, 0, 0), 0.0, 0.95, 8)\n\t# —— 广袖 ×2 / wide sleeves ——\n\t_cyl(r[\"elbow_l\"], H * 0.032, H * 0.046, H * 0.12, Vector3(0, -H * 0.11, 0), cyan, Vector3.ZERO, 0.0, 0.92, 12)\n\t_cyl(r[\"elbow_r\"], H * 0.032, H * 0.046, H * 0.12, Vector3(0, -H * 0.11, 0), cyan, Vector3.ZERO, 0.0, 0.92, 12)\n\t# —— 冠梁金簪 / crown beam with gold pin ——\n\t_cyl(r[\"head\"], hr * 0.015, hr * 0.015, hr * 1.2, Vector3(0, hr * 1.42, -hr * 0.10), gold, Vector3(0, 0, 90), 0.6, 0.4, 6)\n\t# —— 腰间玉佩绦 / jade pendant on cord ——\n\t_cyl(r[\"hips\"], H * 0.004, H * 0.004, H * 0.055, Vector3(-H * 0.05, -H * 0.015, H * 0.075), Color(0.45, 0.58, 0.52), Vector3(0, 0, 16), 0.0, 0.5, 5)\n\t_sph(r[\"hips\"], H * 0.014, Vector3(-H * 0.06, -H * 0.05, H * 0.082), Color(0.48, 0.64, 0.56), Vector3.ONE, 0.1, 0.35)\n",
+  "source": "builtin"
+}

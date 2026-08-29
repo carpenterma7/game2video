@@ -1,0 +1,88 @@
+# ============================================================================
+# game2video - 代码审查工作流 / Code Review Workflow
+# ============================================================================
+# 触发条件 / Trigger:
+#   - pull_request (opened / synchronize / reopened / ready_for_review)
+#
+# 任务 / Jobs:
+#   1. semantic-pr : 检查 PR 标题是否符合 Conventional Commits 规范
+#   2. ai-review   : AI 自动审查 PR（使用 coderabbitai）
+# ============================================================================
+name: Code Review
+
+on:
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - ready_for_review
+
+# 默认权限最小化 / Least-privilege default permissions
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  # ==========================================================================
+  # Job 1: Semantic PR Title / PR 标题规范检查
+  # 要求符合 Conventional Commits（feat:, fix:, docs:, chore:, ...）
+  # ==========================================================================
+  semantic-pr:
+    name: Semantic PR Title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check PR title follows Conventional Commits
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # 解释文档 / Explain conventional commits
+          # 允许的类型 / Allowed types
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          # 允许在 scope 中出现的词 / Allowed scopes (optional, leave open)
+          requireScope: false
+
+  # ==========================================================================
+  # Job 2: AI Code Review / AI 自动代码审查
+  # 使用 coderabbitai/ai-pr-reviewer 进行自动 review
+  # 注意：需要配置 OPENAI_API_KEY 等密钥；缺少密钥时跳过，不阻塞 PR
+  # Note: Requires secrets; skipped if not configured, never blocks PR
+  # ==========================================================================
+  ai-review:
+    name: AI Code Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # 草稿 PR 跳过 / Skip draft PRs
+    if: github.event.pull_request.draft == false
+    # 缺少密钥时允许失败，不阻塞 PR / Non-blocking
+    continue-on-error: true
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: AI PR Review
+        uses: coderabbitai/ai-pr-reviewer@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        with:
+          debug: false
+          review_simple_changes: false
+          review_comment_lgtm: false

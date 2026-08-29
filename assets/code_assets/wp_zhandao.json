@@ -1,0 +1,22 @@
+{
+  "id": "wp_zhandao",
+  "name": "大环刀 / Nine-Ring Broad Blade",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "刀",
+    "大环刀",
+    "九环",
+    "铜环",
+    "nine-ring dao",
+    "weapon"
+  ],
+  "description": "大环刀：宽背厚脊单刃锥收锋，刀背扣九枚铜环微晃作响，缠绳柄环首。/ Nine-ring broad dao: thick-backed single-edge tapered blade with nine swaying brass rings on the spine, wrapped grip and ring pommel.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_zhandao.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_zhandao\n## @name 大环刀 / Nine-Ring Broad Blade\n## @category weapon\n## @tags 三国,刀,大环刀,九环,铜环,nine-ring dao\n## @desc 大环刀：宽背厚脊单刃锥收锋，刀背扣九枚铜环微晃作响，缠绳柄环首。/ Nine-ring broad dao: thick-backed single-edge tapered blade with nine swaying brass rings on the spine, wrapped grip and ring pommel.\n## @usage preload(\"res://assets/wp_zhandao.gd\").new()\n\nvar _rings: Array[Node3D] = []     ## 铜环摆动组 / swaying ring group\nvar _ring_phase: Array[float] = []\nvar _t := 0.0\n\nfunc _ready() -> void:\n\tvar steel := Color(0.72, 0.74, 0.78)   ## 刃钢 / blade steel\n\tvar brass := Color(0.75, 0.56, 0.2)    ## 铜环 / brass rings\n\t# ===== 宽刃（四面锥收锋）+ 厚脊 / broad tapered blade with thick spine\n\t_taper_blade(self, 0.78, 0.17, 0.02, 0.02, steel, Vector3(0, 0.62, 0))\n\t_box(self, Vector3(0.032, 0.74, 0.03), Vector3(-0.07, 0.58, 0), steel * 0.85)\n\t# 刀口亮边 / bright cutting edge strip\n\t_box(self, Vector3(0.014, 0.62, 0.013), Vector3(0.082, 0.55, 0), Color(0.87, 0.89, 0.92))\n\t# 刀尖上翘角 / upturned tip cap\n\t_box(self, Vector3(0.05, 0.16, 0.016), Vector3(0.05, 1.0, 0), steel, Vector3(0, 0, -20))\n\t# ===== 刀背九枚铜环（环孔套住刀脊，_process 微晃）/ nine brass rings around the spine\n\tfor i in range(9):\n\t\tvar ry := 0.3 + i * 0.075\n\t\tvar rg := _torus(self, 0.03, 0.008, Vector3(-0.072, ry, 0), brass, Vector3.ZERO, 0.9, 0.3)\n\t\t_rings.append(rg)\n\t\t_ring_phase.append(i * 0.9)\n\t# ===== 护手与柄 / guard and grip\n\t_cyl(self, 0.055, 0.07, 0.035, Vector3(0, 0.2, 0), brass, Vector3.ZERO, 0.9, 0.3, 12)\n\t_torus(self, 0.05, 0.012, Vector3(0, 0.21, 0), brass, Vector3.ZERO, 0.9, 0.3)\n\t_grip(self, 0.03, 0.28, Vector3(0, -0.02, 0))\n\t# 环首 / ring pommel\n\t_torus(self, 0.034, 0.01, Vector3(0, -0.22, 0), brass, Vector3(90, 0, 0), 0.9, 0.3)\n\t_sph(self, 0.024, Vector3(0, -0.17, 0), brass, Vector3.ONE, 0.9, 0.3)\n\nfunc _process(d: float) -> void:\n\t## 中文：铜环微晃（绕刀脊轻摆作响）/ rings jingle slightly around the spine\n\t## English: rings jingle slightly around the spine\n\t_t += d\n\tfor i in range(_rings.size()):\n\t\tvar rg: Node3D = _rings[i]\n\t\trg.rotation_degrees.x = sin(_t * 6.0 + _ring_phase[i]) * 5.0\n\t\trg.rotation_degrees.z = cos(_t * 4.5 + _ring_phase[i] * 1.3) * 4.0\n",
+  "source": "builtin"
+}

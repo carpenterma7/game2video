@@ -1,0 +1,43 @@
+{
+  "title": "创作新内容",
+  "subtitle": "用自然语言描述你想要的互动内容，AI 自动生成视频与游戏",
+  "placeholder": "生成太阳系行星运行科普视频，要能点击探索每颗行星",
+  "template": "选择模板",
+  "templateOptional": "自动选择",
+  "outputMode": {
+    "label": "输出模式",
+    "video": "视频",
+    "game": "可玩游戏"
+  },
+  "advanced": {
+    "label": "高级选项",
+    "resolution": "分辨率",
+    "fps": "帧率",
+    "duration": "时长（秒）"
+  },
+  "generating": "生成中",
+  "complete": "生成完成",
+  "preview": "视频预览",
+  "playGame": "试玩游戏",
+  "cost": "成本",
+  "tokens": "Token",
+  "thinking": "AI 思考过程",
+  "estimatedCost": "预估成本",
+  "promptRequired": "请输入需求描述",
+  "startGenerate": "开始生成",
+  "generatingTip": "正在生成中，请耐心等待...",
+  "noOutput": "暂无输出",
+  "videoReady": "视频已就绪",
+  "gameReady": "游戏已就绪",
+  "renderFailed": "生成失败",
+  "retryGenerate": "重新生成",
+  "newCreation": "新建创作",
+  "attempts": "修复轮次",
+  "elapsed": "耗时",
+  "configWarning": {
+    "both": "尚未配置 LLM API Key 和 Godot 路径，生成功能暂不可用。请前往设置完成配置。",
+    "apiKey": "尚未配置 LLM API Key，生成功能暂不可用。请前往设置完成配置。",
+    "godot": "尚未配置 Godot 路径，游戏导出将不可用。请前往设置完成配置。",
+    "goSettings": "去设置"
+  }
+}

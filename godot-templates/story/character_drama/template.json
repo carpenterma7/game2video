@@ -1,0 +1,33 @@
+{
+  "id": "story/character_drama",
+  "name": "角色剧情 / Character Drama",
+  "category": "story",
+  "description": "角色对话与动作推动剧情，支持分支选择 / Character dialogue drives plot with branch choices",
+  "default_duration": 90,
+  "fill_points": [
+    {
+      "name": "characters",
+      "type": "list",
+      "description": "角色设定（外观/性格）/ Character settings"
+    },
+    {
+      "name": "script",
+      "type": "list",
+      "description": "剧本（场景+对话+动作+机位）/ Script with scenes/dialogue/actions"
+    },
+    {
+      "name": "branches",
+      "type": "list",
+      "description": "分支选项（2-3个决策点）/ Branch choices"
+    },
+    {
+      "name": "scene_desc",
+      "type": "text",
+      "description": "场景描述（环境/天气/时间）/ Scene description"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

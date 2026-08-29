@@ -1,0 +1,59 @@
+# ============================================================================
+# game2video - Dependabot 依赖更新配置 / Dependabot Configuration
+# ============================================================================
+# 自动监控以下生态系统的依赖并创建更新 PR：
+# Automatically monitor dependencies and open update PRs for:
+#   1. pip            - Python 依赖（pyproject.toml）
+#   2. npm            - 前端依赖（frontend/package.json）
+#   3. github-actions - GitHub Actions 工作流中使用到的 actions
+# ============================================================================
+version: 2
+
+updates:
+  # --- Python 依赖 / Python dependencies -------------------------------
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "python"
+    commit-message:
+      prefix: "build(deps)"
+      include: "scope"
+
+  # --- 前端 npm 依赖 / Frontend npm dependencies -----------------------
+  - package-ecosystem: npm
+    directory: "/frontend"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "frontend"
+    commit-message:
+      prefix: "build(deps)"
+      include: "scope"
+
+  # --- GitHub Actions 版本 / GitHub Actions versions -------------------
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "ci(deps)"
+      include: "scope"

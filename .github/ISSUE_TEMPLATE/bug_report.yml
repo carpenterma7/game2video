@@ -1,0 +1,143 @@
+name: 🐛 Bug 报告 / Bug Report
+description: 报告 game2video 的 bug / Report a bug in game2video
+title: "[BUG] <简短描述 / brief description>"
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你抽出时间报告 bug！请尽量完整填写以下信息，便于我们快速定位。
+        Thank you for taking the time to report a bug! Please fill out the form as completely as possible.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 前置检查 / Pre-checks
+      description: 请确认以下各项 / Please confirm the following
+      options:
+        - label: 我已搜索现有 Issues，确认无重复 / I have searched existing Issues, no duplicate
+          required: true
+        - label: 我已阅读 [TROUBLESHOOTING.md](../TROUBLESHOOTING.md) 未找到解决方案 / Read TROUBLESHOOTING.md, no solution found
+          required: true
+        - label: 我已运行 `g2v doctor` 收集诊断信息 / I have run `g2v doctor` for diagnostics
+          required: false
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 严重程度 / Severity
+      options:
+        - 🟡 轻微（有 workaround）/ Minor (has workaround)
+        - 🟠 一般（影响使用）/ Normal (affects usage)
+        - 🔴 严重（无法使用）/ Critical (cannot use)
+        - 🔥 致命（数据丢失/崩溃）/ Blocker (data loss/crash)
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么 / What happened?
+      description: 清晰描述 bug 现象 / Clearly describe what happened
+      placeholder: |
+        我在执行 `g2v generate "xxx"` 时，预期得到 xxx，实际得到 xxx。
+        I expected X when running `g2v generate "xxx"`, but got Y instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤 / Reproduction Steps
+      description: 最小复现用例 / Minimal reproduction case
+      placeholder: |
+        1. 运行 / Run: `g2v config init`
+        2. 提交 / Submit: `g2v generate "..."`
+        3. 看到 / See error: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为 / Expected Behavior
+      description: 你期望发生什么 / What you expected to happen
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为 / Actual Behavior
+      description: 实际发生了什么（含错误日志）/ What actually happened (include error logs)
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: g2v-version
+    attributes:
+      label: game2video 版本 / game2video Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统 / Operating System
+      placeholder: "macOS 14.5 / Windows 11 / Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python 版本 / Python Version
+      placeholder: "3.12.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: llm-provider
+    attributes:
+      label: LLM Provider
+      options:
+        - GLM (智谱)
+        - DeepSeek
+        - Qwen (通义千问)
+        - Claude (Anthropic)
+        - OpenAI GPT
+        - Gemini
+        - Ollama (本地)
+        - 其他 / Other
+        - 未使用 / N/A
+    validations:
+      required: false
+
+  - type: textarea
+    id: doctor-output
+    attributes:
+      label: g2v doctor 输出 / g2v doctor Output
+      description: 运行 `g2v doctor` 的完整输出（帮助诊断环境问题）/ Full output of `g2v doctor`
+      render: shell
+      placeholder: |
+        $ g2v doctor
+        game2video 0.1.0
+        Python: 3.12.4
+        Godot: 4.4.1.stable
+        FFmpeg: 6.1.1
+        ...
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志 / Relevant Logs
+      description: 后端日志、SSE 进度日志、Godot 错误输出等 / Backend logs, SSE progress logs, Godot error output, etc.
+      render: shell
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 附加上下文 / Additional Context
+      description: 截图、配置文件、项目文件等 / Screenshots, config files, project files, etc.

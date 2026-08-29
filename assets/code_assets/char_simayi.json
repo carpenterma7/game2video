@@ -1,0 +1,23 @@
+{
+  "id": "char_simayi",
+  "name": "司马懿 / Sima Yi",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "曹魏",
+    "权谋家",
+    "鹰视狼顾",
+    "冢虎",
+    "深紫袍",
+    "长剑",
+    "character"
+  ],
+  "description": "曹魏权谋冢虎：鹰视狼顾、细目高颧、深紫黑袍广袖大氅，执长剑藏锋于鞘。The scheming \"Tiger of Covetous Glances\": narrow hawk eyes, high cheekbones, deep purple-black robe with wide sleeves and cloak, a straight sword in hand.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_simayi.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_simayi\n## @name 司马懿 / Sima Yi\n## @category character\n## @tags 三国,曹魏,权谋家,鹰视狼顾,冢虎,深紫袍,长剑\n## @desc 曹魏权谋冢虎：鹰视狼顾、细目高颧、深紫黑袍广袖大氅，执长剑藏锋于鞘。The scheming \"Tiger of Covetous Glances\": narrow hawk eyes, high cheekbones, deep purple-black robe with wide sleeves and cloak, a straight sword in hand.\n## @usage preload(\"res://assets/char_simayi.gd\").new()\n\n@export var armed := true  ## 自动佩戴长剑 / auto-wield the straight sword\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——细目鹰视、高颧、深紫黑袍大氅\n\t## English: body & face — narrow hawk eyes, high cheekbones, purple robe\n\treturn {\n\t\t\"height\": 1.82, \"bulk\": 0.96, \"shoulder_w\": 1.0, \"head_scale\": 1.0,\n\t\t\"skin\": Color(0.85, 0.70, 0.55),\n\t\t\"robe\": Color(0.17, 0.10, 0.27), \"robe2\": Color(0.09, 0.05, 0.16),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.07, 0.06, 0.05),\n\t\t\"belt_metal\": Color(0.70, 0.66, 0.50),\n\t\t\"beard\": \"goatee\", \"brow\": \"angled\", \"eye\": \"narrow\",\n\t\t\"headwear\": \"crown\", \"cape\": true,\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——高颧衬片×2、深紫立领、大氅玉扣与中缝缘边、\n\t##      斜襟×2、腰间玉钩绦带流苏、广袖×2、冠梁玉簪；\n\t##      剪影为深紫大氅、细目锐光的鹰视权臣。\n\t## English: signature parts — high cheekbone plates x2, standing\n\t##          collar, cloak jade clasps and center trim, crossed lapels\n\t##          x2, jade hook waist ribbon with tassel, wide sleeves x2,\n\t##          crown beam with jade pin; silhouette: the purple-cloaked\n\t##          schemer with piercing narrow eyes.\n\tvar H := float(C[\"height\"])\n\tvar hr := H * 0.062 * float(C[\"head_scale\"])\n\tvar purple: Color = C[\"robe\"]\n\tvar dark: Color = C[\"robe2\"]\n\tvar jade := Color(0.58, 0.64, 0.52)\n\t# —— 高颧衬片 ×2 / high cheekbone plates ——\n\t_box(r[\"head\"], Vector3(hr * 0.36, hr * 0.15, hr * 0.05), Vector3(-hr * 0.58, hr * 0.55, hr * 0.70), C[\"skin\"] * 0.93, Vector3(0, 0, 14))\n\t_box(r[\"head\"], Vector3(hr * 0.36, hr * 0.15, hr * 0.05), Vector3(hr * 0.58, hr * 0.55, hr * 0.70), C[\"skin\"] * 0.93, Vector3(0, 0, -14))\n\t# —— 深紫立领 / standing collar ——\n\t_cyl(r[\"chest\"], H * 0.048, H * 0.054, H * 0.05, Vector3(0, H * 0.108, 0), dark)\n\t# —— 大氅玉扣 ×2 与中缝缘边 / cloak jade clasps and center trim ——\n\t_sph(r[\"chest\"], H * 0.012, Vector3(-H * 0.062, H * 0.075, -H * 0.035), jade, Vector3.ONE, 0.2, 0.4)\n\t_sph(r[\"chest\"], H * 0.012, Vector3(H * 0.062, H * 0.075, -H * 0.035), jade, Vector3.ONE, 0.2, 0.4)\n\t_box(r[\"chest\"], Vector3(H * 0.016, H * 0.30, H * 0.005), Vector3(0, -H * 0.10, -H * 0.062), jade, Vector3.ZERO, 0.4, 0.5)\n\t# —— 斜襟 ×2 / crossed lapels ——\n\t_box(r[\"chest\"], Vector3(H * 0.028, H * 0.24, H * 0.010), Vector3(-H * 0.040, H * 0.005, H * 0.052), purple, Vector3(0, 0, 24))\n\t_box(r[\"chest\"], Vector3(H * 0.028, H * 0.24, H * 0.010), Vector3(H * 0.040, H * 0.005, H * 0.052), purple, Vector3(0, 0, -24))\n\t# —— 腰间玉钩与绦带流苏 / jade hook and ribbon tassel ——\n\t_sph(r[\"hips\"], H * 0.015, Vector3(0, 0, H * 0.090), jade, Vector3.ONE, 0.2, 0.35)\n\t_cap(r[\"hips\"], H * 0.007, H * 0.08, Vector3(-H * 0.014, -H * 0.05, H * 0.086), jade, Vector3(8, 0, 0), 0.0, 0.7, 5)\n\t# —— 广袖 ×2 / wide sleeves ——\n\t_cyl(r[\"elbow_l\"], H * 0.033, H * 0.040, H * 0.11, Vector3(0, -H * 0.105, 0), dark)\n\t_cyl(r[\"elbow_r\"], H * 0.033, H * 0.040, H * 0.11, Vector3(0, -H * 0.105, 0), dark)\n\t# —— 冠梁玉簪 / crown beam with jade pin ——\n\t_cyl(r[\"head\"], hr * 0.016, hr * 0.016, hr * 1.3, Vector3(0, hr * 1.42, -hr * 0.10), jade, Vector3(0, 0, 90), 0.1, 0.4, 6)\n\t# —— 武器：长剑 / auto-wield the straight sword ——\n\tif armed:\n\t\tvar w := load(\"res://assets/wp_straight_sword.gd\")\n\t\tif w:\n\t\t\tvar wp: Node3D = w.new()\n\t\t\tweapon_anchor.add_child(wp)\n",
+  "source": "builtin"
+}

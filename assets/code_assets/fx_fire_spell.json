@@ -1,0 +1,25 @@
+{
+  "id": "fx_fire_spell",
+  "name": "三昧真火 / True Samadhi Fire",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "fire",
+    "magic",
+    "ring",
+    "smoke",
+    "west",
+    "特效",
+    "真火",
+    "火圈",
+    "法术"
+  ],
+  "description": "三昧真火法阵：一圈跳动的橙红锥形火苗围成火墙，中心烈焰、浓烟翻腾、火星四溅，末期渐熄。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_fire_spell.gd\").new(); fx.radius = 3.0; fx.position = pos; add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id fx_fire_spell\n## @name 三昧真火 / True Samadhi Fire\n## @category fx\n## @tags fx,fire,magic,ring,smoke,west,特效,真火,火圈,法术\n## @desc 三昧真火法阵：一圈跳动的橙红锥形火苗围成火墙，中心烈焰、浓烟翻腾、火星四溅，末期渐熄。\n## @usage var fx := preload(\"res://assets/fx_fire_spell.gd\").new(); fx.radius = 3.0; fx.position = pos; add_child(fx)\n\n@export var radius := 2.6       ## 火圈半径（米），须在 add_child 前设置 / fire-ring radius in meters (set before add_child)\n@export var flame_count := 12   ## 火苗数量 / flame count\n\nvar _flames: Array[Node3D] = []          ## 火苗容器（底部枢轴）/ flame pivots at base\nvar _flame_ph: Array[float] = []         ## 火苗相位 / per-flame phase\nvar _flame_mat: StandardMaterial3D       ## 共享火苗材质 / shared flame material\nvar _center_mat: StandardMaterial3D      ## 中心烈焰材质 / center blaze material\nvar _scorch_mat: StandardMaterial3D      ## 灼烧印记材质 / scorch patch material\nvar _center: Node3D\n\nfunc _ready() -> void:\n\t## 中文：构建真火法阵——环形火墙、中心烈焰、灼印、浓烟与火星。\n\t## English: build the fire array — ring wall of flames, central blaze,\n\t##          scorch mark, heavy smoke and flying sparks.\n\tlife = 3.2\n\t_flame_mat = _glow(Color(1.0, 0.42, 0.1), 2.8)\n\t_flame_mat.albedo_color = Color(1.0, 0.45, 0.12, 0.88)\n\t# 环形火墙 / ring of flame cones\n\tfor i: int in range(flame_count):\n\t\tvar a := (i / float(flame_count)) * TAU\n\t\tvar fh := 1.5 + 0.55 * absf(sin(i * 2.1))\n\t\tvar pivot := Node3D.new()\n\t\tpivot.position = Vector3(cos(a) * radius, 0.0, sin(a) * radius)\n\t\tadd_child(pivot)\n\t\tvar cone := _cyl(pivot, 0.03, 0.3, fh, Vector3(0, fh * 0.5, 0), Color(1.0, 0.45, 0.12))\n\t\tcone.material_override = _flame_mat\n\t\t_flames.append(pivot)\n\t\t_flame_ph.append(i * 1.13)\n\t\t# 焰心白亮点 / bright ember core\n\t\tvar ember := _sph(pivot, 0.09, Vector3(0, 0.35, 0), Color(1.0, 0.85, 0.6))\n\t\tvar em := _glow(Color(1.0, 0.8, 0.45), 3.4)\n\t\tem.albedo_color = Color(1.0, 0.88, 0.6, 0.9)\n\t\tember.material_override = em\n\t# 中心烈焰 / central blaze column\n\t_center = Node3D.new()\n\tadd_child(_center)\n\tvar core_cone := _cyl(_center, 0.05, 0.55, 2.6, Vector3(0, 1.3, 0), Color(1.0, 0.5, 0.15))\n\t_center_mat = _glow(Color(1.0, 0.5, 0.12), 3.0)\n\t_center_mat.albedo_color = Color(1.0, 0.55, 0.18, 0.85)\n\tcore_cone.material_override = _center_mat\n\tvar core_tip := _sph(_center, 0.2, Vector3(0, 2.7, 0), Color(1.0, 0.9, 0.7))\n\tvar ctm := _glow(Color(1.0, 0.9, 0.7), 3.8)\n\tcore_tip.material_override = ctm\n\t# 灼烧印记 / glowing scorch patch\n\tvar scorch := _cyl(self, radius * 0.92, radius * 0.98, 0.1, Vector3(0, 0.05, 0), Color(0.2, 0.05, 0.02))\n\t_scorch_mat = _glow(Color(0.9, 0.25, 0.05), 0.9)\n\t_scorch_mat.albedo_color = Color(0.5, 0.12, 0.04, 0.6)\n\tscorch.material_override = _scorch_mat\n\t# 浓烟翻腾 / heavy smoke rolling up\n\t_smoke(self, Vector3(0, 2.4, 0), 26, Color(0.16, 0.14, 0.13, 0.5), 2.4, 2.6, 0.9)\n\t_smoke(self, Vector3(0, 1.2, 0), 14, Color(0.25, 0.2, 0.18, 0.4), 1.6, 1.8, 0.55)\n\t# 火星四溅 + 缓升余烬 / sparks flying + slow embers rising\n\t_sparks(self, Vector3(0, 0.9, 0), 42, Color(1.0, 0.55, 0.15), 7.5,\n\t\tVector3(0, -7.5, 0), 1.1, 0.055)\n\t_sparks(self, Vector3(0, 1.6, 0), 18, Color(1.0, 0.7, 0.3), 2.8,\n\t\tVector3(0, 1.4, 0), 1.6, 0.04)\n\nfunc _process(d: float) -> void:\n\t## 中文：火苗高低跳动、火光明灭、中心烈焰摇曳、末期渐熄。\n\t## English: flames flicker in height, glow flickers, the center blaze\n\t##          sways, and everything dies down near the end.\n\tsuper._process(d)\n\tfor i: int in range(_flames.size()):\n\t\tvar pivot := _flames[i]\n\t\tvar ph := _flame_ph[i]\n\t\tvar fl := 1.0 + 0.22 * sin(_t * 13.0 + ph) + 0.12 * sin(_t * 29.0 + ph * 2.0)\n\t\tpivot.scale = Vector3(1.0 + 0.07 * sin(_t * 9.0 + ph), fl, 1.0 + 0.07 * cos(_t * 8.0 + ph))\n\t\tpivot.rotation_degrees.y += 26.0 * d\n\t# 中心烈焰摇曳 / central blaze sways\n\t_center.scale = Vector3(1.0 + 0.08 * sin(_t * 11.0), 1.0 + 0.16 * sin(_t * 9.5), 1.0 + 0.08 * cos(_t * 10.0))\n\t_center.rotation_degrees.y += 40.0 * d\n\t# 火光整体明灭 + 末期熄灭 / flicker and die down at the end\n\tvar fade := clampf((life - _t) / 0.55, 0.0, 1.0)\n\t_flame_mat.emission_energy_multiplier = 2.8 * (0.72 + 0.28 * sin(_t * 17.0)) * fade\n\t_flame_mat.albedo_color.a = 0.88 * fade\n\t_center_mat.emission_energy_multiplier = 3.0 * (0.8 + 0.2 * sin(_t * 15.0)) * fade\n\t_center_mat.albedo_color.a = 0.85 * fade\n\t_scorch_mat.emission_energy_multiplier = 0.9 * (0.6 + 0.4 * sin(_t * 2.3)) * fade\n\t_scorch_mat.albedo_color.a = 0.6 * fade\n",
+  "source": "builtin"
+}

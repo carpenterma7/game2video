@@ -1,0 +1,174 @@
+; ============================================================================
+; main.tscn — 励志奋斗主场景 / Inspirational Struggle Main Scene
+; 模板 / Template: story/inspirational_struggle
+; 双输出：视频模式（时间线+色调转变+励志旁白）+ 游戏模式（坚持/放弃选择）
+; Dual output: video (timeline + tone shift + motivational narration) + game (persist/give-up choices)
+; ============================================================================
+; 场景结构 / Scene structure:
+;   Main (Node3D)              — 根节点，挂载 main.gd / Root, main.gd attached
+;   ├── Camera3D               — 主摄像机 / Main camera
+;   ├── DirectionalLight3D     — 方向光（色调变化用）/ Directional light (for tone shifts)
+;   ├── WorldEnvironment       — 世界环境（色调/亮度调节）/ World environment (tone/brightness)
+;   ├── Characters (Node)      — 角色容器（AI 填充主角）/ Character container (AI fills)
+;   ├── Timeline (Node3D)      — 时间线容器（日历/时钟动画）/ Timeline container
+;   ├── AnimationPlayer        — 动画播放器 / Animation player
+;   ├── UI (CanvasLayer)       — UI 覆盖层 / UI overlay
+;   │   ├── DialogueBox (RichTextLabel) — 对话框 / Dialogue box
+;   │   ├── SpeakerLabel (Label)        — 说话者名称 / Speaker name
+;   │   ├── NarrationLabel (Label)      — 旁白文字 / Narration text
+;   │   ├── DateLabel (Label)           — 日期显示（时间线推进）/ Date display
+;   │   └── MotivationalLabel (Label)   — 励志金句（居中大字）/ Motivational quote
+;   ├── ChoiceLayer (CanvasLayer) — 选择按钮层 / Choice button layer
+;   ├── BGM (AudioStreamPlayer)   — 背景音乐 / Background music
+;   ├── Cinematic (Node)          — 视频编排 / Video orchestration
+;   └── Gameplay (Node)           — 交互逻辑 / Interactive logic
+; ============================================================================
+
+[gd_scene load_steps=5 format=3 uid="uid://binspirstrug001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/cinematic.gd" id="2_cine"]
+[ext_resource type="Script" path="res://scripts/gameplay.gd" id="3_game"]
+
+[sub_resource type="Environment" id="env_1"]
+; 环境配置：初始暗调（低谷基调），运行时由脚本动态调亮
+; Environment: initial dark tone (low-point base), brightened at runtime by script
+background_mode = 1
+background_color = Color(0.04, 0.04, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.2, 0.3, 1)
+ambient_light_energy = 0.35
+fog_enabled = true
+fog_light_color = Color(0.06, 0.06, 0.1, 1)
+fog_density = 0.015
+tonemap_mode = 2
+adjustment_enabled = true
+adjustment_brightness = 0.75
+adjustment_contrast = 1.15
+adjustment_saturation = 0.6
+
+[node name="Main" type="Node3D"]
+; 根节点 / Root node
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+; 主摄像机：中景 / Main camera: medium shot
+position = Vector3(0, 2.5, 6)
+rotation = Vector3(-0.349066, 0, 0)
+fov = 45.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+; 方向光：初始暗淡（低谷），运行时逐渐调亮（成功）
+; Directional light: dim initially (low point), brightened at runtime (success)
+position = Vector3(0, 8, 0)
+rotation = Vector3(-0.785398, 0.523599, 0)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+; 世界环境节点（色调/亮度调节）/ World environment node (tone/brightness)
+environment = SubResource("env_1")
+
+[node name="Characters" type="Node" parent="."]
+; 角色容器节点（主角在 _spawn_characters() 中动态添加）
+; Character container (protagonist added dynamically in _spawn_characters())
+
+[node name="Timeline" type="Node3D" parent="."]
+; 时间线容器（日历页/时钟在此动态生成）
+; Timeline container (calendar/clock created dynamically)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+; 动画播放器 / Animation player
+
+[node name="UI" type="CanvasLayer" parent="."]
+; UI 覆盖层 / UI overlay layer
+
+[node name="DialogueBox" type="RichTextLabel" parent="UI"]
+; 对话框（底部锚定，支持 BBCode）/ Dialogue box (bottom anchored, BBCode enabled)
+anchor_left = 0.1
+anchor_top = 0.75
+anchor_right = 0.9
+anchor_bottom = 0.95
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = false
+modulate = Color(1, 1, 1, 0.95)
+
+[node name="SpeakerLabel" type="Label" parent="UI"]
+; 说话者名称标签 / Speaker name label
+anchor_left = 0.1
+anchor_top = 0.7
+anchor_right = 0.3
+anchor_bottom = 0.75
+offset_left = 10.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+modulate = Color(1, 0.9, 0.5, 1)
+
+[node name="NarrationLabel" type="Label" parent="UI"]
+; 旁白文字（顶部居中）/ Narration text (top centered)
+anchor_left = 0.2
+anchor_top = 0.05
+anchor_right = 0.8
+anchor_bottom = 0.12
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.9, 0.9, 0.9, 0)
+
+[node name="DateLabel" type="Label" parent="UI"]
+; 日期显示（右上角，时间线推进指示）/ Date display (top-right, timeline indicator)
+anchor_left = 0.75
+anchor_top = 0.02
+anchor_right = 0.98
+anchor_bottom = 0.08
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+modulate = Color(0.8, 0.85, 1.0, 0.9)
+
+[node name="MotivationalLabel" type="Label" parent="UI"]
+; 励志金句（居中大字，高潮时显示）/ Motivational quote (centered, shown at climax)
+anchor_left = 0.1
+anchor_top = 0.35
+anchor_right = 0.9
+anchor_bottom = 0.55
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 0.95, 0.6, 0)
+
+[node name="ChoiceLayer" type="CanvasLayer" parent="."]
+; 选择按钮层（坚持/放弃选项在此动态添加）/ Choice button layer (persist/give-up options)
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+; 背景音乐播放器 / Background music player
+
+[node name="Cinematic" type="Node" parent="."]
+; 视频模式编排节点 / Video mode orchestration node
+script = ExtResource("2_cine")
+
+[node name="Gameplay" type="Node" parent="."]
+; 游戏模式交互节点 / Game mode interaction node
+script = ExtResource("3_game")

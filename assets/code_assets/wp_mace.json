@@ -1,0 +1,23 @@
+{
+  "id": "wp_mace",
+  "name": "狼牙骨朵 / Wolf-Fang Mace",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "锤",
+    "狼牙棒",
+    "骨朵",
+    "刺球",
+    "兽首柄",
+    "mace",
+    "weapon"
+  ],
+  "description": "狼牙骨朵：铁刺球锤头三环小锥刺阵列，柄底铸兽首衔环，硬木柄缠绳。/ Wolf-fang mace: spike-studded iron ball head in three latitudinal rings, a cast beast-head pommel with a bite ring, wrapped hardwood handle.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_mace.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_mace\n## @name 狼牙骨朵 / Wolf-Fang Mace\n## @category weapon\n## @tags 三国,锤,狼牙棒,骨朵,刺球,兽首柄,mace\n## @desc 狼牙骨朵：铁刺球锤头三环小锥刺阵列，柄底铸兽首衔环，硬木柄缠绳。/ Wolf-fang mace: spike-studded iron ball head in three latitudinal rings, a cast beast-head pommel with a bite ring, wrapped hardwood handle.\n## @usage preload(\"res://assets/wp_mace.gd\").new()\n\nconst HEAD_Y := 0.68  ## 锤头圆心高 / hammer head center height\n\nfunc _ready() -> void:\n\tvar wood := Color(0.4, 0.18, 0.1)      ## 硬木柄 / hardwood handle\n\tvar iron := Color(0.33, 0.32, 0.36)    ## 黑铁 / dark iron\n\tvar bronze := Color(0.68, 0.5, 0.24)   ## 兽首铜 / bronze beast head\n\tvar spike_c := Color(0.6, 0.6, 0.66)   ## 刺尖亮铁 / bright spikes\n\t# ===== 柄（旋转体）/ handle\n\t_lathe(self, [\n\t\t[0.0, 0.0], [0.018, 0.0], [0.021, 0.35], [0.024, 0.72], [0.026, 0.78], [0.0, 0.78],\n\t], wood, Vector3(0, -0.4, 0), Vector3.ZERO, 10, 0.05, 0.7)\n\t_grip(self, 0.03, 0.32, Vector3.ZERO)\n\t# 颈箍 / neck collar below the head\n\t_torus(self, 0.028, 0.009, Vector3(0, 0.42, 0), iron, Vector3.ZERO, 0.8, 0.4)\n\t# ===== 锤头球 / hammer ball head\n\tvar head_c := Vector3(0, HEAD_Y, 0)\n\t_sph(self, 0.115, head_c, iron, Vector3.ONE, 0.75, 0.4)\n\t# ===== 狼牙刺（三环+两极）/ wolf-fang spikes in three rings plus poles\n\tvar spike_rings: Array = [[0.0, 8], [0.62, 7], [-0.62, 7], [1.18, 4], [-1.18, 4]]\n\tfor ri: Array in spike_rings:\n\t\tvar lat: float = ri[0]\n\t\tvar cnt: int = ri[1]\n\t\tfor k in range(cnt):\n\t\t\tvar phi := k / float(cnt) * TAU + lat\n\t\t\tvar dir := Vector3(cos(phi) * cos(lat), sin(lat), sin(phi) * cos(lat)).normalized()\n\t\t\tvar sp := _cyl(self, 0.0, 0.013, 0.065, head_c + dir * 0.108, spike_c, Vector3.ZERO, 0.9, 0.3, 6)\n\t\t\tsp.quaternion = Quaternion(Vector3.UP, dir)\n\t# 上下极刺 / polar spikes\n\t_cyl(self, 0.0, 0.013, 0.07, head_c + Vector3(0, 0.13, 0), spike_c, Vector3.ZERO, 0.9, 0.3, 6)\n\t_cyl(self, 0.0, 0.013, 0.07, head_c + Vector3(0, -0.13, 0), spike_c, Vector3(180, 0, 0), 0.9, 0.3, 6)\n\t# ===== 柄底兽首衔环 / beast-head pommel with bite ring\n\t_sph(self, 0.055, Vector3(0, -0.48, 0), bronze, Vector3.ONE, 0.85, 0.35)\n\t_box(self, Vector3(0.05, 0.035, 0.045), Vector3(0, -0.5, 0.055), bronze, Vector3(-12, 0, 0), 0.85, 0.35)\n\t_sph(self, 0.01, Vector3(0, -0.49, 0.082), Color(0.15, 0.12, 0.1), Vector3.ONE, 0.0, 0.6)\n\t# 双眼 / eyes\n\t_sph(self, 0.011, Vector3(0.026, -0.44, 0.04), Color(0.75, 0.2, 0.1), Vector3.ONE, 0.2, 0.4)\n\t_sph(self, 0.011, Vector3(-0.026, -0.44, 0.04), Color(0.75, 0.2, 0.1), Vector3.ONE, 0.2, 0.4)\n\t# 双耳 / ears\n\t_cyl(self, 0.0, 0.014, 0.045, Vector3(0.036, -0.42, 0), bronze, Vector3(-10, 0, -14), 0.85, 0.35, 6)\n\t_cyl(self, 0.0, 0.014, 0.045, Vector3(-0.036, -0.42, 0), bronze, Vector3(10, 0, 14), 0.85, 0.35, 6)\n\t# 衔环 / bite ring\n\t_torus(self, 0.028, 0.008, Vector3(0, -0.555, 0.02), bronze, Vector3(90, 0, 0), 0.85, 0.35)\n",
+  "source": "builtin"
+}

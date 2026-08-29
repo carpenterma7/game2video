@@ -1,0 +1,46 @@
+{
+  "name": "game2video-frontend",
+  "version": "0.1.0",
+  "description": "game2video 桌面客户端 / Desktop Client (Electron + React)",
+  "author": "game2video",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n VITE,ELECTRON -c blue,green \"vite\" \"wait-on tcp:5173 && tsc -p electron/tsconfig.json && node scripts/ensure-cjs.cjs && cross-env NODE_ENV=development electron .\"",
+    "dev:vite": "vite",
+    "build": "tsc -b && vite build",
+    "build:electron": "tsc -p electron/tsconfig.json && node scripts/ensure-cjs.cjs",
+    "preview": "vite preview",
+    "lint": "eslint src electron --ext .ts,.tsx",
+    "build:win": "npm run build && electron-builder --config ../build/electron-builder.yml --win",
+    "build:mac": "npm run build && electron-builder --config ../build/electron-builder.yml --mac",
+    "build:linux": "npm run build && electron-builder --config ../build/electron-builder.yml --linux",
+    "build:win:lite": "npm run build && electron-builder --config ../build/electron-builder.lite.yml --win",
+    "build:mac:lite": "npm run build && electron-builder --config ../build/electron-builder.lite.yml --mac",
+    "build:linux:lite": "npm run build && electron-builder --config ../build/electron-builder.lite.yml --linux"
+  },
+  "dependencies": {
+    "antd": "^5.21.0",
+    "@ant-design/icons": "^5.5.1",
+    "i18next": "^23.15.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.0.2",
+    "react-router-dom": "^6.26.2",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.10",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "concurrently": "^9.0.1",
+    "cross-env": "^7.0.3",
+    "electron": "^30.4.0",
+    "electron-builder": "^25.0.5",
+    "typescript": "^5.6.2",
+    "vite": "^5.4.8",
+    "wait-on": "^8.0.1"
+  }
+}

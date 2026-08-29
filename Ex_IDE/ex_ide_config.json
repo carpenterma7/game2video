@@ -1,0 +1,27 @@
+{
+  "render": {
+    "default_resolution": "1080p",
+    "default_fps": 60,
+    "timeout_seconds": 600
+  },
+  "tts": {
+    "voice_zh": "zh-CN-XiaoxiaoNeural",
+    "voice_en": "en-US-JennyNeural",
+    "engine": "edge_tts",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "volume": "+0%",
+    "enable_ssml": false,
+    "cloud_provider": "",
+    "cloud_api_key": "",
+    "cloud_region": "",
+    "cosyvoice_model_path": "",
+    "cosyvoice_device": "auto",
+    "cosyvoice_voice": "",
+    "narration_source": "editable",
+    "scene_voices": {}
+  },
+  "i18n": {
+    "language": ""
+  }
+}

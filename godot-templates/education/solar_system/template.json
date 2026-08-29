@@ -1,0 +1,14 @@
+{
+  "id": "education/solar_system",
+  "name": "太阳系科普 / Solar System",
+  "category": "education",
+  "description": "展示八大行星运行，支持点击探索行星详情 / Shows 8 planets orbiting, click to explore",
+  "default_duration": 60,
+  "fill_points": [
+    {"name": "planets", "type": "list", "description": "行星列表，含名称/颜色/大小/轨道半径 / Planet list with name/color/size/orbit_radius"},
+    {"name": "narration", "type": "text", "description": "旁白文本，按场景分段 / Narration text per scene"},
+    {"name": "camera_path", "type": "list", "description": "摄像机巡游路径 / Camera tour path"},
+    {"name": "interaction_info", "type": "list", "description": "点击行星显示的信息 / Click planet info"}
+  ],
+  "constraints": {"max_planets": 10, "resolution": "1080p"}
+}

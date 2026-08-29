@@ -1,0 +1,22 @@
+{
+  "id": "wp_straight_sword",
+  "name": "长剑 / Long Sword",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "weapon",
+  "tags": [
+    "三国",
+    "剑",
+    "长剑",
+    "宝石剑格",
+    "剑穗",
+    "long sword",
+    "weapon"
+  ],
+  "description": "笔直长剑：四面锥收锋剑身衬血槽线、嵌宝剑格、缠绳柄与红剑穗。/ Straight long sword: four-sided tapered blade with a fuller line, a jeweled guard, wrapped grip and a red tassel.",
+  "params": {},
+  "usage": "preload(\"res://assets/wp_straight_sword.gd\").new()",
+  "code": "extends \"res://assets/wp_base.gd\"\n## @id   wp_straight_sword\n## @name 长剑 / Long Sword\n## @category weapon\n## @tags 三国,剑,长剑,宝石剑格,剑穗,long sword\n## @desc 笔直长剑：四面锥收锋剑身衬血槽线、嵌宝剑格、缠绳柄与红剑穗。/ Straight long sword: four-sided tapered blade with a fuller line, a jeweled guard, wrapped grip and a red tassel.\n## @usage preload(\"res://assets/wp_straight_sword.gd\").new()\n\nfunc _ready() -> void:\n\tvar steel := Color(0.78, 0.80, 0.85)   ## 刃钢 / blade steel\n\tvar brass := Color(0.76, 0.58, 0.22)   ## 铜装 / brass fittings\n\tvar red := Color(0.78, 0.12, 0.1)      ## 剑穗红 / tassel red\n\t# ===== 剑身（四面锥收锋）/ blade\n\t_taper_blade(self, 0.9, 0.055, 0.005, 0.011, steel, Vector3(0, 0.66, 0))\n\t# 血槽线（深色细条微凸两面）/ fuller line strip\n\t_box(self, Vector3(0.008, 0.78, 0.013), Vector3(0, 0.6, 0), Color(0.55, 0.58, 0.64))\n\t# 剑锋座箍 / blade collar\n\t_cyl(self, 0.018, 0.024, 0.045, Vector3(0, 0.2, 0), brass, Vector3.ZERO, 0.9, 0.3, 10)\n\t# ===== 剑格（横梁+双端球+嵌宝）/ guard: bar, tip knobs and a gem\n\t_box(self, Vector3(0.2, 0.024, 0.036), Vector3(0, 0.165, 0), brass, Vector3(0, 0, 4), 0.9, 0.3)\n\t_sph(self, 0.019, Vector3(0.1, 0.175, 0), brass, Vector3.ONE, 0.9, 0.3)\n\t_sph(self, 0.019, Vector3(-0.1, 0.155, 0), brass, Vector3.ONE, 0.9, 0.3)\n\tvar gem := _sph(self, 0.017, Vector3(0, 0.185, 0), Color(0.85, 0.1, 0.15), Vector3.ONE, 0.2, 0.25)\n\tgem.material_override = _glow(Color(0.85, 0.1, 0.15))\n\t# ===== 柄与首 / grip and pommel\n\t_grip(self, 0.028, 0.26, Vector3(0, -0.01, 0))\n\t_torus(self, 0.03, 0.008, Vector3(0, 0.1, 0), brass, Vector3.ZERO, 0.9, 0.3)\n\t_sph(self, 0.032, Vector3(0, -0.155, 0), brass, Vector3.ONE, 0.9, 0.3)\n\t_torus(self, 0.02, 0.006, Vector3(0, -0.19, 0), brass, Vector3.ZERO, 0.9, 0.3)\n\t# ===== 剑穗（首下垂缨）/ tassel strands below the pommel\n\tfor i in range(6):\n\t\tvar ang := i / 6.0 * TAU\n\t\tvar tp := _cap(self, 0.006, 0.16, Vector3(cos(ang) * 0.014, -0.27, sin(ang) * 0.014), red, Vector3.ZERO, 0.0, 0.95)\n\t\ttp.rotate(Vector3(-sin(ang), 0, cos(ang)), deg_to_rad(10))\n",
+  "source": "builtin"
+}

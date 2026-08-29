@@ -1,0 +1,23 @@
+{
+  "id": "fx_duel_shockwave",
+  "name": "单挑冲击波 / Duel Shockwave",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "fx",
+  "tags": [
+    "fx",
+    "battle",
+    "duel",
+    "shockwave",
+    "特效",
+    "打斗",
+    "单挑",
+    "冲击波"
+  ],
+  "description": "两将单挑对撞特效：两道相向膨胀的地面冲击环 + 中央强闪 + 沿线翻腾尘雾 + 碎石飞溅（旋转小盒粒子）；new()+add_child 即播放。",
+  "params": {},
+  "usage": "var fx := preload(\"res://assets/fx_duel_shockwave.gd\").new(); add_child(fx)",
+  "code": "extends \"res://assets/fx_base.gd\"\n## @id   fx_duel_shockwave\n## @name 单挑冲击波 / Duel Shockwave\n## @category fx\n## @tags fx,battle,duel,shockwave,特效,打斗,单挑,冲击波\n## @desc 两将单挑对撞特效：两道相向膨胀的地面冲击环 + 中央强闪 + 沿线翻腾尘雾 + 碎石飞溅（旋转小盒粒子）；new()+add_child 即播放。\n## @usage var fx := preload(\"res://assets/fx_duel_shockwave.gd\").new(); add_child(fx)\n\nfunc _ready() -> void:\n\tlife = 1.7\n\t# 中文：中央强闪 / intense core flash\n\t_flash(self, Vector3(0, 0.5, 0), 1.0, Color(1.0, 0.98, 0.9), 0.3)\n\t# 中文：两道相向冲击环——各自膨胀并向中央推进 / two rings expanding & closing in\n\tvar r1 := _ring(self, Vector3(-1.5, 0.04, 0), 3.1, Color(1.0, 0.92, 0.72), 0.6)\n\tvar r2 := _ring(self, Vector3(1.5, 0.04, 0), 3.1, Color(1.0, 0.92, 0.72), 0.6)\n\tvar tw1 := create_tween()\n\tvar _d1 := tw1.tween_property(r1, \"position:x\", -0.25, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)\n\tvar tw2 := create_tween()\n\tvar _d2 := tw2.tween_property(r2, \"position:x\", 0.25, 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)\n\t# 中文：沿线地面尘雾 / ground dust mist along the clash line\n\tfor i in range(6):\n\t\tvar x := -1.6 + i * 0.64\n\t\t_smoke(self, Vector3(x, 0.12, randf_range(-0.2, 0.2)), 7,\n\t\t\tColor(0.55, 0.46, 0.34), 0.9, 1.5, 0.55)\n\t# 中文：碎石飞溅两撮（大小/速度不同）/ two debris bursts (size & speed vary)\n\t_debris(self, Vector3.ZERO, 16, Color(0.45, 0.39, 0.32), 5.5)\n\t_debris(self, Vector3.ZERO, 8, Color(0.33, 0.29, 0.25), 7.0)\n\t# 中文：气浪白尘 / pale blast dust\n\t_smoke(self, Vector3(0, 0.4, 0), 9, Color(0.72, 0.68, 0.6), 1.4, 1.2, 0.7)\n\nfunc _debris(p: Node, pos: Vector3, cnt: int, col: Color, spd := 5.0) -> void:\n\t# 中文：碎石粒子——小盒网格、自旋、强重力抛物线\n\t# English: debris particles — tiny spinning boxes on strong-gravity arcs\n\tvar cp := CPUParticles3D.new()\n\tcp.amount = cnt\n\tcp.one_shot = true\n\tcp.lifetime = 1.2\n\tcp.explosiveness = 0.96\n\tcp.direction = Vector3.UP\n\tcp.spread = 62.0\n\tcp.initial_velocity_min = spd * 0.45\n\tcp.initial_velocity_max = spd\n\tcp.gravity = Vector3(0, -15, 0)\n\tcp.angular_velocity_min = -9.0\n\tcp.angular_velocity_max = 9.0\n\tcp.scale_amount_min = 0.6\n\tcp.scale_amount_max = 1.1\n\tvar mesh := BoxMesh.new()\n\tmesh.size = Vector3(0.075, 0.05, 0.1)\n\tmesh.material = _mat(col, 0.0, 0.92)\n\tcp.mesh = mesh\n\tcp.color = col\n\tcp.position = pos\n\tp.add_child(cp)\n\tcp.emitting = true\n",
+  "source": "builtin"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "story/suspense_twist",
+  "name": "悬疑反转 / Suspense Twist",
+  "category": "story",
+  "description": "悬疑铺垫+结尾大反转，玩家收集线索选择真相层 / Suspense buildup with twist ending, player collects clues to choose truth layer",
+  "default_duration": 60,
+  "fill_points": [
+    {
+      "name": "setup",
+      "type": "text",
+      "description": "铺垫场景描述（环境/氛围/时间）/ Setup scene description (environment/mood/time)"
+    },
+    {
+      "name": "characters",
+      "type": "list",
+      "description": "角色设定（含表面身份与真实身份）/ Character settings (surface identity & true identity)"
+    },
+    {
+      "name": "clues",
+      "type": "list",
+      "description": "线索列表（玩家收集，指向反转真相）/ Clue list (collected by player, points to twist)"
+    },
+    {
+      "name": "twist",
+      "type": "text",
+      "description": "反转真相（结尾揭示）/ Twist truth (revealed at ending)"
+    },
+    {
+      "name": "red_herring",
+      "type": "text",
+      "description": "误导信息（引导玩家走向错误推断）/ Red herring (misleads player to wrong conclusion)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

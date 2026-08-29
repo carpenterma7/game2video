@@ -1,0 +1,22 @@
+{
+  "id": "char_huatuo",
+  "name": "华佗 / Hua Tuo",
+  "type": "code",
+  "code_type": "gdscript_procedural",
+  "format": "gdscript",
+  "category": "character",
+  "tags": [
+    "三国",
+    "神医",
+    "青衫",
+    "药箱",
+    "葫芦",
+    "白须短髯",
+    "character"
+  ],
+  "description": "一代神医：青衫布巾白须短髯，背负药箱腰悬葫芦，济世行医。The legendary physician: green-cloth robe and cloth hood with a short white beard, medicine box on the back and gourd at the waist.",
+  "params": {},
+  "usage": "preload(\"res://assets/char_huatuo.gd\").new()",
+  "code": "extends \"res://assets/char_base.gd\"\n## @id   char_huatuo\n## @name 华佗 / Hua Tuo\n## @category character\n## @tags 三国,神医,青衫,药箱,葫芦,白须短髯\n## @desc 一代神医：青衫布巾白须短髯，背负药箱腰悬葫芦，济世行医。The legendary physician: green-cloth robe and cloth hood with a short white beard, medicine box on the back and gourd at the waist.\n## @usage preload(\"res://assets/char_huatuo.gd\").new()\n\nfunc _define() -> Dictionary:\n\t## 中文：体型容貌——清癯长者、白须短髯、青衫布巾\n\t## English: body & face — lean elder, short white beard, green robe and cloth hood\n\treturn {\n\t\t\"height\": 1.70, \"bulk\": 0.92, \"shoulder_w\": 0.96, \"head_scale\": 0.98,\n\t\t\"skin\": Color(0.92, 0.80, 0.68),\n\t\t\"robe\": Color(0.18, 0.40, 0.36), \"robe2\": Color(0.11, 0.26, 0.24),\n\t\t\"armor_on\": false,\n\t\t\"hair\": Color(0.85, 0.85, 0.82),\n\t\t\"belt_metal\": Color(0.55, 0.44, 0.26),\n\t\t\"beard\": \"short\", \"brow\": \"thin\", \"eye\": \"normal\",\n\t\t\"headwear\": \"band\",\n\t}\n\nfunc _extra_costume(r: Dictionary) -> void:\n\t## 中文：专属部件——背后药箱（木箱+箱盖+铜扣×2+药草束）、\n\t##      箱背带×2、前腰葫芦（葫芦+木塞+系绳）、袖口布缘×2、\n\t##      腰间布带结与胸前药签串×3；剪影为背箱悬壶的老医者。\n\t## English: signature parts — medicine box on the back (wood box +\n\t##          lid + brass clasps x2 + herb bundle), carrying straps\n\t##          x2, front-waist gourd (+ stopper + cord), cloth cuff\n\t##          trims x2, waist cloth knot and chest medicine tags x3;\n\t##          silhouette: an old healer with box and gourd.\n\tvar H := float(C[\"height\"])\n\tvar wood := Color(0.42, 0.29, 0.16)\n\tvar wood2 := Color(0.32, 0.22, 0.12)\n\tvar brass: Color = C[\"belt_metal\"]\n\tvar gourd_col := Color(0.62, 0.38, 0.16)\n\t# —— 背后药箱 / medicine box on the back ——\n\t_box(r[\"chest\"], Vector3(H * 0.13, H * 0.15, H * 0.060), Vector3(0, H * 0.05, -H * 0.075), wood)\n\t_box(r[\"chest\"], Vector3(H * 0.135, H * 0.015, H * 0.065), Vector3(0, H * 0.115, -H * 0.075), wood2)\n\t_sph(r[\"chest\"], H * 0.008, Vector3(-H * 0.045, H * 0.02, -H * 0.108), brass, Vector3.ONE, 0.85, 0.3)\n\t_sph(r[\"chest\"], H * 0.008, Vector3(H * 0.045, H * 0.02, -H * 0.108), brass, Vector3.ONE, 0.85, 0.3)\n\t# 药草束 / herb bundle standing in the box\n\t_cap(r[\"chest\"], H * 0.010, H * 0.07, Vector3(0, H * 0.19, -H * 0.075), Color(0.25, 0.42, 0.20), Vector3(4, 0, 0), 0.0, 0.8, 5)\n\t# —— 箱背带 ×2 / carrying straps ——\n\t_box(r[\"chest\"], Vector3(H * 0.020, H * 0.16, H * 0.008), Vector3(-H * 0.055, H * 0.05, H * 0.055), Color(0.30, 0.20, 0.11), Vector3(0, 0, 18))\n\t_box(r[\"chest\"], Vector3(H * 0.020, H * 0.16, H * 0.008), Vector3(H * 0.055, H * 0.05, H * 0.055), Color(0.30, 0.20, 0.11), Vector3(0, 0, -18))\n\t# —— 前腰葫芦 / gourd at the front waist ——\n\t_sph(r[\"hips\"], H * 0.032, Vector3(H * 0.075, -H * 0.02, H * 0.075), gourd_col)\n\t_sph(r[\"hips\"], H * 0.017, Vector3(H * 0.075, H * 0.012, H * 0.075), gourd_col)\n\t_cyl(r[\"hips\"], H * 0.007, H * 0.007, H * 0.020, Vector3(H * 0.075, H * 0.026, H * 0.075), Color(0.40, 0.26, 0.14))\n\t_torus(r[\"hips\"], H * 0.019, H * 0.004, Vector3(H * 0.075, -H * 0.002, H * 0.075), Color(0.35, 0.22, 0.12), Vector3(90, 0, 0))\n\t# —— 袖口布缘 ×2 / cloth cuff trims ——\n\t_cyl(r[\"elbow_l\"], H * 0.028, H * 0.026, H * 0.028, Vector3(0, -H * 0.145, 0), wood2)\n\t_cyl(r[\"elbow_r\"], H * 0.028, H * 0.026, H * 0.028, Vector3(0, -H * 0.145, 0), wood2)\n\t# —— 腰间布带结 / waist cloth knot ——\n\t_box(r[\"hips\"], Vector3(H * 0.020, H * 0.030, H * 0.010), Vector3(-H * 0.055, 0, H * 0.068), wood2)\n\t# —— 胸前药签串 ×3 / chest medicine tags x3 ——\n\tfor i: int in range(3):\n\t\tvar tx := (i - 1) * H * 0.022\n\t\t_box(r[\"chest\"], Vector3(H * 0.014, H * 0.040, H * 0.004),\n\t\t\tVector3(tx, -H * 0.005, H * 0.072), wood, Vector3(0, 0, tx * 30.0))\n",
+  "source": "builtin"
+}

@@ -1,0 +1,60 @@
+# game2video CLI 翻译模板（英文）/ English translation template
+# 中文为源语言（msgid），英文为翻译（msgstr）/ Chinese is source, English is translation
+# 生成 .mo 文件: msgfmt cli.po -o cli.mo / Compile: msgfmt cli.po -o cli.mo
+#
+# 此文件包含 CLI 输出的所有中文消息的英文翻译。
+# This file contains English translations for all Chinese CLI messages.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: game2video 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-07\n"
+"Language: en-US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ===== 异常消息 / Exception messages =====
+msgid "未知错误"
+msgstr "Unknown error"
+
+msgid "配置错误"
+msgstr "Configuration error"
+
+msgid "LLM调用失败"
+msgstr "LLM call failed"
+
+msgid "Godot执行失败"
+msgstr "Godot execution failed"
+
+msgid "操作超时"
+msgstr "Operation timeout"
+
+msgid "资产错误"
+msgstr "Asset error"
+
+msgid "模板错误"
+msgstr "Template error"
+
+msgid "网络连接失败"
+msgstr "Network connection failed"
+
+msgid "任务已取消"
+msgstr "Task cancelled"
+
+# ===== 通用消息 / Common messages =====
+msgid "开始生成..."
+msgstr "Starting generation..."
+
+msgid "生成完成"
+msgstr "Generation complete"
+
+msgid "生成失败"
+msgstr "Generation failed"
+
+msgid "所有检查通过"
+msgstr "All checks passed"
+
+msgid "部分检查未通过"
+msgstr "Some checks failed"

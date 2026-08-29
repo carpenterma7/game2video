@@ -1,0 +1,27 @@
+{
+  "title": "Project Management",
+  "empty": "No projects yet, create your first one",
+  "search": "Search project name",
+  "recreate": "Regenerate",
+  "delete": "Delete",
+  "deleteConfirm": "Delete project \"{{name}}\"? Associated renders will also be deleted.",
+  "createdAt": "Created At",
+  "status": "Status",
+  "actions": "Actions",
+  "name": "Name",
+  "template": "Template",
+  "prompt": "Prompt",
+  "renders": "Renders",
+  "viewDetail": "View Details",
+  "editNarration": "Edit Narration",
+  "rendersTitle": "Project Renders",
+  "noRenders": "No renders yet",
+  "deleteSuccess": "Deleted successfully",
+  "total": "{{total}} projects in total",
+  "statusMap": {
+    "draft": "Draft",
+    "active": "Active",
+    "generated": "Generated",
+    "archived": "Archived"
+  }
+}

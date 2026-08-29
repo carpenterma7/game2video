@@ -1,0 +1,38 @@
+{
+  "id": "story/scifi_future",
+  "name": "科幻未来 / Sci-Fi Future",
+  "category": "story",
+  "description": "霓虹赛博城市中AI觉醒与人类命运的科幻故事，全息投影+悬浮飞行+星空背景，支持拥抱AI/抵抗AI分支 / Sci-fi tale of AI awakening and human fate in a neon cyber city with holograms, hover flight, starfield, and embrace/resist AI branches",
+  "default_duration": 80,
+  "fill_points": [
+    {
+      "name": "protagonist",
+      "type": "list",
+      "description": "主角设定（名称/服装色/角色定位）/ Protagonist settings (name/suit color/role)"
+    },
+    {
+      "name": "future_setting",
+      "type": "text",
+      "description": "未来设定（太空站/赛博城市/AI世界+时代+氛围）/ Future setting (space station/cyber city/AI world + era + atmosphere)"
+    },
+    {
+      "name": "tech_elements",
+      "type": "text",
+      "description": "科技元素（全息/飞行器/机器人）/ Tech elements (holograms/vehicles/robots)"
+    },
+    {
+      "name": "conflict",
+      "type": "text",
+      "description": "核心冲突（AI觉醒/人类生存/自由意志）+ 剧本（未来城市→AI觉醒→抉择→结局）/ Core conflict + script (Future City→AI Awakening→Choice→Ending)"
+    },
+    {
+      "name": "ending",
+      "type": "text",
+      "description": "结局（乌托邦/反乌托邦）/ Ending (utopia/dystopia)"
+    }
+  ],
+  "constraints": {
+    "max_characters": 3,
+    "resolution": "1080p"
+  }
+}

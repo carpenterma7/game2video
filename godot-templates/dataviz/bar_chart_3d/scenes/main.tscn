@@ -1,0 +1,37 @@
+; ============================================================================
+; main.tscn — 3D柱状图主场景 / 3D Bar Chart main scene
+; 预置节点：摄像机（俯视角度）/ 方向光 / 柱体容器 / 标签容器 / 动画播放器
+; Preset: camera (angled) / directional light / bars container / labels container / anim player
+; ============================================================================
+
+[gd_scene load_steps=2 format=3 uid="uid://bar_chart_3d_main_scene"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+
+; --- 根节点 Node3D / Root Node3D ---
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+; --- 主摄像机（俯视角度）/ Main camera (angled view) ---
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 0, 12, 18)
+fov = 50.0
+near = 0.1
+far = 1000.0
+current = true
+
+; --- 方向光 / Directional light ---
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 0, 20, 0)
+light_color = Color(1, 1, 0.95, 1)
+light_energy = 1.2
+shadow_enabled = true
+
+; --- 柱体容器 / Bars container ---
+[node name="Bars" type="Node" parent="."]
+
+; --- 标签容器（Label3D）/ Labels container (Label3D) ---
+[node name="Labels" type="Node" parent="."]
+
+; --- 动画播放器 / Animation player ---
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
