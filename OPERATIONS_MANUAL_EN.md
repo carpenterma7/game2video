@@ -3,7 +3,7 @@
 > **Document Version**: v1.0 ｜ **Created**: 2026-07-07 ｜ **Applies To**: game2video 0.1.0 (Standalone MVP)
 > **Target Audience**: End users, content creators, integration developers, operators
 > **Companion Docs**: [CLI Reference](./docs/CLI_REFERENCE.md), [Ex_IDE Mode Workbook](./docs/EX_IDE_GUIDE.md), [Code Assets Catalog](./docs/CODE_ASSETS.md)
-> **Chinese Edition**: [08_系统操作手册_zh.md](./08_系统操作手册_zh.md)
+> **Chinese Edition**: [OPERATIONS_MANUAL_ZH.md](./OPERATIONS_MANUAL_ZH.md)
 
 ---
 
@@ -2220,4 +2220,4 @@ The three modes can be mixed per project: for example, prototype the narrative q
 
 ---
 
-*This manual corresponds to [08_系统操作手册_zh.md](./08_系统操作手册_zh.md). For uncovered issues, first run `g2v doctor` to diagnose the environment, then consult [docs/CLI_REFERENCE.md](./docs/CLI_REFERENCE.md) (detailed CLI commands) and [docs/EX_IDE_GUIDE.md](./docs/EX_IDE_GUIDE.md) (Ex_IDE workbook), or submit a GitHub Issue.*
+*This manual corresponds to [OPERATIONS_MANUAL_ZH.md](./OPERATIONS_MANUAL_ZH.md). For uncovered issues, first run `g2v doctor` to diagnose the environment, then consult [docs/CLI_REFERENCE.md](./docs/CLI_REFERENCE.md) (detailed CLI commands) and [docs/EX_IDE_GUIDE.md](./docs/EX_IDE_GUIDE.md) (Ex_IDE workbook), or submit a GitHub Issue.*

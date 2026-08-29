@@ -280,13 +280,13 @@ site/
 ### 🔵 P3 - 需要决定的文件（开发内部文档）
 
 > 根目录历史设计文档（`00_项目总览_README.md` 与 01~07 号文档）已删除，
-> 不再列入开源清单；`08_系统操作手册_zh/en.md` 为用户手册，保留。
+> 不再列入开源清单；`OPERATIONS_MANUAL_ZH/EN.md` 为用户手册，保留。
 > The legacy root design docs (00 & 01-07) have been removed and are no
 > longer part of the open-source inventory; the 08 user manuals are kept.
 
 | 文件 | 内容 | 建议 |
 |---|---|---|
-| `08_系统操作手册_zh.md` / `en.md` | 用户手册 | ✅ 保留（可选移到 `docs/manual/`）|
+| `OPERATIONS_MANUAL_ZH.md` / `OPERATIONS_MANUAL_EN.md` | 用户手册 | ✅ 保留（可选移到 `docs/manual/`）|
 | `dev.sh` | 交互式开发管理菜单脚本（无本地硬编码路径）| ✅ 可入库 |
 | `.trae/documents/` | Trae AI 工作记录 | ❌ 排除（已在 .gitignore）|
 
@@ -295,8 +295,8 @@ site/
 # 08 手册保留在根目录即可；如需收纳也可移入 docs/manual/（可选）
 # Keeping the 08 manuals at the root is fine; optionally move them into docs/manual/
 mkdir -p docs/manual
-mv 08_系统操作手册_zh.md docs/manual/manual_zh.md 2>/dev/null
-mv 08_系统操作手册_en.md docs/manual/manual_en.md 2>/dev/null
+mv OPERATIONS_MANUAL_ZH.md docs/manual/manual_zh.md 2>/dev/null
+mv OPERATIONS_MANUAL_EN.md docs/manual/manual_en.md 2>/dev/null
 ```
 
 ---
@@ -385,8 +385,8 @@ game2video/
 ├── TROUBLESHOOTING.md          ✅ 故障排查
 ├── ATTRIBUTIONS.md             ✅ 资产署名
 ├── dev.sh                      ✅ 交互式开发管理菜单（开发用）
-├── 08_系统操作手册_zh.md        ✅ 用户手册（中文，保留）
-├── 08_系统操作手册_en.md        ✅ 用户手册（英文，保留）
+├── OPERATIONS_MANUAL_ZH.md        ✅ 用户手册（中文，保留）
+├── OPERATIONS_MANUAL_EN.md        ✅ 用户手册（英文，保留）
 ├── wechat.png                  ✅ 微信社群二维码
 ├── LICENSE                     ✅ AGPL-3.0
 ├── config.example.json         ✅ 配置模板（不含真实 Key）
@@ -455,7 +455,7 @@ ls -la 0[0-9]_*.md
 
 **必须确认 / Must verify**：
 - [ ] `00_项目总览_README.md` 与 01~07 号设计文档已删除（仓库不再引用）
-- [ ] 仅保留 `08_系统操作手册_zh/en.md`（用户手册）
+- [ ] 仅保留 `OPERATIONS_MANUAL_ZH/EN.md`（用户手册）
 - [ ] 没有包含个人身份信息（PII）
 
 ### 🔍 第四步：验证 .gitignore 生效 / Verify .gitignore
@@ -523,7 +523,7 @@ echo "config.json" >> .gitignore
 
 # 3. 内部设计文档（00_项目总览 与 01~07 号）已删除，无需处理
 #    Legacy design docs (00 & 01-07) are removed; nothing to do.
-#    08_系统操作手册_zh/en.md 保留（可选移入 docs/manual/）
+#    OPERATIONS_MANUAL_ZH/EN.md 保留（可选移入 docs/manual/）
 #    The 08 user manuals are kept (optionally move into docs/manual/).
 ```
 

@@ -123,10 +123,10 @@ assets/custom/
 # 内部文档（商业敏感）/ Internal docs (business-sensitive)
 # ============================================================================
 # 中文：内部规划/商业文档不入库（仅根目录，前导 / 锚定，避免误伤 Ex_IDE/stories/ 等子目录）；
-#       08 系统操作手册面向用户，随仓库发布
+#       OPERATIONS_MANUAL_ZH/EN.md 操作手册面向用户，随仓库发布
 # English: internal planning/business docs are not committed (root-only, anchored
 #          with leading / so subdirs like Ex_IDE/stories/ are NOT affected);
-#          the 08 operations manuals are user-facing and ARE published with the repo
+#          the OPERATIONS_MANUAL_ZH/EN.md manuals are user-facing and ARE published
 .internal/
 /0[0-7]_*.md
 

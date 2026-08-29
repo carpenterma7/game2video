@@ -30,7 +30,7 @@ _本版本尚在开发中。/ Under active development._
 - **run 参数 / run options**: `--story` / `--duration` / `-r, --resolution` / `--fps` / `--voice` / `--bgm` / `--bgm-volume` / `--dry-run` / `--force` / `--root`。
 - **代码素材库 / Code asset library**: 165+ 个程序化代码素材（角色 / 兵器 / 场景 / 特效），渲染管线自动导出到 Godot 项目 `res://assets/`；源码位于 `assets/code_assets/`，文档见 `docs/CODE_ASSETS.md`。
 - **新文档 / New docs**: `docs/EX_IDE_GUIDE.md`（Ex_IDE 模式工作手册）；`docs/CLI_REFERENCE.md` 收录 `ex-ide` 命令组（现 18 个命令组、53 个子命令）；`docs/OPEN_SOURCE_GUIDE.md` 仓库清单同步（新增 `Ex_IDE/`、`ReadMe-preview/`、`wechat.png`，并移除对即将删除的 00~07 号根目录设计文档的引用，保留 08 手册）。
-- **文档体系更新 / Docs overhaul**: README 中英双语大改版（系统背景/优势/架构、三种使用方式、11 张截图内嵌、4 个样例视频页内播放、微信/邮箱联系方式、优先使用代码素材的版权提示、"几毛钱≈几美分"成本说明与预览质量说明）；新增 `docs/THIRD_PARTY_ASSETS.md`（第三方素材使用指南：许可证速查表、署名登记、发布前自检）；两份 08 系统操作手册新增第 11 章 Ex_IDE 模式并同步三模式总览；AGENTS.md / CONTRIBUTING.md / SECURITY.md / TROUBLESHOOTING.md 同步更新；删除 00~07 号早期内部设计文档（商业敏感，不再随仓库分发）。
+- **文档体系更新 / Docs overhaul**: README 中英双语大改版（系统背景/优势/架构、三种使用方式、11 张截图内嵌、4 个样例视频页内播放、微信/邮箱联系方式、优先使用代码素材的版权提示、"几毛钱≈几美分"成本说明与预览质量说明）；新增 `docs/THIRD_PARTY_ASSETS.md`（第三方素材使用指南：许可证速查表、署名登记、发布前自检）；两份 08 系统操作手册新增第 11 章 Ex_IDE 模式并同步三模式总览（后更名为 `OPERATIONS_MANUAL_ZH/EN.md`）；AGENTS.md / CONTRIBUTING.md / SECURITY.md / TROUBLESHOOTING.md 同步更新；删除 00~07 号早期内部设计文档（商业敏感，不再随仓库分发）。
 - **Ex_IDE 成本表述澄清 / Cost wording clarified**: 全部文档统一为"渲染零 LLM 成本；编码由外部 AI IDE 完成，费用取决于所用模型（flash 级约几毛钱人民币 ≈ 几美分，本地模型为 0）" / All docs now state "zero LLM cost in rendering; coding is done in external AI IDEs — cost depends on the model (flash-tier ≈ a few cents; local models free)".
 
 #### 开源运营基础设施 / Open-source Infrastructure (Phase 1)

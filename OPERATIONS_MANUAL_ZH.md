@@ -3,7 +3,7 @@
 > **文档版本**：v1.0 ｜ **创建日期**：2026-07-07 ｜ **适用版本**：game2video 0.1.0（单机版 MVP）
 > **目标读者**：终端用户、内容创作者、集成开发者、运维人员
 > **配套文档**：[CLI 命令参考](./docs/CLI_REFERENCE.md)、[Ex_IDE 模式工作手册](./docs/EX_IDE_GUIDE.md)、[代码素材清单](./docs/CODE_ASSETS.md)
-> **英文版**：[08_系统操作手册_en.md](./08_系统操作手册_en.md)
+> **英文版**：[OPERATIONS_MANUAL_EN.md](./OPERATIONS_MANUAL_EN.md)
 
 ---
 
@@ -2208,4 +2208,4 @@ storyboard.json 是 Content Graph JSON，也是**旁白文本的唯一来源**�
 
 ---
 
-*本手册与 [08_系统操作手册_en.md](./08_系统操作手册_en.md) 内容对应。如遇未覆盖问题，请先运行 `g2v doctor` 诊断环境，再查阅 [docs/CLI_REFERENCE.md](./docs/CLI_REFERENCE.md)（CLI 命令详解）与 [docs/EX_IDE_GUIDE.md](./docs/EX_IDE_GUIDE.md)（Ex_IDE 工作手册），或提交 GitHub Issue。*
+*本手册与 [OPERATIONS_MANUAL_EN.md](./OPERATIONS_MANUAL_EN.md) 内容对应。如遇未覆盖问题，请先运行 `g2v doctor` 诊断环境，再查阅 [docs/CLI_REFERENCE.md](./docs/CLI_REFERENCE.md)（CLI 命令详解）与 [docs/EX_IDE_GUIDE.md](./docs/EX_IDE_GUIDE.md)（Ex_IDE 工作手册），或提交 GitHub Issue。*

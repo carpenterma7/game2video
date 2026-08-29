@@ -79,12 +79,12 @@ FFmpeg 后处理（编码 / 配音 / 字幕 / BGM）/ FFmpeg post-process (encod
 
 | 维度 / Dimension | 🎬 **game2video** | 🔴 Sora | 🟠 Runway Gen-3 | 🟡 可灵 / Kling |
 |---|:---:|:---:|:---:|:---:|
-| **生成范式 / Paradigm** | LLM 生成 Godot 代码 | 扩散模型逐帧 | 扩散模型逐帧 | 扩散模型逐帧 |
-| **输出 / Output** | ✅ 视频 + 🎮 可玩游戏 + 互动叙事 | 仅视频 | 仅视频 | 仅视频 |
-| **60s 成本 / Cost** | **¥0.1 ~ ¥2**（视模型而定） | \$6.00 | \$10+ | ¥3.5/段 |
-| **物理一致性 / Physics** | ✅ 引擎保证 | ❌ 易违反 | ❌ 易违反 | ⚠️ 一般 |
-| **可二次编辑 / Editable** | ✅ GDScript 源码 | ❌ 黑盒 | ❌ 黑盒 | ❌ 黑盒 |
-| **开源 / Open Source** | ✅ 源码开放（非商业免费 / non-commercial free） | ❌ 闭源 | ❌ 闭源 | ❌ 闭源 |
+| **生成范式 / Paradigm** | LLM 生成 Godot 代码 / LLM writes Godot code | 扩散模型逐帧 / diffusion, frame by frame | 扩散模型逐帧 / diffusion, frame by frame | 扩散模型逐帧 / diffusion, frame by frame |
+| **输出 / Output** | ✅ 视频 + 🎮 可玩游戏 + 互动叙事 / video + playable game + interactive narrative | 仅视频 / video only | 仅视频 / video only | 仅视频 / video only |
+| **60s 成本 / Cost** | **¥0.1 ~ ¥2**（视模型而定 / model-dependent） | \$6.00 | \$10+ | ¥3.5/段 |
+| **物理一致性 / Physics** | ✅ 引擎保证 / engine-guaranteed | ❌ 易违反 / often violated | ❌ 易违反 / often violated | ⚠️ 一般 / mediocre |
+| **可二次编辑 / Editable** | ✅ GDScript 源码 / source code | ❌ 黑盒 / black box | ❌ 黑盒 / black box | ❌ 黑盒 / black box |
+| **开源 / Open Source** | ✅ 源码开放（非商业免费 / non-commercial free） | ❌ 闭源 / closed | ❌ 闭源 / closed | ❌ 闭源 / closed |
 
 ### 好处与作用 / Benefits & Use Cases
 
@@ -108,9 +108,10 @@ FFmpeg 后处理（编码 / 配音 / 字幕 / BGM）/ FFmpeg post-process (encod
 │                                                                       │
 │  🖥️ 桌面 UI (Electron)     ⌨️ CLI (g2v)     📝 Ex_IDE 手写流水线      │
 │  React 18 + TS + AntD 5   Typer 命令行      故事.md + main.gd 手写     │
-│                                       (可配合 Codex/Trae/WorkBuddy)   │
+│  Desktop UI               CLI            Hand-written pipeline       │
+│                                       (可配合 / pairs with Codex/Trae/WorkBuddy)│
 └──────────────────────────────┬────────────────────────────────────────┘
-                               │ REST / SSE / 直接调用
+                               │ REST / SSE / 直接调用 / direct calls
                                ▼
 ┌───────────────────────────────────────────────────────────────────────┐
 │                     ⚙️ 核心引擎 / Core Engine                          │
@@ -119,11 +120,12 @@ FFmpeg 后处理（编码 / 配音 / 字幕 / BGM）/ FFmpeg post-process (encod
 │  ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌────────┐ │
 │  │ LLM 路由  │ │ 模板系统  │ │ 自动修复  │ │ TTS 引擎  │ │ 成本   │ │
 │  │ 16+ Prov  │ │ 8 模板    │ │ ≤3 轮闭环 │ │ 7 引擎    │ │ 追踪   │ │
+│  │ LLM Router│ │ Templates │ │ Auto-Fix  │ │ TTS (7)   │ │ Cost   │ │
 │  └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └─────┬─────┘ └───┬────┘ │
 │        └─────────────┴──────┬──────┴─────────────┴────────────┘      │
 │                              ▼                                        │
-│                🧠 Content Graph (JSON 中间表示)                        │
-│                              │ GDScript 代码生成                       │
+│          🧠 Content Graph (JSON 中间表示 / intermediate repr)          │
+│                     │ GDScript 代码生成 / code generation             │
 │   🧩 165+ 代码素材库（角色/兵器/场景/特效，纯 GDScript）                │
 │      165+ code assets (characters / weapons / scenes / FX)            │
 └──────────────────────────────┬────────────────────────────────────────┘
@@ -134,6 +136,8 @@ FFmpeg 后处理（编码 / 配音 / 字幕 / BGM）/ FFmpeg post-process (encod
 │   │    Godot 4.4.1     │          │         FFmpeg           │        │
 │   │  Movie Maker 离屏   │ ───────▶ │   音视频编码 / mux /     │        │
 │   │  渲染 + 互动执行    │          │   配音 / 字幕 / BGM      │        │
+│   │  offscreen render  │          │ encode / TTS / subs /    │        │
+│   │  + interactive run │          │ BGM                      │        │
 │   └────────────────────┘          └──────────────────────────┘        │
 └──────────────────────────────┬────────────────────────────────────────┘
                                │
@@ -147,21 +151,28 @@ FFmpeg 后处理（编码 / 配音 / 字幕 / BGM）/ FFmpeg post-process (encod
 
 ```
 用户提示词 ──▶ LLM 生成 GDScript ──▶ Godot 执行渲染 ──▶ 视频 / 游戏 / 成本统计
+User prompt ──▶ LLM writes GDScript ─▶ Godot renders ──▶ video / game / cost
                  ▲                                        │
                  └──── 🔧 自动修复闭环（≤3 轮）◀── 执行失败回传 ──┘
+                 └──── 🔧 auto-repair loop (≤3 rounds) ◀── execution error ─┘
 ```
 
 ### 关键目录 / Key Directories
 
 ```
 core_engine/            # FastAPI 后端 + 业务核心（LLM/TTS/渲染/修复闭环）
-game2video/             # Python SDK + CLI（g2v 命令）
-frontend/               # Electron + React 桌面应用
+                        # FastAPI backend + core (LLM / TTS / render / repair)
+game2video/             # Python SDK + CLI（g2v 命令）/ Python SDK + CLI (g2v)
+frontend/               # Electron + React 桌面应用 / Electron + React desktop app
 assets/code_assets/     # ★ 165+ 代码素材库（纯 GDScript，零二进制依赖）
-godot-templates/        # 场景模板
+                        # ★ 165+ code assets (pure GDScript, zero binaries)
+godot-templates/        # 场景模板 / scene templates
 Ex_IDE/                 # ★ Ex_IDE 手写模式（stories / handwritten / videos）
+                        # ★ Ex_IDE mode (stories / handwritten / videos)
 scripts/                # 运行时下载 / 素材构建 / 打包脚本
+                        # runtime download / asset build / packaging scripts
 docs/                   # CLI 参考 / 素材库 / Ex_IDE 指南 / 开源指南等
+                        # CLI ref / asset library / Ex_IDE guide / release guide
 ```
 
 ---
@@ -188,9 +199,9 @@ g2v serve          # 启动 Web UI / Launch Web UI（或直接运行 Electron �
 The full `g2v` CLI: single-shot generation, batch production, config management, cost queries and health checks — embeddable in CI/CD and shell pipelines.
 
 ```bash
-g2v generate "太阳系行星运行科普视频" -t education/solar_system   # 生成视频+游戏
-g2v batch -i prompts.txt -o ./outputs/ -c 2                       # 批量生成
-g2v config init && g2v doctor                                     # 初始化与体检
+g2v generate "太阳系行星运行科普视频" -t education/solar_system   # 生成视频+游戏 / video + game
+g2v batch -i prompts.txt -o ./outputs/ -c 2                       # 批量生成 / batch generate
+g2v config init && g2v doctor                                     # 初始化与体检 / init & health check
 ```
 
 详见 / See [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)。
@@ -219,7 +230,7 @@ g2v ex-ide run --story 01_张飞美人图之谜    # 渲染成片 / render a sto
 g2v ex-ide list                    # 查看状态 / status overview
 ```
 
-详见 / See [docs/EX_IDE_GUIDE.md](docs/EX_IDE_GUIDE.md)（含运镜参数、灯光避坑、成片 QA 等实战经验）。
+详见 / See [docs/EX_IDE_GUIDE.md](docs/EX_IDE_GUIDE.md)（含运镜参数、灯光避坑、成片 QA 等实战经验 / incl. camera parameters, lighting pitfalls, finished-video QA and other hands-on tips）。
 
 ---
 
@@ -230,12 +241,12 @@ g2v ex-ide list                    # 查看状态 / status overview
 
 | 特性 / Feature | 说明 / Description |
 |---|---|
-| 🔧 **一键搭建环境 / One-click setup** | 克隆仓库后运行 `./dev.sh`，交互式菜单覆盖依赖安装、运行时下载（Godot + FFmpeg）、开发/生产启停、打包、测试、诊断等 29 项常用操作 |
-| 🪙 **flash 模型极低成本 / Flash-model cheapness** | 使用 GLM-4-Flash 等 flash 级模型，**一条 2 分钟视频只需几毛钱人民币（约几美分 / a few US cents）** |
-| 🧠 **本地模型零费用 / Local models = free** | 接入 Ollama 等本地小模型，LLM 费用为 **0**（Ex_IDE 模式的编码成本也取决于所选模型） |
-| ✍️ **写代码要求不高 / Low coding bar** | 只需用自然语言描述需求；Ex_IDE 模式的 `main.gd` 也可交由 Codex / Trae / WorkBuddy 等 AI 编程助手代写 |
-| 🧩 **零素材架构 / Zero-material assets** | 165+ 视觉素材全部是**纯 GDScript 代码**（角色/兵器/场景/特效），随仓库分发、无需下载模型文件 |
-| 🌐 **中英双语 / Bilingual** | CLI / UI / 文档 / 代码注释全面中英双语 |
+| 🔧 **一键搭建环境 / One-click setup** | 克隆仓库后运行 `./dev.sh`，交互式菜单覆盖依赖安装、运行时下载（Godot + FFmpeg）、开发/生产启停、打包、测试、诊断等 29 项常用操作 / after cloning, `./dev.sh` opens an interactive menu covering dependency install, runtime download (Godot + FFmpeg), dev/prod start-stop, packaging, tests and diagnostics — 29 common actions in one place |
+| 🪙 **flash 模型极低成本 / Flash-model cheapness** | 使用 GLM-4-Flash 等 flash 级模型，**一条 2 分钟视频只需几毛钱人民币（约几美分 / a few US cents）** / with flash-tier models like GLM-4-Flash, **a 2-minute video costs only a few Mao (≈ a few US cents)** |
+| 🧠 **本地模型零费用 / Local models = free** | 接入 Ollama 等本地小模型，LLM 费用为 **0**（Ex_IDE 模式的编码成本也取决于所选模型）/ hook up Ollama or other local models and the LLM cost is **zero** (Ex_IDE coding costs also depend on your chosen model) |
+| ✍️ **写代码要求不高 / Low coding bar** | 只需用自然语言描述需求；Ex_IDE 模式的 `main.gd` 也可交由 Codex / Trae / WorkBuddy 等 AI 编程助手代写 / just describe what you want in natural language; in Ex_IDE mode the `main.gd` can be written by AI coding assistants like Codex / Trae / WorkBuddy |
+| 🧩 **零素材架构 / Zero-material assets** | 165+ 视觉素材全部是**纯 GDScript 代码**（角色/兵器/场景/特效），随仓库分发、无需下载模型文件 / all 165+ visual assets (characters / weapons / scenes / FX) are **pure GDScript code** shipped with the repo — no model downloads |
+| 🌐 **中英双语 / Bilingual** | CLI / UI / 文档 / 代码注释全面中英双语 / bilingual CLI, UI, docs and code comments |
 
 ```bash
 git clone https://github.com/carpenterma7/game2video.git
@@ -308,28 +319,29 @@ git clone https://github.com/carpenterma7/game2video.git
 cd game2video
 
 # 一键搭建 / One-click setup
-./dev.sh                                    # 交互式菜单：选 27 安装全部依赖
-python scripts/download_runtimes.py         # ★ 下载 Godot + FFmpeg（仓库不含，约 440MB）
-python scripts/download_bgm.py              # 下载 CC0 BGM（视觉素材已是纯代码，无需下载）
+./dev.sh                                    # 交互式菜单：选 27 安装全部依赖 / interactive menu: pick 27 to install all deps
+python scripts/download_runtimes.py         # ★ 下载 Godot + FFmpeg（仓库不含，约 440MB）/ fetch Godot + FFmpeg (not in repo, ~440MB)
+python scripts/download_bgm.py              # 下载 CC0 BGM（视觉素材已是纯代码，无需下载）/ fetch CC0 BGM (visual assets are pure code)
 
 # 启动 / Launch
-g2v serve                                   # Web UI（或 ./dev.sh 选 1 全栈开发模式）
+g2v serve                                   # Web UI（或 ./dev.sh 选 1 全栈开发模式）/ Web UI (or ./dev.sh option 1 for full-stack dev mode)
 ```
 
 ### 方式 2：PyPI 安装 / PyPI Install
 
 ```bash
 pip install game2video
-g2v config init                             # 交互式配置 LLM Key
+g2v config init                             # 交互式配置 LLM Key / interactive LLM key setup
 g2v generate "太阳系行星运行科普视频" -t education/solar_system
 ```
 
 ### 方式 3：Ex_IDE 手写模式（配合外部 AI IDE）/ Ex_IDE Hand-written Mode (With External AI IDEs)
 
 ```bash
-g2v ex-ide init                             # 初始化目录
+g2v ex-ide init                             # 初始化目录 / initialize directories
 # 在外部 AI IDE 中编写 Ex_IDE/stories/05_我的故事.md 与 Ex_IDE/handwritten/05_我的故事/main.gd
-g2v ex-ide run --story 05_我的故事           # 渲染成片到 Ex_IDE/videos/
+# Author Ex_IDE/stories/05_my_story.md and Ex_IDE/handwritten/05_my_story/main.gd in your AI IDE
+g2v ex-ide run --story 05_我的故事           # 渲染成片到 Ex_IDE/videos/ / render into Ex_IDE/videos/
 ```
 
 ### Python SDK
@@ -357,14 +369,14 @@ asyncio.run(main())
 
 | 分类 / Category | 模板 ID / Template ID | 适用场景 / Use Case |
 |---|---|---|
-| 📚 教育 / Education | `education/solar_system` | 科普视频、知识讲解、教学动画 |
-| 📊 数据可视化 / Data Viz | `data_viz/dashboard` | 财报、销售数据、KPI 展示 |
-| 🏯 古风仙侠 / Xianxia | `story/xianxia` | 仙侠叙事、古风宣传片 |
-| 🌃 赛博朋克 / Cyberpunk | `scene/cyberpunk` | 科技产品发布、未来感短片 |
-| 📈 产品营销 / Marketing | `marketing/product` | 产品 3D 旋转、广告宣传片 |
-| 🧒 儿童故事 / Kids Story | `story/kids` | 绘本动画、亲子教育 |
-| 🎉 节日祝福 / Greeting | `festival/greeting` | 生日、新年、节日祝福 |
-| 🏙️ 城市漫游 / City Tour | `scene/city_tour` | 城市 3D 导览、旅游宣传片 |
+| 📚 教育 / Education | `education/solar_system` | 科普视频、知识讲解、教学动画 / science popularization, explainer & teaching animations |
+| 📊 数据可视化 / Data Viz | `data_viz/dashboard` | 财报、销售数据、KPI 展示 / financial reports, sales data, KPI dashboards |
+| 🏯 古风仙侠 / Xianxia | `story/xianxia` | 仙侠叙事、古风宣传片 / xianxia narratives, traditional-style promos |
+| 🌃 赛博朋克 / Cyberpunk | `scene/cyberpunk` | 科技产品发布、未来感短片 / tech launches, futuristic shorts |
+| 📈 产品营销 / Marketing | `marketing/product` | 产品 3D 旋转、广告宣传片 / 3D product spins, ad clips |
+| 🧒 儿童故事 / Kids Story | `story/kids` | 绘本动画、亲子教育 / picture-book animations, family education |
+| 🎉 节日祝福 / Greeting | `festival/greeting` | 生日、新年、节日祝福 / birthday, new-year & festival greetings |
+| 🏙️ 城市漫游 / City Tour | `scene/city_tour` | 城市 3D 导览、旅游宣传片 / 3D city tours, travel promos |
 
 ---
 
@@ -375,14 +387,14 @@ asyncio.run(main())
 | 🎬 **双输出 / Dual Output** | 一份代码同时输出视频和可玩游戏 / One codebase → video + playable game |
 | 📝 **Ex_IDE 手写模式 / Ex_IDE Mode** | 纯 CLI 流水线，配合 Codex/Trae/WorkBuddy 等外部 AI IDE 编码调试，仓库内置 AGENTS.md 供外部 Agent 读取 / Pure-CLI pipeline that pairs with external AI coding IDEs; AGENTS.md included for external agents |
 | 🧩 **165+ 代码素材 / Code Assets** | 角色/兵器/场景/特效全部为纯 GDScript，零二进制依赖 / Characters, weapons, scenes and FX as pure GDScript — no binaries |
-| 🧠 **多 LLM 支持 / Multi-LLM (16+)** | GLM / DeepSeek / Qwen / Claude / GPT / Ollama 等，统一 OpenAI 兼容接口，支持本地模型零成本 |
-| 🎭 **8 场景模板 / 8 Templates** | 教育 / 数据可视化 / 营销 / 故事 / 仙侠 / 赛博 / 节日 / 城市 |
-| 🔧 **自动修复闭环 / Auto-Repair** | LLM 代码执行失败自动回传错误并修复，**≤ 3 轮**收敛 |
-| 💰 **成本追踪 / Cost Tracking** | 自动记录每次 LLM / TTS 调用的 token 消耗与成本（CNY / USD） |
-| 🎙️ **TTS 多引擎 / Multi-TTS** | Edge TTS / CosyVoice / Sherpa-ONNX / ChatTTS / Fish Speech 等引擎，自动配音 + 字幕 |
-| 🎵 **BGM 库 / BGM Library** | SoundHelix / Kevin MacLeod 等 CC0 音乐素材 |
-| 🌐 **中英双语 / i18n** | CLI / 前端 UI / 代码注释全面双语支持 |
-| 🖥️ **跨平台桌面应用 / Cross-Platform Desktop** | Electron 打包 Windows / macOS / Linux |
+| 🧠 **多 LLM 支持 / Multi-LLM (16+)** | GLM / DeepSeek / Qwen / Claude / GPT / Ollama 等，统一 OpenAI 兼容接口，支持本地模型零成本 / GLM / DeepSeek / Qwen / Claude / GPT / Ollama… via a unified OpenAI-compatible interface; local models run at zero cost |
+| 🎭 **8 场景模板 / 8 Templates** | 教育 / 数据可视化 / 营销 / 故事 / 仙侠 / 赛博 / 节日 / 城市 / education, data-viz, marketing, story, xianxia, cyberpunk, festival, city |
+| 🔧 **自动修复闭环 / Auto-Repair** | LLM 代码执行失败自动回传错误并修复，**≤ 3 轮**收敛 / execution errors are fed back to the LLM and auto-fixed, converging in **≤ 3 rounds** |
+| 💰 **成本追踪 / Cost Tracking** | 自动记录每次 LLM / TTS 调用的 token 消耗与成本（CNY / USD）/ token usage and cost of every LLM / TTS call tracked automatically (CNY / USD) |
+| 🎙️ **TTS 多引擎 / Multi-TTS** | Edge TTS / CosyVoice / Sherpa-ONNX / ChatTTS / Fish Speech 等引擎，自动配音 + 字幕 / Edge TTS / CosyVoice / Sherpa-ONNX / ChatTTS / Fish Speech… with automatic dubbing + subtitles |
+| 🎵 **BGM 库 / BGM Library** | SoundHelix / Kevin MacLeod 等 CC0 音乐素材 / CC0 tracks from SoundHelix, Kevin MacLeod and more |
+| 🌐 **中英双语 / i18n** | CLI / 前端 UI / 代码注释全面双语支持 / bilingual CLI, frontend UI and code comments |
+| 🖥️ **跨平台桌面应用 / Cross-Platform Desktop** | Electron 打包 Windows / macOS / Linux / Electron builds for Windows / macOS / Linux |
 
 ---
 
@@ -404,53 +416,53 @@ asyncio.run(main())
 
 | 文档 / Doc | 链接 / Link | 说明 / Description |
 |---|---|---|
-| 📖 系统操作手册（中） | [08_系统操作手册_zh.md](08_系统操作手册_zh.md) | 完整操作指南：UI / CLI / Ex_IDE 三种方式 |
-| 📖 系统操作手册（英） | [08_系统操作手册_en.md](08_系统操作手册_en.md) | Full operations manual (English) |
-| 📝 Ex_IDE 模式指南 | [docs/EX_IDE_GUIDE.md](docs/EX_IDE_GUIDE.md) | 手写流水线：故事 → 代码 → 成片，含实拍调优经验 |
-| 🧩 代码素材库 | [docs/CODE_ASSETS.md](docs/CODE_ASSETS.md) | 165+ 角色/兵器/场景/特效素材 API |
-| ⚠️ 第三方素材使用指南 | [docs/THIRD_PARTY_ASSETS.md](docs/THIRD_PARTY_ASSETS.md) | 许可证速查、署名登记、发布前自检 / License compliance for third-party assets |
-| ⌨️ CLI 参考 | [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) | 全部 `g2v` 命令（含 `ex-ide` 命令组）详解 |
-| 🛠️ 故障排查 | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | 常见问题与解决方案 |
-| 🔄 更新日志 | [CHANGELOG.md](CHANGELOG.md) | 版本历史 |
+| 📖 系统操作手册（中）/ Operations Manual (ZH) | [OPERATIONS_MANUAL_ZH.md](OPERATIONS_MANUAL_ZH.md) | 完整操作指南：UI / CLI / Ex_IDE 三种方式 / Full operations manual: UI / CLI / Ex_IDE |
+| 📖 系统操作手册（英）/ Operations Manual (EN) | [OPERATIONS_MANUAL_EN.md](OPERATIONS_MANUAL_EN.md) | Full operations manual (English) / 完整操作手册（英文版） |
+| 📝 Ex_IDE 模式指南 / Ex_IDE Guide | [docs/EX_IDE_GUIDE.md](docs/EX_IDE_GUIDE.md) | 手写流水线：故事 → 代码 → 成片，含实拍调优经验 / hand-written pipeline: story → code → video, with real-world tuning tips |
+| 🧩 代码素材库 / Code Assets | [docs/CODE_ASSETS.md](docs/CODE_ASSETS.md) | 165+ 角色/兵器/场景/特效素材 API / APIs of the 165+ character / weapon / scene / FX assets |
+| ⚠️ 第三方素材使用指南 / Third-party Assets | [docs/THIRD_PARTY_ASSETS.md](docs/THIRD_PARTY_ASSETS.md) | 许可证速查、署名登记、发布前自检 / License compliance for third-party assets |
+| ⌨️ CLI 参考 / CLI Reference | [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) | 全部 `g2v` 命令（含 `ex-ide` 命令组）详解 / every `g2v` command incl. the `ex-ide` group |
+| 🛠️ 故障排查 / Troubleshooting | [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | 常见问题与解决方案 / common problems and fixes |
+| 🔄 更新日志 / Changelog | [CHANGELOG.md](CHANGELOG.md) | 版本历史 / release history |
 
 ### 开发者与社区文档 / Developer & Community Docs
 
 | 文档 / Doc | 链接 / Link | 说明 / Description |
 |---|---|---|
-| 🤖 AI Agent 指南 | [AGENTS.md](AGENTS.md) | 面向外部 AI IDE Agent（Codex/Trae/Cursor 等）的项目指南 |
-| 🤝 贡献指南 | [CONTRIBUTING.md](CONTRIBUTING.md) | 如何参与开发 |
-| 📜 行为准则 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 社区行为规范 |
-| 🔒 安全策略 | [SECURITY.md](SECURITY.md) | 安全报告与沙箱机制 |
-| ©️ 素材署名 | [ATTRIBUTIONS.md](ATTRIBUTIONS.md) | 内置素材许可证与署名 |
-| 🚢 开源发布指南 | [docs/OPEN_SOURCE_GUIDE.md](docs/OPEN_SOURCE_GUIDE.md) | 面向维护者的发布流程 |
-| 📦 便携整合包 | [docs/PORTABLE_BUNDLE.md](docs/PORTABLE_BUNDLE.md) | 免安装便携包构建指南 |
-| ⚖️ 许可证 | [LICENSE](LICENSE) | PolyForm Noncommercial 1.0.0（双许可说明 + 全文）/ dual-licensing notice + full text |
-| 📚 引用 | [CITATION.cff](CITATION.cff) | 学术引用元数据 |
+| 🤖 AI Agent 指南 / AI Agent Guide | [AGENTS.md](AGENTS.md) | 面向外部 AI IDE Agent（Codex/Trae/Cursor 等）的项目指南 / project guide for external AI-IDE agents (Codex / Trae / Cursor…) |
+| 🤝 贡献指南 / Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) | 如何参与开发 / how to contribute |
+| 📜 行为准则 / Code of Conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 社区行为规范 / community code of conduct |
+| 🔒 安全策略 / Security Policy | [SECURITY.md](SECURITY.md) | 安全报告与沙箱机制 / security reporting & sandboxing |
+| ©️ 素材署名 / Attributions | [ATTRIBUTIONS.md](ATTRIBUTIONS.md) | 内置素材许可证与署名 / licenses & attributions for built-in assets |
+| 🚢 开源发布指南 / Open-source Release Guide | [docs/OPEN_SOURCE_GUIDE.md](docs/OPEN_SOURCE_GUIDE.md) | 面向维护者的发布流程 / maintainer-facing release workflow |
+| 📦 便携整合包 / Portable Bundle | [docs/PORTABLE_BUNDLE.md](docs/PORTABLE_BUNDLE.md) | 免安装便携包构建指南 / how to build the no-install portable bundle |
+| ⚖️ 许可证 / License | [LICENSE](LICENSE) | PolyForm Noncommercial 1.0.0（双许可说明 + 全文）/ dual-licensing notice + full text |
+| 📚 引用 / Citation | [CITATION.cff](CITATION.cff) | 学术引用元数据 / academic citation metadata |
 
 ---
 
 ## 🗺️ 路线图 / Roadmap
 
 ### 🔥 P0 — 核心能力 / Core Capabilities（当前 / Current）
-- [x] LLM 生成 Godot 代码并执行
-- [x] 视频双输出（MP4 / WebM）+ 可玩游戏导出（.pck）
-- [x] 16+ LLM Provider 接入（含本地模型零成本）
-- [x] 8 场景模板 + 自动修复闭环（≤ 3 轮）+ 成本追踪
-- [x] Ex_IDE 手写模式（CLI 流水线，配合外部 AI IDE）
-- [x] 165+ 纯代码素材库（三国 / 西游主题）
+- [x] LLM 生成 Godot 代码并执行 / LLM generates & runs Godot code
+- [x] 视频双输出（MP4 / WebM）+ 可玩游戏导出（.pck）/ dual video output (MP4 / WebM) + playable game export (.pck)
+- [x] 16+ LLM Provider 接入（含本地模型零成本）/ 16+ LLM providers (incl. zero-cost local models)
+- [x] 8 场景模板 + 自动修复闭环（≤ 3 轮）+ 成本追踪 / 8 templates + auto-repair loop (≤ 3 rounds) + cost tracking
+- [x] Ex_IDE 手写模式（CLI 流水线，配合外部 AI IDE）/ Ex_IDE hand-written mode (CLI pipeline, pairs with external AI IDEs)
+- [x] 165+ 纯代码素材库（三国 / 西游主题）/ 165+ pure-code assets (Three-Kingdoms / Journey-West themes)
 
 ### ⚡ P1 — 体验增强 / Experience Enhancement
-- [ ] Docker 容器化部署
-- [ ] 模板市场（社区贡献模板）
-- [ ] 实时预览（边生成边看）
-- [ ] 多语言 TTS 语音合成增强
-- [ ] 工作流编排（多场景串联）
+- [ ] Docker 容器化部署 / Docker containerized deployment
+- [ ] 模板市场（社区贡献模板）/ template marketplace (community-contributed)
+- [ ] 实时预览（边生成边看）/ live preview while generating
+- [ ] 多语言 TTS 语音合成增强 / enhanced multi-language TTS
+- [ ] 工作流编排（多场景串联）/ workflow orchestration (chaining scenes)
 
 ### 🌟 P2 — 生态扩展 / Ecosystem
-- [ ] Web 云端版本（无需本地 Godot）
-- [ ] 插件系统（支持第三方资产 / TTS / LLM）
-- [ ] 更多引擎支持（Bevy / Flax / Unreal）
-- [ ] AI Agent 自主创作（端到端无人工）
+- [ ] Web 云端版本（无需本地 Godot）/ web/cloud edition (no local Godot needed)
+- [ ] 插件系统（支持第三方资产 / TTS / LLM）/ plugin system (third-party assets / TTS / LLM)
+- [ ] 更多引擎支持（Bevy / Flax / Unreal）/ more engines (Bevy / Flax / Unreal)
+- [ ] AI Agent 自主创作（端到端无人工）/ autonomous AI-agent creation (end-to-end, no human)
 
 ---
 
@@ -462,11 +474,11 @@ asyncio.run(main())
 
 | 类型 / Type | 说明 / Description |
 |---|---|
-| 💻 **代码 / Code** | 修复 Bug、实现新特性、优化性能 |
-| 🎨 **模板与素材 / Templates & Assets** | 贡献新的场景模板或代码素材（角色/兵器/场景/特效） |
-| 🌐 **翻译 / Translation** | 完善多语言 i18n 支持 |
-| 📚 **文档 / Docs** | 改进文档、编写教程、录制视频 |
-| 🐛 **反馈 / Feedback** | 提交 [Issue](https://github.com/carpenterma7/game2video/issues) 报告 Bug 或建议新特性 |
+| 💻 **代码 / Code** | 修复 Bug、实现新特性、优化性能 / fix bugs, implement features, optimize performance |
+| 🎨 **模板与素材 / Templates & Assets** | 贡献新的场景模板或代码素材（角色/兵器/场景/特效）/ contribute scene templates or code assets (characters / weapons / scenes / FX) |
+| 🌐 **翻译 / Translation** | 完善多语言 i18n 支持 / improve multi-language i18n support |
+| 📚 **文档 / Docs** | 改进文档、编写教程、录制视频 / improve docs, write tutorials, record videos |
+| 🐛 **反馈 / Feedback** | 提交 [Issue](https://github.com/carpenterma7/game2video/issues) 报告 Bug 或建议新特性 / open an [Issue](https://github.com/carpenterma7/game2video/issues) to report bugs or suggest features |
 
 ---
 

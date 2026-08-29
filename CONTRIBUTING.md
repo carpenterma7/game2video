@@ -224,8 +224,8 @@ game2video/
 └── docs/                 # CLI 参考 / 素材库 / Ex_IDE 指南等文档 / CLI ref, assets, Ex_IDE guides
 ```
 
-面向外部 AI Agent（Codex / Trae / Cursor 等）的项目指南见根目录 [AGENTS.md](AGENTS.md)；系统完整操作手册见 `08_系统操作手册_zh.md` / `08_系统操作手册_en.md`。
-For external AI agents (Codex / Trae / Cursor, etc.) see [AGENTS.md](AGENTS.md) at the repo root; full operations manuals: `08_系统操作手册_zh.md` / `08_系统操作手册_en.md`.
+面向外部 AI Agent（Codex / Trae / Cursor 等）的项目指南见根目录 [AGENTS.md](AGENTS.md)；系统完整操作手册见 `OPERATIONS_MANUAL_ZH.md` / `OPERATIONS_MANUAL_EN.md`。
+For external AI agents (Codex / Trae / Cursor, etc.) see [AGENTS.md](AGENTS.md) at the repo root; full operations manuals: `OPERATIONS_MANUAL_ZH.md` / `OPERATIONS_MANUAL_EN.md`.
 
 ---
 
