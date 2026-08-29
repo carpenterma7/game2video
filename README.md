@@ -271,24 +271,24 @@ cd game2video
 
 ## 🎬 样例视频 / Sample Videos
 
-> **中文**：以下成片全部由本系统 Ex_IDE 模式生成（外部 AI IDE 编写故事与 GDScript + 自动 TTS 配音/字幕/BGM），可直接发布短视频平台。视频可直接在页面内播放。
-> **English**: All samples below were produced by the Ex_IDE mode (stories & GDScript written in external AI IDEs + automated TTS / subtitles / BGM) — ready to publish. The videos play inline.
+> **中文**：以下成片全部由本系统 Ex_IDE 模式生成（外部 AI IDE 编写故事与 GDScript + 自动 TTS 配音/字幕/BGM），可直接发布短视频平台。每个视频截取了中间 10 秒做成 GIF 动画在下方直接播放（无声）；点击标题旁的 🔗 查看完整成片（含配音）。
+> **English**: All samples below were produced by the Ex_IDE mode (stories & GDScript written in external AI IDEs + automated TTS / subtitles / BGM) — ready to publish. Each entry shows a 10-second animated GIF excerpt (silent) that plays inline; click the 🔗 next to the title for the full video with voice-over.
 
-**1. 张飞美人图之谜 / The Mystery of Zhang Fei's Beauty Portrait** — 三国搞笑悬疑 / Three-Kingdoms comedy mystery（~2 min）
+**1. 张飞美人图之谜 / The Mystery of Zhang Fei's Beauty Portrait** — 三国搞笑悬疑 / Three-Kingdoms comedy mystery（~2 min）· [🔗 完整视频 / Full video](Ex_IDE/videos/01_张飞美人图之谜.mp4)
 
-<video src="Ex_IDE/videos/01_张飞美人图之谜.mp4" controls muted preload="metadata" width="100%"></video>
+![张飞美人图之谜 GIF](ReadMe-preview/gifs/01_张飞美人图之谜.gif)
 
-**2. 三英战吕布之兵器大赏 / Three Heroes vs Lü Bu: Weapon Expo** — 三国打斗 + 兵器特写 / Three-Kingdoms duel + weapon close-ups（~2.3 min）
+**2. 三英战吕布之兵器大赏 / Three Heroes vs Lü Bu: Weapon Expo** — 三国打斗 + 兵器特写 / Three-Kingdoms duel + weapon close-ups（~2.3 min）· [🔗 完整视频 / Full video](Ex_IDE/videos/02_三英战吕布之兵器大赏.mp4)
 
-<video src="Ex_IDE/videos/02_三英战吕布之兵器大赏.mp4" controls muted preload="metadata" width="100%"></video>
+![三英战吕布之兵器大赏 GIF](ReadMe-preview/gifs/02_三英战吕布之兵器大赏.gif)
 
-**3. 三国武将肾虚大乱斗 / The Kidney-Deficiency Brawl** — 三国恶搞群战 / Three-Kingdoms parody brawl（~2.4 min）
+**3. 三国武将肾虚大乱斗 / The Kidney-Deficiency Brawl** — 三国恶搞群战 / Three-Kingdoms parody brawl（~2.4 min）· [🔗 完整视频 / Full video](Ex_IDE/videos/03_三国武将肾虚大乱斗.mp4)
 
-<video src="Ex_IDE/videos/03_三国武将肾虚大乱斗.mp4" controls muted preload="metadata" width="100%"></video>
+![三国武将肾虚大乱斗 GIF](ReadMe-preview/gifs/03_三国武将肾虚大乱斗.gif)
 
-**4. 三国西游联合大阅兵 / Three-Kingdoms × Journey-West Joint Parade** — 跨作品大阅兵 / Cross-over grand parade（~2.4 min）
+**4. 三国西游联合大阅兵 / Three-Kingdoms × Journey-West Joint Parade** — 跨作品大阅兵 / Cross-over grand parade（~2.4 min）· [🔗 完整视频 / Full video](Ex_IDE/videos/04_三国西游联合大阅兵.mp4)
 
-<video src="Ex_IDE/videos/04_三国西游联合大阅兵.mp4" controls muted preload="metadata" width="100%"></video>
+![三国西游联合大阅兵 GIF](ReadMe-preview/gifs/04_三国西游联合大阅兵.gif)
 
 > 💡 **中文**：对应的故事与手写代码在 [Ex_IDE/stories/](Ex_IDE/stories) 与 [Ex_IDE/handwritten/](Ex_IDE/handwritten)，可直接作为创作模板。
 > 💡 **English**: The stories and hand-written code live in [Ex_IDE/stories/](Ex_IDE/stories) and [Ex_IDE/handwritten/](Ex_IDE/handwritten) — use them directly as templates.

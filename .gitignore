@@ -59,12 +59,17 @@ assets/textures/
 assets/environment/
 assets/characters/
 assets/sprites/
-assets/bgm/*.mp3
 assets/bgm/*.ogg
 assets/bgm/*.wav
 assets/bgm/*.flac
 assets/bgm/*.m4a
 assets/_tmp/
+# 中文：体积小的 CC-BY BGM 直接入库（Kevin MacLeod，ATTRIBUTIONS.md 已署名），开箱即用；
+#       其余 BGM 由 scripts/download_bgm.py 按需下载
+# English: small CC-BY BGM files are committed (Kevin MacLeod, attributed in
+#          ATTRIBUTIONS.md) so the repo works out of the box; other tracks are
+#          fetched on demand by scripts/download_bgm.py
+!assets/bgm/*.mp3
 # 保留清单与源定义 / Keep manifests and source catalogs
 !assets/manifest.json
 !assets/bgm/bgm_manifest.json
@@ -117,11 +122,13 @@ assets/custom/
 # ============================================================================
 # 内部文档（商业敏感）/ Internal docs (business-sensitive)
 # ============================================================================
-# 中文：内部规划/商业文档不入库；08 系统操作手册面向用户，随仓库发布
-# English: internal planning/business docs are not committed; the 08 operations
-#          manuals are user-facing and ARE published with the repo
+# 中文：内部规划/商业文档不入库（仅根目录，前导 / 锚定，避免误伤 Ex_IDE/stories/ 等子目录）；
+#       08 系统操作手册面向用户，随仓库发布
+# English: internal planning/business docs are not committed (root-only, anchored
+#          with leading / so subdirs like Ex_IDE/stories/ are NOT affected);
+#          the 08 operations manuals are user-facing and ARE published with the repo
 .internal/
-0[0-7]_*.md
+/0[0-7]_*.md
 
 # ============================================================================
 # Ex_IDE 中间产物（保留 stories / handwritten / videos / 配置）
